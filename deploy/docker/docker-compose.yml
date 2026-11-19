@@ -44,7 +44,7 @@ services:
       mongo:
         condition: service_healthy
     ports:
-      - "${GODATA_BIND:-0.0.0.0}:${GODATA_PORT:-3000}:3000"
+      - "${GODATA_BIND:-127.0.0.1}:${GODATA_PORT:-3000}:3000"
     environment:
       GODATA_VERSION: ${GODATA_VERSION}
       GODATA_MONGO_HOST: mongo

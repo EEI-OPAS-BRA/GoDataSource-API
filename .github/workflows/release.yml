@@ -14,19 +14,34 @@ concurrency:
   group: release-${{ github.event.inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  IMAGE: ghcr.io/eei-opas-bra/godata
+  IMAGE_MISSING: 'not found|manifest unknown|name unknown|no such manifest'
+
+defaults:
+  run:
+    shell: bash
+
+# Never self-hosted: this repository is public.
+# Only the build job runs npm, so it must never get a write token or a registry login.
 jobs:
-  release:
-    # Never self-hosted: this repository is public.
+  plan:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      # Only read here, but GHCR may deny a read-only token for a package that does not exist yet.
       packages: write
-    defaults:
-      run:
-        shell: bash
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      IMAGE: ghcr.io/eei-opas-bra/godata
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+      series: ${{ steps.tag.outputs.series }}
+      final: ${{ steps.tag.outputs.final }}
+      api_sha: ${{ steps.tag.outputs.api_sha }}
+      move_latest: ${{ steps.moving.outputs.latest }}
+      move_series: ${{ steps.moving.outputs.series }}
+      mode: ${{ steps.source.outputs.mode }}
+      source: ${{ steps.source.outputs.source }}
+      frontend_sha: ${{ steps.source.outputs.frontend_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,6 +68,7 @@ jobs:
             echo "version=$version"
             echo "series=$(echo "$version" | cut -d. -f1,2)"
             if [[ "$version" == *-rc.* ]]; then echo "final=false"; else echo "final=true"; fi
+            echo "api_sha=$(git rev-parse HEAD)"
           } >> "$GITHUB_OUTPUT"
 
       - name: Decide which moving tags this version owns
@@ -101,7 +117,7 @@ jobs:
             local out
             if out="$(docker buildx imagetools inspect "$1" 2>&1)"; then
               echo exists
-            elif grep -qiE 'not found|manifest unknown|name unknown|no such manifest' <<< "$out"; then
+            elif grep -qiE "$IMAGE_MISSING" <<< "$out"; then
               echo missing
             else
               echo "::error::Could not inspect $1: $out" >&2
@@ -139,13 +155,28 @@ jobs:
               mode=promote
             fi
           fi
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "source=$source" >> "$GITHUB_OUTPUT"
+          {
+            echo "mode=$mode"
+            echo "source=$source"
+            echo "frontend_sha=$frontend_final"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.api_sha }}
+          path: api
+          persist-credentials: false
 
       - uses: actions/checkout@v4
         with:
           repository: EEI-OPAS-BRA/GoDataSource-Frontend
-          ref: ${{ github.event.inputs.tag || github.ref_name }}
+          ref: ${{ needs.plan.outputs.frontend_sha }}
           path: frontend
           persist-credentials: false
 
@@ -154,25 +185,76 @@ jobs:
           node-version: '22'
 
       - name: Build the package and the image
-        if: steps.source.outputs.mode == 'build'
+        if: needs.plan.outputs.mode == 'build'
         env:
-          VERSION: ${{ steps.tag.outputs.version }}
+          VERSION: ${{ needs.plan.outputs.version }}
         run: |
           api/deploy/release/build-artifacts.sh --api-dir api --frontend-dir frontend \
             --version "$VERSION" --out out --image --image-name "$IMAGE" --revision "$(git -C api rev-parse HEAD)"
 
+      - name: Re-pack the package
+        if: needs.plan.outputs.mode != 'build'
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          api/deploy/release/build-artifacts.sh --api-dir api --frontend-dir frontend \
+            --version "$VERSION" --out out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: out/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      MODE: ${{ needs.plan.outputs.mode }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: out
+
+      - name: Check the downloaded files
+        working-directory: out
+        run: |
+          sha256sum -c "godata-$VERSION.tar.gz.sha256"
+          if [[ "$MODE" == build ]]; then
+            sha256sum -c "godata-image-$VERSION.tar.gz.sha256"
+          fi
+
+      - name: Load the built image
+        if: needs.plan.outputs.mode == 'build'
+        run: docker load -i "out/godata-image-$VERSION.tar.gz"
+
       - name: Publish the image tags
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ steps.tag.outputs.version }}
-          SERIES: ${{ steps.tag.outputs.series }}
-          MODE: ${{ steps.source.outputs.mode }}
-          SOURCE: ${{ steps.source.outputs.source }}
-          MOVE_LATEST: ${{ steps.moving.outputs.latest }}
-          MOVE_SERIES: ${{ steps.moving.outputs.series }}
+          SERIES: ${{ needs.plan.outputs.series }}
+          SOURCE: ${{ needs.plan.outputs.source }}
+          MOVE_LATEST: ${{ needs.plan.outputs.move_latest }}
+          MOVE_SERIES: ${{ needs.plan.outputs.move_series }}
         run: |
           printf '%s' "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io > /dev/null 2>&1 || true' EXIT
+          if [[ "$MODE" != existing ]]; then
+            if inspected="$(docker buildx imagetools inspect "$IMAGE:$VERSION" 2>&1)"; then
+              echo "::error::$IMAGE:$VERSION appeared after the plan job ran. Re-run all jobs instead of only the failed ones."
+              exit 1
+            elif ! grep -qiE "$IMAGE_MISSING" <<< "$inspected"; then
+              echo "::error::Could not inspect $IMAGE:$VERSION: $inspected"
+              exit 1
+            fi
+          fi
           case "$MODE" in
             build)
               docker push "$IMAGE:$VERSION"
@@ -195,13 +277,9 @@ jobs:
             docker pull "$IMAGE:$VERSION"
           fi
 
-      - name: Re-pack the package and the image file
-        if: steps.source.outputs.mode != 'build'
-        env:
-          VERSION: ${{ steps.tag.outputs.version }}
+      - name: Pack the image file
+        if: needs.plan.outputs.mode != 'build'
         run: |
-          api/deploy/release/build-artifacts.sh --api-dir api --frontend-dir frontend \
-            --version "$VERSION" --out out
           image_file="godata-image-$VERSION.tar.gz"
           docker save "$IMAGE:$VERSION" | gzip > "out/$image_file"
           (cd out && sha256sum "$image_file" > "$image_file.sha256")
@@ -209,8 +287,7 @@ jobs:
       - name: Publish to the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.tag.outputs.version }}
-          FINAL: ${{ steps.tag.outputs.final }}
+          FINAL: ${{ needs.plan.outputs.final }}
         run: |
           files=(
             "out/godata-$VERSION.tar.gz"

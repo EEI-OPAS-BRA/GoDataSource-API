@@ -13,6 +13,8 @@ const {
   dbEmpty,
   migrationInProgress,
   setBackupLocation,
+  migratedByImage,
+  setMigratedImage,
   buildUri,
   buildUriFromDatasources,
   resolveConn
@@ -36,6 +38,7 @@ after(async () => {
   if (baseUri) {
     await withDb(db => db.dropDatabase());
     await withDb(db => db.dropDatabase(), `${dbName}_empty`);
+    await withDb(db => db.dropDatabase(), `${dbName}_image`);
   }
 });
 
@@ -75,6 +78,37 @@ test('setBackupLocation changes it once and then reports unchanged', { skip }, a
   const doc = await withDb(db => db.collection('systemSettings').findOne({}));
   assert.strictEqual(doc.dataBackup.location, '/data/backups');
   assert.strictEqual(doc.dataBackup.enabled, true);
+});
+
+test('migratedByImage matches only the version and revision recorded by setMigratedImage', { skip }, async () => {
+  const conn = { uri: baseUri, dbName: `${dbName}_image` };
+  const image = { version: '2026.10.0', revision: 'abc123' };
+  assert.strictEqual(await migratedByImage({ ...conn, ...image }), false);
+  await assert.rejects(setMigratedImage({ ...conn, ...image }), /no systemSettings document found/);
+  await withDb(db => db.collection('systemSettings').insertOne({ dataBackup: { location: '/b' } }), conn.dbName);
+  assert.strictEqual(await migratedByImage({ ...conn, ...image }), false);
+  await setMigratedImage({ ...conn, ...image });
+  assert.strictEqual(await migratedByImage({ ...conn, ...image }), true);
+  assert.strictEqual(await migratedByImage({ ...conn, version: '2026.10.0-rc.4', revision: 'abc123' }), false);
+  assert.strictEqual(await migratedByImage({ ...conn, version: '2026.10.0', revision: 'def456' }), false);
+  const doc = await withDb(db => db.collection('systemSettings').findOne({}), conn.dbName);
+  assert.strictEqual(doc.dataBackup.location, '/b');
+  assert.strictEqual(doc.migratedByImage.version, '2026.10.0');
+  assert.strictEqual(doc.migratedByImage.revision, 'abc123');
+  assert.ok(doc.migratedByImage.date instanceof Date);
+});
+
+test('migratedByImage is false for an unknown or empty version or revision, even when recorded', { skip }, async () => {
+  const conn = { uri: baseUri, dbName: `${dbName}_image` };
+  for (const image of [
+    { version: 'unknown', revision: 'abc123' },
+    { version: '2026.10.0', revision: 'unknown' },
+    { version: '', revision: 'abc123' },
+    { version: '2026.10.0', revision: '' }
+  ]) {
+    await setMigratedImage({ ...conn, ...image });
+    assert.strictEqual(await migratedByImage({ ...conn, ...image }), false, JSON.stringify(image));
+  }
 });
 
 test('buildUri escapes special characters', () => {
@@ -208,6 +242,12 @@ test('CLI subcommands read the connection from --datasources', { skip }, async (
     await withDb(db => db.collection('systemSettings').insertOne({ dataBackup: { location: '/old' } }), name);
     assert.strictEqual(await run('set-backup-location', '/opt/godata/backups'), 'changed /old -> /opt/godata/backups\n');
     assert.strictEqual(await run('set-backup-location', '/opt/godata/backups'), 'unchanged /opt/godata/backups\n');
+    assert.strictEqual(await run('migrated-by-image', '2026.10.0', 'abc123'), 'no\n');
+    assert.strictEqual(await run('set-migrated-image', '2026.10.0', 'abc123'), '');
+    assert.strictEqual(await run('migrated-by-image', '2026.10.0', 'abc123'), 'yes\n');
+    assert.strictEqual(await run('migrated-by-image', '2026.10.0', 'def456'), 'no\n');
+    await assert.rejects(run('migrated-by-image', '2026.10.0'), /usage:/);
+    await assert.rejects(run('set-migrated-image', '2026.10.0'), /usage:/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
     await withDb(db => db.dropDatabase(), name);

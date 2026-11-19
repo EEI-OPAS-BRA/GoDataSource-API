@@ -451,8 +451,10 @@ sleep 60
 docker compose logs --since 2m godata | grep godata-entrypoint
 ```
 
-Expected result: the lines `MongoDB is reachable`, `database has users`, `migrate-database finished` and `starting
-Go.Data` followed by the version. If `starting Go.Data` does not show yet, wait and run the last command again.
+Expected result: the lines `MongoDB is reachable`, `database has users`, `migrate-database finished` or
+`skipping migrate-database`, and `starting Go.Data` followed by the version. The container skips the migration when
+the restored database was already migrated by the same image, as with a dump or backup of the version in use. If
+`starting Go.Data` does not show yet, wait and run the last command again.
 
 ## 9. Test the restore
 

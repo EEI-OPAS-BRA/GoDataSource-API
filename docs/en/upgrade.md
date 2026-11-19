@@ -1526,7 +1526,8 @@ fi
 ```
 
 Expected result: the previous version in `.env` and in the `TAG` column, the containers as `Healthy` and, in the log,
-`database has users`, `migrate-database finished` and `starting Go.Data` followed by the previous version. If `stop:`
+`database has users`, `skipping migrate-database` (the dump was already migrated by the previous version) or
+`migrate-database finished`, and `starting Go.Data` followed by the previous version. If `stop:`
 appears, the file of step 3.3 is empty or missing and nothing changed: write in it the line `GODATA_VERSION=` followed
 by the previous version, which is in the `.env` of the `config-<date>.tar.gz` archive in `GODATA_BACKUP`, and run the
 block again. Finally, take the counts (step C3) and compare them with the first one (step C4).
@@ -1546,6 +1547,10 @@ becomes `unhealthy`, but the log shows the reason at once:
 | `refusing to run init-database: the database has documents but no users` | The database has data but no users, as after an incomplete restore or an interrupted first installation. `init-database` would erase everything and is not run |
 | `database initialisation failed` | `init-database` of the first installation failed |
 | `refusing to start: a previous database command failed or was interrupted` | Shows at each later start, while the marker exists |
+
+The container runs `migrate-database` only when the image changes or when the database was restored from a dump or
+backup of another version: it keeps in the database itself, in `systemSettings`, the image that ran the last
+migration. A restart with the same image shows `skipping migrate-database` and leaves no marker.
 
 None of these situations erases data. Do not use `docker compose run godata` to run `init-database` or
 `migrate-database` by hand: that command skips the protections of the container and may repeat the migration on a

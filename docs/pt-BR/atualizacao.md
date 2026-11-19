@@ -1523,7 +1523,8 @@ fi
 ```
 
 Resultado esperado: a versão anterior no `.env` e na coluna `TAG`, os contêineres como `Healthy` e, no log,
-`database has users`, `migrate-database finished` e `starting Go.Data` seguida da versão anterior. Se aparecer `stop:`,
+`database has users`, `skipping migrate-database` (o dump já foi migrado pela versão anterior) ou
+`migrate-database finished`, e `starting Go.Data` seguida da versão anterior. Se aparecer `stop:`,
 o arquivo do passo 3.3 está vazio ou não existe e nada foi alterado: grave nele a linha `GODATA_VERSION=` seguida da
 versão anterior, que está no `.env` do pacote `config-<data>.tar.gz` em `GODATA_BACKUP`, e execute o bloco de novo.
 Por fim, faça as contagens (passo C3) e compare com a primeira (passo C4).
@@ -1543,6 +1544,10 @@ marcador `data/state/migration-failed`, não inicia o Go.Data e fica parado até
 | `refusing to run init-database: the database has documents but no users` | O banco tem dados mas não tem usuários, como numa restauração incompleta ou numa primeira instalação interrompida. O `init-database` apagaria tudo e não é executado |
 | `database initialisation failed` | O `init-database` da primeira instalação falhou |
 | `refusing to start: a previous database command failed or was interrupted` | Aparece em cada início seguinte, enquanto o marcador existir |
+
+O contêiner só executa o `migrate-database` quando a imagem muda ou quando o banco foi restaurado de um dump ou backup
+de outra versão: ele guarda no próprio banco, em `systemSettings`, a imagem que fez a última migração. Um reinício com
+a mesma imagem mostra `skipping migrate-database` e não deixa marcador.
 
 Nenhuma dessas situações apaga dados. Não use `docker compose run godata` para executar `init-database` ou
 `migrate-database` à mão: esse comando pula as proteções do contêiner e pode repetir a migração sobre um banco

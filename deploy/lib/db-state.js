@@ -79,9 +79,39 @@ function setBackupLocation({ location, ...conn }) {
   });
 }
 
-const USAGE = 'usage: db-state.js <has-users|db-empty|migration-in-progress|set-backup-location <path>>\n' +
+const isKnown = value => Boolean(value) && value !== 'unknown';
+
+// Kept in systemSettings, which dumps and system backups carry along with migrationLog, so a restored database
+// brings back the image that migrated it.
+function migratedByImage({ version, revision, ...conn }) {
+  if (!isKnown(version) || !isKnown(revision)) {
+    return Promise.resolve(false);
+  }
+  return withDb(conn, async db => {
+    const doc = await db.collection('systemSettings').findOne({}, { projection: { migratedByImage: 1 } });
+    const image = doc && doc.migratedByImage;
+    return Boolean(image) && image.version === version && image.revision === revision;
+  });
+}
+
+function setMigratedImage({ version, revision, ...conn }) {
+  return withDb(conn, async db => {
+    const result = await db.collection('systemSettings').updateOne({}, {
+      $set: { migratedByImage: { version, revision, date: new Date() } }
+    });
+    if (result.matchedCount === 0) {
+      throw new Error('no systemSettings document found');
+    }
+  });
+}
+
+const USAGE = 'usage: db-state.js <has-users|db-empty|migration-in-progress|set-backup-location <path>|\n' +
+  '                    migrated-by-image <version> <revision>|set-migrated-image <version> <revision>>\n' +
   '                   [--uri <uri> | --datasources <file>] [--db <name>]\n' +
   '       db-state.js print-uri --datasources <file>';
+
+const IMAGE_COMMANDS = ['migrated-by-image', 'set-migrated-image'];
+const COMMANDS = ['has-users', 'db-empty', 'migration-in-progress', 'set-backup-location', ...IMAGE_COMMANDS];
 
 function parseArgs(argv) {
   const opts = { positional: [] };
@@ -111,7 +141,7 @@ function resolveConn(opts, env) {
 
 async function main(argv, env) {
   const opts = parseArgs(argv);
-  const [command, arg] = opts.positional;
+  const [command, arg, arg2] = opts.positional;
 
   if (command === 'print-uri') {
     if (!opts.datasources) {
@@ -121,8 +151,8 @@ async function main(argv, env) {
     return 0;
   }
 
-  if (!['has-users', 'db-empty', 'migration-in-progress', 'set-backup-location'].includes(command) ||
-    (command === 'set-backup-location' && !arg)) {
+  if (!COMMANDS.includes(command) || (command === 'set-backup-location' && !arg) ||
+    (IMAGE_COMMANDS.includes(command) && arg2 === undefined)) {
     throw new Error(USAGE);
   }
   const conn = resolveConn(opts, env);
@@ -133,6 +163,10 @@ async function main(argv, env) {
     console.log(await dbEmpty(conn) ? 'yes' : 'no');
   } else if (command === 'migration-in-progress') {
     console.log(await migrationInProgress(conn) ? 'yes' : 'no');
+  } else if (command === 'migrated-by-image') {
+    console.log(await migratedByImage({ version: arg, revision: arg2, ...conn }) ? 'yes' : 'no');
+  } else if (command === 'set-migrated-image') {
+    await setMigratedImage({ version: arg, revision: arg2, ...conn });
   } else {
     const { changed, previous } = await setBackupLocation(Object.assign({ location: arg }, conn));
     console.log(changed ? `changed ${previous} -> ${arg}` : `unchanged ${arg}`);
@@ -155,6 +189,8 @@ module.exports = {
   dbEmpty,
   migrationInProgress,
   setBackupLocation,
+  migratedByImage,
+  setMigratedImage,
   buildUri,
   buildUriFromDatasources,
   resolveConn

@@ -116,6 +116,7 @@ run_db_command() {
   fi
   rm -f "$SENTINEL"
   log "$1 finished"
+  db_state set-migrated-image "${GODATA_VERSION:-unknown}" "${GODATA_REVISION:-unknown}" || exit 1
 }
 
 # 1. Configuration
@@ -176,7 +177,13 @@ fi
 case "$has_users" in
   yes)
     log "database has users"
-    run_db_command migrate-database
+    db_state migrated-by-image "${GODATA_VERSION:-unknown}" "${GODATA_REVISION:-unknown}" || exit 1
+    if [[ "$REPLY" == yes ]]; then
+      log "skipping migrate-database: the database was migrated by this image" \
+        "(${GODATA_VERSION:-unknown}, revision ${GODATA_REVISION:-unknown})"
+    else
+      run_db_command migrate-database
+    fi
     ;;
   no)
     db_state db-empty || exit 1

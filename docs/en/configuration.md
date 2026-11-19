@@ -470,7 +470,7 @@ On Docker, the connection comes from `.env`:
 | Variable | What it does |
 | --- | --- |
 | `GODATA_VERSION` | Image version, without the leading `v` (for example `2026.10.0`) |
-| `GODATA_BIND` | Address the port listens on (default `0.0.0.0`) |
+| `GODATA_BIND` | Address the port listens on (default `127.0.0.1`, the server itself only). See **Access by the users** in the [installation manual](installation.md) |
 | `GODATA_PORT` | Server port that leads to Go.Data (default `3000`) |
 | `GODATA_DB` | Database name (default `go-data`) |
 | `MONGO_ROOT_PASSWORD`, `GODATA_MONGO_PASSWORD` | Passwords of the MongoDB `root` and `godata` users, generated during the installation |
@@ -484,7 +484,7 @@ On Docker, the connection comes from `.env`:
 
 | Key | What it does |
 | --- | --- |
-| `host`, `port` | Address and port the API listens on (default `0.0.0.0` and `3000`). On pm2, use one port per instance on the server. On Docker, they are fixed: use `GODATA_BIND` and `GODATA_PORT` in `.env` |
+| `host`, `port` | Address and port the API listens on (default `0.0.0.0` and `3000`; path A of the installation writes `127.0.0.1`, see **Access by the users** in the [installation manual](installation.md)). On pm2, use one port per instance on the server. On Docker, they are fixed: use `GODATA_BIND` and `GODATA_PORT` in `.env` |
 | `public.protocol`, `public.host`, `public.port` | Address users open, used in the links of the e-mails. See step 2 |
 | `enableConfigRewrite` | With `true` (default), Go.Data rewrites `public` by itself. Use `false` with `public` filled in |
 | `timezone` | Time zone, for example `America/Sao_Paulo` |

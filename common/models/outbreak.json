@@ -2266,6 +2266,30 @@
       "principalId": "$client_application",
       "permission": "ALLOW",
       "property": "countCasesContactsReached"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "dashboard_view_questionnaire_dashboard",
+      "permission": "ALLOW",
+      "property": "getQuestionnaireDashboard"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "dashboard_view_questionnaire_dashboard",
+      "permission": "ALLOW",
+      "property": "getQuestionnaireDashboardVariables"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "dashboard_view_questionnaire_dashboard",
+      "permission": "ALLOW",
+      "property": "getQuestionnaireDashboardStatistics"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "dashboard_modify_questionnaire_dashboard",
+      "permission": "ALLOW",
+      "property": "updateQuestionnaireDashboard"
     }
   ],
   "methods": {
@@ -10685,6 +10709,124 @@
         "path": "/cases-contacts-reached"
       },
       "documented": false
+    },
+    "prototype.getQuestionnaireDashboard": {
+      "accepts": [
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "dashboard",
+          "type": "object",
+          "root": true,
+          "description": "Charts of the dashboard of the outbreak (empty list when it was not created yet)"
+        }
+      ],
+      "description": "Retrieve the questionnaire dashboard of the outbreak",
+      "http": {
+        "verb": "get",
+        "path": "/questionnaire-dashboard"
+      }
+    },
+    "prototype.updateQuestionnaireDashboard": {
+      "accepts": [
+        {
+          "arg": "data",
+          "type": "object",
+          "http": {
+            "source": "body"
+          },
+          "required": true,
+          "description": "charts"
+        },
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "dashboard",
+          "type": "object",
+          "root": true
+        }
+      ],
+      "description": "Save the charts of the questionnaire dashboard of the outbreak",
+      "http": {
+        "verb": "put",
+        "path": "/questionnaire-dashboard"
+      }
+    },
+    "prototype.getQuestionnaireDashboardVariables": {
+      "accepts": [
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "result",
+          "type": "object",
+          "root": true,
+          "description": "Questionnaires & fields of the outbreak, with how many records answered each variable & a suggestion of how to show it"
+        }
+      ],
+      "description": "Retrieve the variables that can be shown in the questionnaire dashboard",
+      "http": {
+        "verb": "get",
+        "path": "/questionnaire-dashboard/variables"
+      }
+    },
+    "prototype.getQuestionnaireDashboardStatistics": {
+      "accepts": [
+        {
+          "arg": "source",
+          "type": "string",
+          "required": true,
+          "description": "Questionnaire / fields (e.g. caseInvestigationTemplate, caseFields)"
+        },
+        {
+          "arg": "variable",
+          "type": "string",
+          "required": true,
+          "description": "Variable of the question / field"
+        },
+        {
+          "arg": "scale",
+          "type": "string",
+          "description": "Kind of variable: nominal, ordinal, discrete, continuous, date or text"
+        },
+        {
+          "arg": "filters",
+          "type": "object",
+          "description": "dateFrom, dateTo (YYYY-MM-DD), classifications & locationIds - must be a JSON-encoded string"
+        },
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "statistics",
+          "type": "object",
+          "root": true,
+          "description": "Number of records, of answered records & count of each answer"
+        }
+      ],
+      "description": "Count the answers of a variable of the questionnaire dashboard",
+      "http": {
+        "verb": "get",
+        "path": "/questionnaire-dashboard/statistics"
+      }
     }
   }
 }

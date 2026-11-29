@@ -212,10 +212,52 @@
       "translation": "{{value}} or more"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS": {
-      "translation": "Case data"
+      "translation": "Case record (registration data)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS_DESCRIPTION": {
+      "translation": "Sex, age, classification, outcome, residence & dates filled in when the case is registered."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE": {
+      "translation": "Case questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the cases, made for this outbreak."
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS": {
-      "translation": "Contact data"
+      "translation": "Contact record (registration data)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS_DESCRIPTION": {
+      "translation": "Sex, age, risk level, residence & dates filled in when the contact is registered."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE": {
+      "translation": "Contact questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the contacts."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE": {
+      "translation": "Event questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the events."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Case follow-up questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered in each follow-up of the cases."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Contact follow-up questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered in each follow-up of the contacts."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE": {
+      "translation": "Lab results questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered with each lab result."
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_FIELD_RESIDENCE_LOCATION": {
       "translation": "Residence location"
@@ -360,6 +402,15 @@
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST": {
       "translation": "Adjust"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST_AND_PREVIEW": {
+      "translation": "Adjust & see"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CLOSE": {
+      "translation": "Close"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_LIMIT": {
+      "translation": "The {{max}} questions answered by more records were selected, so the dashboard stays easy to read. {{count}} other suggested question(s) can be selected below."
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SEARCH": {
       "translation": "Search question"

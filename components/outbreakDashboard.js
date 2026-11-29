@@ -67,6 +67,7 @@ const MIN_ANSWERED_RATIO_TO_SELECT = 0.2;
 const SOURCES = {
   caseFields: {
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS_DESCRIPTION',
     collection: 'person',
     personType: PERSON_TYPE.CASE,
     dateField: 'dateOfReporting',
@@ -136,7 +137,8 @@ const SOURCES = {
     }]
   },
   caseInvestigationTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_CASE_INVESTIGATION_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'caseInvestigationTemplate',
     collection: 'person',
     personType: PERSON_TYPE.CASE,
@@ -145,6 +147,7 @@ const SOURCES = {
   },
   contactFields: {
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS_DESCRIPTION',
     collection: 'person',
     personType: PERSON_TYPE.CONTACT,
     dateField: 'dateOfReporting',
@@ -186,7 +189,8 @@ const SOURCES = {
     }]
   },
   contactInvestigationTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_CONTACT_INVESTIGATION_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'contactInvestigationTemplate',
     collection: 'person',
     personType: PERSON_TYPE.CONTACT,
@@ -194,7 +198,8 @@ const SOURCES = {
     permission: 'contact_list'
   },
   eventInvestigationTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_EVENT_INVESTIGATION_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'eventInvestigationTemplate',
     collection: 'person',
     personType: PERSON_TYPE.EVENT,
@@ -202,7 +207,8 @@ const SOURCES = {
     permission: 'event_list'
   },
   caseFollowUpTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_CASE_FOLLOWUP_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'caseFollowUpTemplate',
     collection: 'followUp',
     personType: PERSON_TYPE.CASE,
@@ -210,7 +216,8 @@ const SOURCES = {
     permission: 'follow_up_list'
   },
   contactFollowUpTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_CONTACT_FOLLOWUP_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'contactFollowUpTemplate',
     collection: 'followUp',
     personType: PERSON_TYPE.CONTACT,
@@ -218,7 +225,8 @@ const SOURCES = {
     permission: 'follow_up_list'
   },
   labResultsTemplate: {
-    label: 'LNG_OUTBREAK_FIELD_LABEL_LAB_RESULTS_TEMPLATE',
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'labResultsTemplate',
     collection: 'labResult',
     dateField: 'dateSampleTaken',
@@ -1148,6 +1156,7 @@ const getVariables = (outbreak, options) => {
       return {
         key: source.key,
         label: source.definition.label,
+        description: source.definition.description,
         allowed: false,
         total: 0,
         variables: []
@@ -1180,6 +1189,7 @@ const getVariables = (outbreak, options) => {
         .then((variables) => ({
           key: source.key,
           label: source.definition.label,
+          description: source.definition.description,
           allowed: true,
           total: info.total,
           variables

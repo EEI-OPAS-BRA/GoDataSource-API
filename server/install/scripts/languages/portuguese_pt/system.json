@@ -11338,6 +11338,12 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_OF_OUTBREAK": {
       "translation": "Painel do surto"
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_MESSAGE": {
+      "translation": "Contando quantos registros responderam cada pergunta, para sugerir os gráficos. Com muitos registros, pode levar alguns segundos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_TITLE": {
+      "translation": "Lendo as respostas do surto"
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_AGE": {
       "translation": "A idade é mostrada em faixas etárias. Ajuste os limites das faixas se precisar."
     },

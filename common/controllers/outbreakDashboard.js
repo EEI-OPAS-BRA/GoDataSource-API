@@ -72,12 +72,13 @@ module.exports = function (Outbreak) {
 
   /**
    * Questionnaires (& fields) of the outbreak that can be shown in the dashboard, with a suggestion for each variable
+   * @param counts false: without the counts of the answers (faster; the page doesn't need them, the builder does)
    * @param options
    * @param callback
    */
-  Outbreak.prototype.getQuestionnaireDashboardVariables = function (options, callback) {
+  Outbreak.prototype.getQuestionnaireDashboardVariables = function (counts, options, callback) {
     outbreakDashboard
-      .getVariables(this, options)
+      .getVariables(this, options, counts !== false)
       .then((result) => callback(null, result))
       .catch(callback);
   };

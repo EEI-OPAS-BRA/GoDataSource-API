@@ -76,6 +76,12 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_VARIABLES": {
       "translation": "Os questionários deste surto não têm perguntas que possam virar gráfico, ou você não tem acesso aos dados deles."
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_TITLE": {
+      "translation": "Lendo as respostas do surto"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_MESSAGE": {
+      "translation": "Contando quantos registros responderam cada pergunta, para sugerir os gráficos. Com muitos registros, pode levar alguns segundos."
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING": {
       "translation": "Gerando o painel"
     },

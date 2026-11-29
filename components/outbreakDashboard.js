@@ -356,6 +356,57 @@ const getAllowedScales = (variable) => {
 };
 
 /**
+ * Mongo expression of the value of the most recent answer of a list of answers ({value, date})
+ * (questions with answers over time keep several dated answers)
+ */
+const latestAnswerValue = (answers) => ({
+  $let: {
+    vars: {
+      answers: {
+        $cond: [{
+          $isArray: answers
+        }, answers, []]
+      }
+    },
+    in: {
+      $getField: {
+        field: 'value',
+        input: {
+          $ifNull: [{
+            $cond: [{
+              // one answer (most questions): no need to look for the most recent
+              $lte: [{
+                $size: '$$answers'
+              }, 1]
+            }, {
+              $first: '$$answers'
+            }, {
+              $reduce: {
+                input: '$$answers',
+                initialValue: null,
+                in: {
+                  $cond: [{
+                    $or: [{
+                      $eq: ['$$value', null]
+                    }, {
+                      $gt: [{
+                        $ifNull: ['$$this.date', null]
+                      }, {
+                        $ifNull: ['$$value.date', null]
+                      }]
+                    }]
+                  }, '$$this', '$$value']
+                }
+              }
+            }]
+          }, {}]
+        }
+      }
+    }
+  }
+});
+
+/**
  * Mongo expression of the value of a variable in a record
  * For questions, the most recent answer is used (questions with answers over time keep several dated answers)
  */
@@ -380,43 +431,7 @@ const getValueExpression = (variable, prefix) => {
   };
 
   // most recent answer
-  return {
-    $let: {
-      vars: {
-        answers: {
-          $cond: [{
-            $isArray: answers
-          }, answers, []]
-        }
-      },
-      in: {
-        $getField: {
-          field: 'value',
-          input: {
-            $ifNull: [{
-              $reduce: {
-                input: '$$answers',
-                initialValue: null,
-                in: {
-                  $cond: [{
-                    $or: [{
-                      $eq: ['$$value', null]
-                    }, {
-                      $gt: [{
-                        $ifNull: ['$$this.date', null]
-                      }, {
-                        $ifNull: ['$$value.date', null]
-                      }]
-                    }]
-                  }, '$$this', '$$value']
-                }
-              }
-            }, {}]
-          }
-        }
-      }
-    }
-  };
+  return latestAnswerValue(answers);
 };
 
 /**
@@ -937,6 +952,8 @@ const suggest = (variable, info, total) => {
 
 /**
  * How many records answered each variable of a source (& what the numbers / dates look like)
+ * One pass over the records: the answers of each record are unwound & grouped by variable
+ * (a sub-pipeline per variable reads every record once per variable, which is slow with many records)
  */
 const getSourceInfo = (outbreak, sourceKey, variables, options) => {
   if (!variables.length) {
@@ -946,7 +963,17 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
     });
   }
 
-  // one facet per variable
+  const names = variables.map((variable) => variable.variable);
+  const byScale = (scale) => variables
+    .filter((variable) => getAllowedScales(variable)[0] === scale)
+    .map((variable) => variable.variable);
+  const numberVariables = byScale('continuous');
+  const dateVariables = byScale('date');
+  const categoryFields = variables
+    .filter((variable) => variable.field && ['location', 'category'].indexOf(variable.field.kind) > -1)
+    .map((variable) => variable.variable);
+  const isField = !!SOURCES[sourceKey].fields;
+
   const fakeVariable = {
     field: {
       path: '_id'
@@ -954,60 +981,114 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
   };
   return getValuesPipeline(outbreak, sourceKey, fakeVariable, {}, options)
     .then((pipeline) => {
-      // replace the projection: keep every variable value
-      const projection = {
-        _id: 0
-      };
-      variables.forEach((variable, index) => {
-        projection[`v${index}`] = getValueExpression(variable);
-      });
+      // answered pairs {k: variable, v: value} of each record, filtered inside the record
+      // (filtering after unwinding every answer of every record is much slower)
       pipeline[pipeline.length - 1] = {
-        $project: projection
-      };
-
-      const facet = {
-        total: [{
-          $count: 'count'
-        }]
-      };
-      variables.forEach((variable, index) => {
-        const field = `$v${index}`;
-        const answered = {
-          $match: {
-            $expr: {
-              $and: [{
-                $ne: [{
-                  $ifNull: [field, null]
-                }, null]
-              }, {
-                $ne: [field, '']
-              }, {
-                $ne: [field, []]
-              }]
+        $project: {
+          _id: 0,
+          pairs: {
+            $filter: {
+              input: isField ?
+                variables.map((variable) => ({
+                  k: {
+                    $literal: variable.variable
+                  },
+                  v: `$${variable.field.path}`
+                })) : {
+                  $map: {
+                    input: {
+                      $objectToArray: {
+                        $ifNull: ['$questionnaireAnswers', {}]
+                      }
+                    },
+                    in: {
+                      k: '$$this.k',
+                      v: latestAnswerValue('$$this.v')
+                    }
+                  }
+                },
+              cond: {
+                $and: [{
+                  $in: ['$$this.k', names]
+                }, {
+                  $ne: [{
+                    $ifNull: ['$$this.v', null]
+                  }, null]
+                }, {
+                  $ne: ['$$this.v', '']
+                }, {
+                  $ne: ['$$this.v', []]
+                }]
+              }
             }
           }
-        };
-        const scales = getAllowedScales(variable);
-        if (scales[0] === 'continuous') {
-          facet[`v${index}`] = [answered, {
+        }
+      };
+
+      pipeline.push({
+        $facet: {
+          total: [{
+            $count: 'count'
+          }],
+          variables: [{
+            $unwind: '$pairs'
+          }, {
             $project: {
+              k: '$pairs.k',
+              v: '$pairs.v'
+            }
+          }, {
+            $project: {
+              k: 1,
               number: {
-                $convert: {
-                  input: field,
-                  to: 'double',
-                  onError: null,
-                  onNull: null
-                }
+                $cond: [{
+                  $in: ['$k', numberVariables]
+                }, {
+                  $convert: {
+                    input: '$v',
+                    to: 'double',
+                    onError: null,
+                    onNull: null
+                  }
+                }, null]
+              },
+              category: {
+                $cond: [{
+                  $in: ['$k', categoryFields]
+                }, '$v', null]
+              },
+              day: {
+                $cond: [{
+                  $in: ['$k', dateVariables]
+                }, {
+                  $cond: [{
+                    $eq: [{
+                      $type: '$v'
+                    }, 'date']
+                  }, {
+                    $dateToString: {
+                      date: '$v',
+                      format: '%Y-%m-%d'
+                    }
+                  }, {
+                    $substrCP: [{
+                      $toString: '$v'
+                    }, 0, 10]
+                  }]
+                }, null]
               }
             }
           }, {
             $group: {
-              _id: null,
+              _id: '$k',
               answered: {
                 $sum: 1
               },
-              values: {
+              numbers: {
                 $addToSet: '$number'
+              },
+              categories: {
+                $addToSet: '$category'
               },
               min: {
                 $min: '$number'
@@ -1027,80 +1108,36 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
                     }]
                   }, 1, 0]
                 }
-              }
-            }
-          }, {
-            $project: {
-              answered: 1,
-              notIntegers: 1,
-              min: 1,
-              max: 1,
-              distinct: {
-                $size: '$values'
-              }
-            }
-          }];
-        } else if (scales[0] === 'date') {
-          facet[`v${index}`] = [answered, {
-            $project: {
-              day: {
-                $cond: [{
-                  $eq: [{
-                    $type: field
-                  }, 'date']
-                }, {
-                  $dateToString: {
-                    date: field,
-                    format: '%Y-%m-%d'
-                  }
-                }, {
-                  $substrCP: [{
-                    $toString: field
-                  }, 0, 10]
-                }]
-              }
-            }
-          }, {
-            $group: {
-              _id: null,
-              answered: {
-                $sum: 1
               },
-              min: {
+              firstDay: {
                 $min: '$day'
               },
-              max: {
+              lastDay: {
                 $max: '$day'
               }
             }
-          }];
-        } else if (variable.field && ['location', 'category'].indexOf(variable.field.kind) > -1) {
-          facet[`v${index}`] = [answered, {
-            $group: {
-              _id: null,
-              answered: {
-                $sum: 1
-              },
-              values: {
-                $addToSet: field
-              }
-            }
           }, {
             $project: {
               answered: 1,
-              distinct: {
-                $size: '$values'
+              min: 1,
+              max: 1,
+              notIntegers: 1,
+              firstDay: 1,
+              lastDay: 1,
+              // nulls (answers of other kinds of variable / not numbers) aren't values
+              distinctNumbers: {
+                $size: {
+                  $setDifference: ['$numbers', [null]]
+                }
+              },
+              distinctCategories: {
+                $size: {
+                  $setDifference: ['$categories', [null]]
+                }
               }
             }
-          }];
-        } else {
-          facet[`v${index}`] = [answered, {
-            $count: 'answered'
-          }];
+          }]
         }
-      });
-      pipeline.push({
-        $facet: facet
       });
 
       return getCollection(sourceKey)
@@ -1111,25 +1148,29 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
     })
     .then((result) => {
       const facet = result[0] || {};
+      const found = {};
+      (facet.variables || []).forEach((item) => {
+        found[item._id] = item;
+      });
       const info = {
         total: _.get(facet, 'total[0].count', 0),
         variables: {}
       };
-      variables.forEach((variable, index) => {
-        const data = _.get(facet, `v${index}[0]`) || {};
+      variables.forEach((variable) => {
+        const data = found[variable.variable] || {};
         const item = {
           answered: data.answered || 0
         };
-        if (data.distinct !== undefined) {
-          item.distinct = data.distinct;
-        }
-        if (data.notIntegers !== undefined) {
-          item.integers = data.notIntegers === 0;
-        }
-        if (typeof data.min === 'number' && typeof data.max === 'number') {
-          item.range = data.max - data.min;
-        } else if (data.min && data.max) {
-          const span = (new Date(data.max) - new Date(data.min)) / 86400000;
+        if (numberVariables.indexOf(variable.variable) > -1) {
+          item.distinct = data.distinctNumbers || 0;
+          item.integers = !data.notIntegers;
+          if (typeof data.min === 'number' && typeof data.max === 'number') {
+            item.range = data.max - data.min;
+          }
+        } else if (categoryFields.indexOf(variable.variable) > -1) {
+          item.distinct = data.distinctCategories || 0;
+        } else if (dateVariables.indexOf(variable.variable) > -1 && data.firstDay && data.lastDay) {
+          const span = (new Date(data.lastDay) - new Date(data.firstDay)) / 86400000;
           item.daysSpan = isNaN(span) ? 0 : Math.round(span);
         }
         info.variables[variable.variable] = item;
@@ -1139,9 +1180,32 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
 };
 
 /**
+ * Number of records of a source that the user can see
+ */
+const countSourceRecords = (outbreak, sourceKey, options) => {
+  const fakeVariable = {
+    field: {
+      path: '_id'
+    }
+  };
+  return getValuesPipeline(outbreak, sourceKey, fakeVariable, {}, options)
+    .then((pipeline) => {
+      pipeline[pipeline.length - 1] = {
+        $count: 'count'
+      };
+      return getCollection(sourceKey)
+        .aggregate(pipeline, {
+          allowDiskUse: true
+        })
+        .toArray();
+    })
+    .then((result) => _.get(result, '[0].count', 0));
+};
+
+/**
  * Sources of the outbreak & their variables, with how many records answered each one & how to show it
  */
-const getVariables = (outbreak, options) => {
+const getVariables = (outbreak, options, withCounts = true) => {
   const sources = SOURCES_ORDER
     .map((sourceKey) => ({
       key: sourceKey,
@@ -1163,7 +1227,14 @@ const getVariables = (outbreak, options) => {
       };
     }
 
-    return getSourceInfo(outbreak, source.key, source.variables, options)
+    // without counts: only the number of records (fast), the answers aren't read
+    const infoPromise = withCounts ?
+      getSourceInfo(outbreak, source.key, source.variables, options) :
+      countSourceRecords(outbreak, source.key, options).then((total) => ({
+        total,
+        variables: {}
+      }));
+    return infoPromise
       .then((info) => Promise.all(source.variables.map((variable) => getVariableOptions(variable)
         .then((answers) => {
           const variableInfo = info.variables[variable.variable] || {

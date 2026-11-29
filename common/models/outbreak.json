@@ -10765,6 +10765,11 @@
     "prototype.getQuestionnaireDashboardVariables": {
       "accepts": [
         {
+          "arg": "counts",
+          "type": "boolean",
+          "description": "false: without the counts of the answers of each variable (faster)"
+        },
+        {
           "arg": "options",
           "type": "object",
           "http": "optionsFromRequest"

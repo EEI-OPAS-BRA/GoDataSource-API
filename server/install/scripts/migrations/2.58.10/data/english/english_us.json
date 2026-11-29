@@ -76,6 +76,12 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_VARIABLES": {
       "translation": "The questionnaires of this outbreak have no question that can be shown in a chart, or you can't see their data."
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_TITLE": {
+      "translation": "Reading the answers of the outbreak"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_MESSAGE": {
+      "translation": "Counting how many records answered each question, to suggest the charts. With many records it can take a few seconds."
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING": {
       "translation": "Generating the dashboard"
     },

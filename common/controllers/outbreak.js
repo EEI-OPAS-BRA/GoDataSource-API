@@ -104,6 +104,7 @@ module.exports = function (Outbreak) {
   require('./outbreakCOT')(Outbreak);
   require('./outbreakPeople')(Outbreak);
   require('./outbreakCluster')(Outbreak);
+  require('./outbreakDashboard')(Outbreak);
 
   const personRelations = [
     {

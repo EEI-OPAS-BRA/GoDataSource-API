@@ -10756,9 +10756,10 @@
           "root": true
         }
       ],
-      "description": "Save the charts of the questionnaire dashboard of the outbreak",
+      "description": "Save the charts of the questionnaire dashboard of the outbreak (also of an outbreak that isn't the active one: only how its data is shown)",
       "http": {
-        "verb": "put",
+        "verb": "post",
+        "ignoreActiveOutbreak": true,
         "path": "/questionnaire-dashboard"
       }
     },

@@ -145,6 +145,12 @@
     "LNG_ADDRESS_LABEL_NO_ADDRESSES": {
       "translation": "Nenhum endereço"
     },
+    "LNG_ADDRESS_LABEL_POSTAL_CODE_LOOKUP_FAILED": {
+      "translation": "Não foi possível consultar o CEP agora, preencha o endereço manualmente"
+    },
+    "LNG_ADDRESS_LABEL_POSTAL_CODE_NOT_FOUND": {
+      "translation": "CEP não encontrado, confira o número ou preencha o endereço manualmente"
+    },
     "LNG_ADD_ADDRESS_TAB_ADD_LOCATION_MESSAGE": {
       "translation": "Escolher local"
     },
@@ -5544,6 +5550,12 @@
     },
     "LNG_OUTBREAK_FIELD_LABEL_DURATION_FOLLOWUP_DAYS_DESCRIPTION_CASES": {
       "translation": "Por quantos dias o acompanhamento dos casos deste surto deve ser realizado, a partir da data de início dos sintomas?"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE": {
+      "translation": "CEP nos endereços"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE_DESCRIPTION": {
+      "translation": "Quando ativado, o CEP aparece em todos os endereços e, ao digitar um CEP válido, Logradouro, Bairro e Cidade são preenchidos pelo ViaCEP. Quando desativado, o CEP fica oculto nos endereços"
     },
     "LNG_OUTBREAK_FIELD_LABEL_END_DATE": {
       "translation": "Data final"

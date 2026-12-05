@@ -262,6 +262,11 @@
       "type": "boolean",
       "default": false
     },
+    "enablePostalCode": {
+      "description": "Flag specifying if the postal code is shown on the addresses and used to fill in the street, neighborhood and city from ViaCEP. Default: true",
+      "type": "boolean",
+      "default": true
+    },
     "allowedRefDataItems": {
       "type": "allowedRefData"
     },

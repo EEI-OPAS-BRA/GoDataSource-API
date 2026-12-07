@@ -5555,7 +5555,7 @@
       "translation": "CEP nos endereços"
     },
     "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE_DESCRIPTION": {
-      "translation": "Quando ativado, o CEP aparece em todos os endereços e, ao digitar um CEP válido, Logradouro, Bairro e Cidade são preenchidos pelo ViaCEP. Quando desativado, o CEP fica oculto nos endereços"
+      "translation": "Quando ativado, o CEP aparece em todos os endereços e, ao digitar um CEP válido, Logradouro, Bairro e Cidade são preenchidos pelo ViaCEP, e também o Local quando o município está cadastrado nas localidades. Quando desativado, o CEP fica oculto nos endereços"
     },
     "LNG_OUTBREAK_FIELD_LABEL_END_DATE": {
       "translation": "Data final"

@@ -5380,6 +5380,9 @@
     "LNG_OUTBREAK_FIELD_LABEL_ACTIVE": {
       "translation": "Ativo?"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_ADDRESSES": {
+      "translation": "Endereços"
+    },
     "LNG_OUTBREAK_FIELD_LABEL_ALLOWED_REF_DATA_ITEMS": {
       "translation": "Dados de referência"
     },
@@ -5457,6 +5460,9 @@
     },
     "LNG_OUTBREAK_FIELD_LABEL_CHECK_LAST_CONTACT_DATE_AGAINST_DATE_OF_ONSET_DESCRIPTION": {
       "translation": "Um aviso será exibido se a data do último contato for anterior à data de início dos sintomas. Você ainda poderá salvar os dados sem precisar resolver o aviso"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_CONTACTS": {
+      "translation": "Contatos"
     },
     "LNG_OUTBREAK_FIELD_LABEL_CONTACT_FOLLOWUP_TEMPLATE": {
       "translation": "Modelo de acompanhamento de contato"
@@ -5659,6 +5665,9 @@
     "LNG_OUTBREAK_FIELD_LABEL_FOLLOW_UP_CONTACTS": {
       "translation": "Acompanhamento de contatos"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_GEOGRAPHIC_RESTRICTION": {
+      "translation": "Restrição geográfica"
+    },
     "LNG_OUTBREAK_FIELD_LABEL_ID": {
       "translation": "ID"
     },
@@ -5737,6 +5746,9 @@
     "LNG_OUTBREAK_FIELD_LABEL_PREVENT_ADDRESS_DELETION_DESCRIPTION": {
       "translation": "Quando ativado, o botão de excluir fica indisponível nos blocos de endereço de casos, contatos e contatos de contatos"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_QUESTIONNAIRES": {
+      "translation": "Questionários"
+    },
     "LNG_OUTBREAK_FIELD_LABEL_REPORT": {
       "translation": "Relatórios"
     },
@@ -5745,6 +5757,9 @@
     },
     "LNG_OUTBREAK_FIELD_LABEL_START_DATE_DESCRIPTION": {
       "translation": "Apenas para informação."
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_TEAM_NOTIFICATION": {
+      "translation": "Notificação de equipes"
     },
     "LNG_OUTBREAK_FIELD_LABEL_UPDATED_AT": {
       "translation": "Atualizado em"

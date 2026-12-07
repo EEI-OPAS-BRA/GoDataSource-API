@@ -7,6 +7,21 @@
     "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE_DESCRIPTION": {
       "translation": "When enabled, the postal code is shown on every address and typing a valid Brazilian postal code (CEP) fills in the street, neighborhood and city from ViaCEP, and also the location when the city is registered in the locations. When disabled, the postal code is hidden on the addresses"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_GEOGRAPHIC_RESTRICTION": {
+      "translation": "Geographic restriction"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_CONTACTS": {
+      "translation": "Contacts"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_ADDRESSES": {
+      "translation": "Addresses"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_QUESTIONNAIRES": {
+      "translation": "Questionnaires"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_TEAM_NOTIFICATION": {
+      "translation": "Team notification"
+    },
     "LNG_ADDRESS_LABEL_POSTAL_CODE_LOOKUP_FAILED": {
       "translation": "The postal code could not be looked up right now, fill in the address manually"
     },

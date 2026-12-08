@@ -1425,26 +1425,57 @@ module.exports = function (FollowUp) {
           }
         };
 
-        // is residence-chain access enabled for this outbreak ?
-        const residenceChainEnabled = outbreak && outbreak.allowResidenceChainAccess === true;
+        // are these accesses enabled for this outbreak ?
+        const notificationCaseEnabled = outbreak.allowNotificationLocationAccess === true;
+        const residenceChainEnabled = outbreak.allowResidenceChainAccess === true;
 
-        // when enabled, also reveal follow-ups of the direct contacts of cases the user owns by residence
-        const buildLocationsQuery = residenceChainEnabled ?
-          app.models.person.getResidentCaseContactIds(outbreak.id, userAllowedLocationsIds)
-            .then(contactIds => contactIds.length ?
+        // people visible to the user without residing in the allowed locations
+        const visiblePeopleClauses = app.models.person.getBaseLocationClauses(userAllowedLocationsIds);
+        if (notificationCaseEnabled) {
+          visiblePeopleClauses.push({
+            type: 'LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CASE',
+            notificationLocationId: {
+              inq: userAllowedLocationsIds
+            }
+          });
+        }
+
+        // also reveal the follow-ups of those people and of the direct contacts of cases the user owns by residence
+        const buildLocationsQuery = Promise
+          .all([
+            app.models.person.rawFind(
+              {
+                outbreakId: outbreak.id,
+                usualPlaceOfResidenceLocationId: {
+                  nin: userAllowedLocationsIds
+                },
+                or: visiblePeopleClauses
+              },
+              {
+                projection: {
+                  _id: 1
+                }
+              }
+            ),
+            residenceChainEnabled ?
+              app.models.person.getResidentCaseContactIds(outbreak.id, userAllowedLocationsIds) :
+              []
+          ])
+          .then(([people, contactIds]) => {
+            const personIds = _.uniq(people.map(person => person.id).concat(contactIds));
+            return personIds.length ?
               {
                 or: [
                   baseLocationsQuery,
                   {
                     personId: {
-                      inq: contactIds
+                      inq: personIds
                     }
                   }
                 ]
               } :
-              baseLocationsQuery
-            ) :
-          Promise.resolve(baseLocationsQuery);
+              baseLocationsQuery;
+          });
 
         // append input query and update where to only query for allowed locations
         return buildLocationsQuery

@@ -715,9 +715,9 @@ O bloco também grava no `.env` o nome do banco (`GODATA_DB`), a porta (`GODATA_
 antiga atendia (`GODATA_BIND`: `127.0.0.1` se ela atendia só no próprio servidor, `0.0.0.0` nos outros casos), para
 que o sistema continue no mesmo endereço. Ele roda o `node` da imagem num contêiner temporário, com o seu usuário e o
 grupo 1000, e mostra só os nomes das chaves, nunca os valores. Se `config/` já tem esses arquivos, o bloco para sem
-alterar nada. O Docker publica a porta por fora do `ufw`: se o `ufw` fechava a porta antiga, grave
-`GODATA_BIND=127.0.0.1` no `.env` depois do bloco, ou feche a porta no firewall de rede (veja
-**Acesso dos usuários** no [manual de instalação](instalacao.md)).
+alterar nada. Confira o `GODATA_BIND` no `.env` depois do bloco: se só o
+próprio servidor deve chegar ao Go.Data, grave `GODATA_BIND=127.0.0.1` (veja **Abertura para a rede** no
+[manual de instalação](instalacao.md)).
 
 ```bash
 cd "$GODATA_DIR"

@@ -715,9 +715,9 @@ The block also writes to `.env` the database name (`GODATA_DB`), the port (`GODA
 API listened on (`GODATA_BIND`: `127.0.0.1` if it listened on the server itself only, `0.0.0.0` otherwise), so the
 system keeps the same address. It runs the image's `node` in a temporary container, with your user and group 1000,
 and shows only the key names, never the values. If `config/` already has these files, the block stops without
-changing anything. Docker publishes the port outside `ufw`: if `ufw` closed the old port, write
-`GODATA_BIND=127.0.0.1` in `.env` after the block, or close the port in the network firewall (see
-**Access by the users** in the [installation manual](installation.md)).
+changing anything. Check `GODATA_BIND` in `.env` after the block: if only the server itself
+should reach Go.Data, write `GODATA_BIND=127.0.0.1` (see **Opening to the network** in the
+[installation manual](installation.md)).
 
 ```bash
 cd "$GODATA_DIR"

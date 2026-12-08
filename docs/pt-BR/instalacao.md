@@ -29,8 +29,7 @@
 - Pelo menos 4 GB de memória e 20 GB livres em disco, além do espaço dos dados, dos dumps e dos backups.
 - Um usuário do Ubuntu que não seja o `root` e que possa usar o `sudo`. Todos os passos são executados com esse
   usuário.
-- Um endereço (nome no DNS) pelo qual os usuários vão abrir o sistema, servido em HTTPS por um proxy da instituição:
-  este manual não configura o HTTPS (veja **Acesso dos usuários**).
+- O endereço (nome no DNS) pelo qual os usuários vão abrir o sistema.
 
 Para conferir o processador antes de escolher o servidor:
 
@@ -42,7 +41,7 @@ Resultado esperado: `avx`. Se nada aparecer, o processador não tem AVX.
 
 O caminho A segue o modelo das instalações atuais com pm2. O caminho B não exige instalar o MongoDB nem o Node.js no
 servidor, e a atualização se resume a trocar a versão da imagem. Faça só um dos dois caminhos e depois siga as seções
-**Primeiro acesso**, **Conferência final** e **Acesso dos usuários**.
+**Primeiro acesso**, **Conferência final** e **Abertura para a rede**.
 
 ## Caminho A: pm2
 
@@ -290,8 +289,8 @@ Resultado esperado: o `npm ci` termina sem erro (avisos `npm warn` podem aparece
 
 ### A8. Configure
 
-O bloco grava a porta em `config/config.json` e deixa o Go.Data só no próprio servidor (`127.0.0.1`) até o proxy
-HTTPS da instituição ficar na frente dele (veja **Acesso dos usuários**).
+O bloco grava a porta em `config/config.json` e deixa o Go.Data só no próprio servidor (`127.0.0.1`) até o passo
+**Abertura para a rede**.
 
 ```bash
 node -e '
@@ -541,8 +540,7 @@ e execute o bloco de novo.
 
 O bloco cria o `.env` com as chaves de `.env.example` e duas senhas sorteadas pelo `openssl`: a do usuário `root` do
 MongoDB e a do usuário `godata`, que o Go.Data usa. Só o seu usuário lê o arquivo. As senhas não aparecem na tela.
-`GODATA_BIND=127.0.0.1` deixa o Go.Data só no próprio servidor até o proxy HTTPS da instituição ficar na frente dele
-(veja **Acesso dos usuários**).
+`GODATA_BIND=127.0.0.1` deixa o Go.Data só no próprio servidor até o passo **Abertura para a rede**.
 
 ```bash
 cd "$GODATA_DIR"
@@ -629,9 +627,8 @@ backups para fora do servidor.
 
 ## Primeiro acesso
 
-O Go.Data atende só no próprio servidor, e o acesso não é cifrado até o proxy HTTPS da instituição ficar na frente
-dele (veja **Acesso dos usuários**). Faça o primeiro acesso por um túnel SSH, num terminal do seu computador (no
-Windows 10 ou mais novo, o PowerShell tem o comando `ssh`). Troque `usuario@servidor` pelo seu usuário e pelo
+O Go.Data atende só no próprio servidor. Faça o primeiro acesso, com a troca da senha do administrador, por um túnel
+SSH, num terminal do seu computador (no Windows 10 ou mais novo, o PowerShell tem o comando `ssh`). Troque `usuario@servidor` pelo seu usuário e pelo
 endereço do servidor. O primeiro `3000` é a porta no seu computador, usada no endereço do navegador; se `GODATA_PORT`
 não é `3000`, troque o segundo pelo valor dela.
 
@@ -828,13 +825,10 @@ Resultado esperado:
 Confira também no navegador, pelo túnel SSH do **Primeiro acesso**, o login, a versão na tela de login e, em
 **Sistema > Backups**, o **Local** dos backups (`/opt/godata/backups` nos dois caminhos).
 
-## Acesso dos usuários
+## Abertura para a rede
 
-Este manual não configura o HTTPS. Não abra o Go.Data para os usuários, nem para a internet, em HTTP sem cifra: os
-usuários chegam a ele pelo proxy HTTPS da instituição, no endereço público do passo 2 do
-[manual de configuração](configuracao.md), com `"protocol": "https"`. Um proxy neste servidor chega ao Go.Data em
-`http://127.0.0.1:3000`, e nada mais muda. Para um proxy em outro servidor, o Go.Data precisa atender no endereço
-deste servidor na rede do proxy: no Docker, grave esse endereço em `GODATA_BIND` no `.env` e rode
-`docker compose up -d`; no pm2, grave-o em `"host"` no `config/config.json` e siga o passo 4 do manual de
-configuração. Depois, deixe só o proxy chegar a essa porta. No Docker, o `ufw` não filtra a porta publicada, porque o
-Docker grava as próprias regras de firewall: use o firewall de rede da instituição.
+Faça este passo só depois de trocar a senha do `admin@who.int`. Com `127.0.0.1`, só o próprio servidor chega ao
+Go.Data. Para ele atender num endereço de rede do servidor:
+
+- No Docker, grave esse endereço em `GODATA_BIND` no `.env` e rode `docker compose up -d` na pasta da instalação.
+- No pm2, grave-o em `"host"` no `config/config.json` e siga o passo 4 do [manual de configuração](configuracao.md).

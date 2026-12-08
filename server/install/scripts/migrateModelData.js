@@ -701,13 +701,25 @@ const migrationVersions = [{
     fileName: 'languageToken.js',
     actions: [{
       name: 'createUpdateLanguageTokens',
-      buildNo: 8
+      buildNo: 23
     }, {
       name: 'createUpdateSingleEnglishLanguageTokens',
       buildNo: 1
     }, {
       name: 'createUpdatePortugueseLanguageTokens',
-      buildNo: 8
+      buildNo: 23
+    }]
+  }, {
+    fileName: 'upstreamServer.js',
+    actions: [{
+      name: 'disableSyncOnEveryChange',
+      buildNo: 1
+    }, {
+      name: 'chooseOutbreaksExplicitly',
+      buildNo: 1
+    }, {
+      name: 'saveLastReceivedSyncs',
+      buildNo: 1
     }]
   }]
 }, {
@@ -797,6 +809,33 @@ const migrationVersions = [{
     fileName: 'teamNotification.js',
     actions: [{
       name: 'migrateTeamIdToTeamIds',
+      buildNo: 1
+    }]
+  }]
+}, {
+  version: '2.58.10',
+  scripts: [{
+    fileName: 'languageToken.js',
+    actions: [{
+      name: 'createUpdateLanguageTokens',
+      buildNo: 1
+    }, {
+      name: 'createUpdatePortugueseLanguageTokens',
+      buildNo: 1
+    }]
+  }, {
+    fileName: 'role.js',
+    actions: [{
+      name: 'addQuestionnaireDashboardPermissions',
+      buildNo: 1
+    }]
+  }]
+}, {
+  version: '2.58.11',
+  scripts: [{
+    fileName: 'languageToken.js',
+    actions: [{
+      name: 'createUpdateLanguageTokens',
       buildNo: 1
     }]
   }]

@@ -164,6 +164,22 @@
     "dataSource": "mongoDb",
     "public": true
   },
+  "syncOutbreakMapping": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
+  "outbreakDashboard": {
+    "dataSource": "mongoDb",
+    "public": false
+  },
+  "syncOutbreakAccess": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
+  "upstreamOutbreakAccess": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
   "dataBackup": {
     "dataSource": null,
     "public": false

@@ -1,0 +1,563 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_LAYOUT_MENU_ITEM_OUTBREAK_DASHBOARD_LABEL": {
+      "translation": "Outbreak dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TITLE": {
+      "translation": "Outbreak dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_OF_OUTBREAK": {
+      "translation": "Dashboard of the outbreak"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NO_OUTBREAK": {
+      "translation": "Select an outbreak to see its dashboard."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_LOAD_FAILED": {
+      "translation": "The dashboard couldn't be loaded."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_RETRY": {
+      "translation": "Try again"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHARTS_COUNT": {
+      "translation": "{{count}} chart(s)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_UPDATED_AT": {
+      "translation": "Changed on {{date}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTERS": {
+      "translation": "Filters"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REFRESH": {
+      "translation": "Update the data"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EXPORT_ALL": {
+      "translation": "Export every table (CSV)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EDIT": {
+      "translation": "Edit dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART": {
+      "translation": "Add chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR": {
+      "translation": "Remove every chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR_TITLE": {
+      "translation": "Remove every chart?"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR_MESSAGE": {
+      "translation": "The dashboard of this outbreak goes back to empty. The data of the records isn't changed."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SAVING": {
+      "translation": "Saving…"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_TITLE": {
+      "translation": "This outbreak doesn't have a dashboard yet"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_MESSAGE": {
+      "translation": "See the answers of the questionnaires in charts, with counts and percentages, without exporting the data. The dashboard is made from the questionnaires of this outbreak: each outbreak has its own."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_1": {
+      "translation": "Choose the questionnaires to analyze"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_2": {
+      "translation": "Accept or adjust the chart suggested for each question"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_3": {
+      "translation": "The dashboard is generated with the answers already registered"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CREATE": {
+      "translation": "Create dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_RIGHTS": {
+      "translation": "Ask someone who can edit the dashboard to create it."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_VARIABLES": {
+      "translation": "The questionnaires of this outbreak have no question that can be shown in a chart, or you can't see their data."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_TITLE": {
+      "translation": "Reading the answers of the outbreak"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_MESSAGE": {
+      "translation": "Counting how many records answered each question, to suggest the charts. With many records it can take a few seconds."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING": {
+      "translation": "Generating the dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING_PROGRESS": {
+      "translation": "Counting the answers: {{done}} of {{total}} charts"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_FROM": {
+      "translation": "From"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_TO": {
+      "translation": "To"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_PERIOD": {
+      "translation": "Period"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_PERIOD_HELP": {
+      "translation": "Date of reporting of cases & contacts, date of follow-ups & date the sample was taken of lab results."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLASSIFICATION": {
+      "translation": "Case classification"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLASSIFICATION_HELP": {
+      "translation": "Applies to the charts of cases & lab results."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_LOCATION": {
+      "translation": "Residence location"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_APPLY": {
+      "translation": "Apply"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLEAR": {
+      "translation": "Clear"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTERED": {
+      "translation": "Filtered by"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_ACTIONS": {
+      "translation": "Options of the chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SHOW_TABLE": {
+      "translation": "Show table"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SHOW_CHART": {
+      "translation": "Show chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EXPORT_CSV": {
+      "translation": "Export table (CSV)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EXPORT_IMAGE": {
+      "translation": "Download image (PNG)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EDIT_CHART": {
+      "translation": "Edit chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_FULL_WIDTH": {
+      "translation": "Full width"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_HALF_WIDTH": {
+      "translation": "Half width"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_MOVE_BEFORE": {
+      "translation": "Move back"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_MOVE_AFTER": {
+      "translation": "Move forward"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_REMOVE_CHART": {
+      "translation": "Remove chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REMOVE_CHART_TITLE": {
+      "translation": "Remove chart?"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REMOVE_CHART_MESSAGE": {
+      "translation": "The chart \"{{title}}\" leaves the dashboard. It can be added again at any time."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_ANSWERED": {
+      "translation": "answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MISSING": {
+      "translation": "no answer"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_COVERAGE": {
+      "translation": "answered"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MEAN": {
+      "translation": "mean"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MEDIAN": {
+      "translation": "median"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_RANGE": {
+      "translation": "min – max"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_SD": {
+      "translation": "std. deviation"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_FAILED": {
+      "translation": "The answers couldn't be counted."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_VARIABLE_MISSING": {
+      "translation": "The question \"{{variable}}\" isn't in the questionnaire anymore. Edit or remove this chart."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NO_ANSWERS": {
+      "translation": "No answers yet"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_ANSWER": {
+      "translation": "Answer"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_COUNT": {
+      "translation": "Count"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_PERCENT": {
+      "translation": "Percent"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_NO_ANSWER": {
+      "translation": "No answer"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_MULTIPLE": {
+      "translation": "More than one option can be chosen in each record, so the percentages (of the records that answered) add up to more than 100%."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_TEXT": {
+      "translation": "Free text: the most frequent answers, ignoring upper / lower case."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TEXT_OTHERS": {
+      "translation": "Other answers ({{count}})"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_UP_TO": {
+      "translation": "up to {{value}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_BETWEEN": {
+      "translation": "{{from}} – {{to}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_OR_MORE": {
+      "translation": "{{value}} or more"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS": {
+      "translation": "Case record (registration data)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS_DESCRIPTION": {
+      "translation": "Sex, age, classification, outcome, residence & dates filled in when the case is registered."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE": {
+      "translation": "Case questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the cases, made for this outbreak."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS": {
+      "translation": "Contact record (registration data)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS_DESCRIPTION": {
+      "translation": "Sex, age, risk level, residence & dates filled in when the contact is registered."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE": {
+      "translation": "Contact questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the contacts."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE": {
+      "translation": "Event questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions of the investigation of the events."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Case follow-up questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered in each follow-up of the cases."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Contact follow-up questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered in each follow-up of the contacts."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE": {
+      "translation": "Lab results questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Questions answered with each lab result."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FIELD_RESIDENCE_LOCATION": {
+      "translation": "Residence location"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_NOMINAL": {
+      "translation": "Categories"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_NOMINAL_DESCRIPTION": {
+      "translation": "Qualitative nominal: categories without order (e.g. sex, municipality, kind of exposure). Bar or pie chart."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_ORDINAL": {
+      "translation": "Ordered categories"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_ORDINAL_DESCRIPTION": {
+      "translation": "Qualitative ordinal: categories with an order (e.g. intensity of the symptoms). Bars in the chosen order."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DISCRETE": {
+      "translation": "Counted numbers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DISCRETE_DESCRIPTION": {
+      "translation": "Quantitative discrete: whole numbers counted one by one (e.g. number of contacts, doses). Bar chart."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_CONTINUOUS": {
+      "translation": "Numbers in ranges"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_CONTINUOUS_DESCRIPTION": {
+      "translation": "Quantitative continuous: numbers grouped in ranges (e.g. age, temperature). Histogram."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DATE": {
+      "translation": "Dates"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DATE_DESCRIPTION": {
+      "translation": "Answers counted per day, week or month. Line or bar chart over time."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_TEXT": {
+      "translation": "Free text"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_TEXT_DESCRIPTION": {
+      "translation": "The most frequent written answers."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_BAR": {
+      "translation": "Bars"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_PIE": {
+      "translation": "Pie"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_HISTOGRAM": {
+      "translation": "Histogram"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_LINE": {
+      "translation": "Line"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_DAY": {
+      "translation": "Per day"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_WEEK": {
+      "translation": "Per week"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_MONTH": {
+      "translation": "Per month"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_HALF": {
+      "translation": "Half width"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_FULL": {
+      "translation": "Full width"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_MULTIPLE": {
+      "translation": "More than one option can be chosen: bars show how many records chose each option."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_AGE": {
+      "translation": "Age is shown in age groups. Adjust the limits of the groups if needed."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_DISCRETE": {
+      "translation": "The answers are whole numbers with few different values: suggested counting them one by one. If they are measurements, choose \"Numbers in ranges\"."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_CONTINUOUS": {
+      "translation": "The answers are numbers that vary a lot: suggested grouping them in ranges. If they are counts, choose \"Counted numbers\"."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_TEXT": {
+      "translation": "Written answers are rarely the same, so this question isn't selected by default."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_EPI_CURVE": {
+      "translation": "Date of reporting over time: the epidemic curve of the outbreak."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_CONDITIONAL": {
+      "translation": "This question depends on the answer of another one: \"no answer\" also counts the records that didn't need to answer it."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_UNANSWERED": {
+      "translation": "Show {{count}} question(s) without answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_HIDE_UNANSWERED": {
+      "translation": "Hide the {{count}} question(s) without answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_SOURCES": {
+      "translation": "Questionnaires"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_REVIEW": {
+      "translation": "Review"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_GENERATE": {
+      "translation": "Dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCES_TITLE": {
+      "translation": "What do you want to analyze?"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCES_HELP": {
+      "translation": "Choose the questionnaires of the outbreak. Next, the questions that can become charts are listed with a suggestion for each one."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCE_STATS": {
+      "translation": "{{variables}} questions, {{answered}} with answers · {{records}} records"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NO_SOURCES": {
+      "translation": "There is nothing that can be shown in this outbreak."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NEXT": {
+      "translation": "Next"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BACK": {
+      "translation": "Back"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_REVIEW_TITLE": {
+      "translation": "Review the charts"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_REVIEW_HELP": {
+      "translation": "The questions answered by more records come selected, each one with the kind of variable & chart identified from the questionnaire. Accept the suggestions or adjust them; the ones in yellow need your decision."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_PENDING": {
+      "translation": "{{count}} selected question(s) need your decision: the questionnaire doesn't say how the numbers should be read."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_PENDING": {
+      "translation": "Show only these"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_ALL": {
+      "translation": "Show all"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ACCEPT_ALL": {
+      "translation": "Accept the suggestions"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ACCEPT": {
+      "translation": "Accept"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST": {
+      "translation": "Adjust"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST_AND_PREVIEW": {
+      "translation": "Adjust & see"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CLOSE": {
+      "translation": "Close"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_LIMIT": {
+      "translation": "The {{max}} questions answered by more records were selected, so the dashboard stays easy to read. {{count}} other suggested question(s) can be selected below."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SEARCH": {
+      "translation": "Search question"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ONLY_SELECTED": {
+      "translation": "Only selected"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_RECORDS": {
+      "translation": "{{count}} records"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_SUGGESTED": {
+      "translation": "Suggested"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_ALL": {
+      "translation": "All with answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_NONE": {
+      "translation": "None"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NOTHING_FOUND": {
+      "translation": "No question found"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ANSWERED": {
+      "translation": "{{answered}} of {{total}} answered"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_INACTIVE": {
+      "translation": "inactive"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECTED_COUNT": {
+      "translation": "{{count}} chart(s)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_GENERATE": {
+      "translation": "Generate dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_UPDATE": {
+      "translation": "Update dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SCALE": {
+      "translation": "Kind of variable"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CHART": {
+      "translation": "Chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER": {
+      "translation": "Order of the categories"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER_HELP": {
+      "translation": "Drag or use the arrows, from the lowest to the highest."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER_REVERSE": {
+      "translation": "Reverse"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS": {
+      "translation": "Ranges"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_AUTO": {
+      "translation": "Automatic"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_CUSTOM": {
+      "translation": "I choose the limits"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_COUNT": {
+      "translation": "Number of ranges"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_COUNT_AUTO": {
+      "translation": "Auto"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_EDGES": {
+      "translation": "Upper limit of each range"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_EDGES_HELP": {
+      "translation": "Separated by commas, e.g. 18, 30, 45"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_DATE_GROUP": {
+      "translation": "Count"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_TITLE": {
+      "translation": "Title of the chart (optional)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_TITLE": {
+      "translation": "New chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EDIT_CHART_TITLE": {
+      "translation": "Edit chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_HELP": {
+      "translation": "Choose the questionnaire & the question: the chart is generated from the registered answers & you see it before saving."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_SOURCE": {
+      "translation": "Questionnaire"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_VARIABLE": {
+      "translation": "Question"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_IN_DASHBOARD": {
+      "translation": "already in the dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_PREVIEW": {
+      "translation": "Preview"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_PREVIEW_EMPTY": {
+      "translation": "Choose a question to see the chart"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_ADD": {
+      "translation": "Add to the dashboard"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_SAVE": {
+      "translation": "Save chart"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD": {
+      "translation": "View outbreak dashboard"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION": {
+      "translation": "Allows the user to see the charts of the answers of the questionnaires of the outbreak. Each chart only shows data the user can list (cases, contacts, events, follow-ups, lab results)."
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD": {
+      "translation": "Edit outbreak dashboard"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION": {
+      "translation": "Allows the user to create the dashboard of the outbreak & add, change or remove its charts."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_SOURCE": {
+      "translation": "The dashboard has no data source \"{{source}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_SOURCE_ACCESS_DENIED": {
+      "translation": "You are not allowed to see the data of \"{{source}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_VARIABLE_NOT_FOUND": {
+      "translation": "The question \"{{variable}}\" isn't in the questionnaire anymore."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_SCALE": {
+      "translation": "The question \"{{variable}}\" can't be shown as \"{{scale}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_CHART": {
+      "translation": "The question \"{{variable}}\" can't be shown in this chart."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_BINS": {
+      "translation": "The ranges of \"{{variable}}\" need between 1 and {{max}} limits."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_CHARTS": {
+      "translation": "The charts of the dashboard are invalid: {{reason}}."
+    }
+  }
+}

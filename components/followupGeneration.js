@@ -232,6 +232,11 @@ const getEligibleForFollowupConditions = function (personType, startDate, endDat
   return where;
 };
 
+// the outbreak can make cases / contacts from outside the user locations visible, depending on the model
+const getPersonModelName = (personType) => personType === helpers.PERSON_TYPE.CASE ?
+  App.models.case.modelName :
+  App.models.contact.modelName;
+
 // count contacts that have follow up period between the passed start/end dates
 module.exports.countContactsEligibleForFollowup = function (personType, startDate, endDate, outbreakId, contactIds, options) {
   // where condition used to count eligible cases/contacts
@@ -239,7 +244,7 @@ module.exports.countContactsEligibleForFollowup = function (personType, startDat
 
   // add geographical restriction to filter if needed
   return App.models.person
-    .addGeographicalRestrictions(options.remotingContext, where)
+    .addGeographicalRestrictions(options.remotingContext, where, getPersonModelName(personType))
     .then(updatedFilter => {
       // update where if needed
       updatedFilter && (where = updatedFilter);
@@ -257,7 +262,7 @@ module.exports.getContactsEligibleForFollowup = function (personType, startDate,
 
   // add geographical restriction to filter if needed
   return App.models.person
-    .addGeographicalRestrictions(options.remotingContext, where)
+    .addGeographicalRestrictions(options.remotingContext, where, getPersonModelName(personType))
     .then(updatedFilter => {
       // update where if needed
       updatedFilter && (where = updatedFilter);

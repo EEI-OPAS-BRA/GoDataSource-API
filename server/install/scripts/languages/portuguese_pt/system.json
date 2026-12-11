@@ -19045,6 +19045,12 @@
     "LNG_USER_ROLE_FIELD_LABEL_USERS": {
       "translation": "Usuários"
     },
+    "LNG_WHATSAPP_CHAT_BUTTON_COPY_IMAGE": {
+      "translation": "Copiar imagem"
+    },
+    "LNG_WHATSAPP_CHAT_BUTTON_DOWNLOAD_IMAGE": {
+      "translation": "Baixar imagem"
+    },
     "LNG_WHATSAPP_CHAT_BUTTON_MINIMIZE": {
       "translation": "Minimizar"
     },
@@ -19056,6 +19062,15 @@
     },
     "LNG_WHATSAPP_CHAT_HINT": {
       "translation": "A conversa abre no WhatsApp Web, numa janela pequena ao lado da tela, na conta conectada neste navegador, com a mensagem pronta para enviar."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPIED": {
+      "translation": "Imagem copiada. Na conversa do WhatsApp, pressione Ctrl+V para anexá-la."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPY_FAILED": {
+      "translation": "O navegador não permitiu copiar a imagem. Baixe a imagem e anexe na conversa do WhatsApp."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_HINT": {
+      "translation": "A imagem é copiada quando a conversa abre. Na conversa do WhatsApp, pressione Ctrl+V para anexá-la."
     },
     "LNG_WHATSAPP_CHAT_INVALID_PHONE": {
       "translation": "O telefone salvo não é válido para o WhatsApp. Confira o número."
@@ -19093,6 +19108,15 @@
     "LNG_WHATSAPP_MESSAGE_APPLIES_TO_CONTACT": {
       "translation": "Contatos"
     },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_CHANGE_IMAGE": {
+      "translation": "Trocar imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_REMOVE_IMAGE": {
+      "translation": "Remover imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_SELECT_IMAGE": {
+      "translation": "Selecionar imagem"
+    },
     "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_ACTIVE": {
       "translation": "Ativa"
     },
@@ -19111,6 +19135,15 @@
     "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_DELETED_AT": {
       "translation": "Excluída em"
     },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE": {
+      "translation": "Imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_DESCRIPTION": {
+      "translation": "A imagem ( PNG, JPG, GIF ou WEBP de até 10 MB ) é reduzida para no máximo 1600 px e é enviada junto com a mensagem enquanto <b>Enviar imagem</b> estiver ligado"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_ENABLED": {
+      "translation": "Enviar imagem"
+    },
     "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_MESSAGE": {
       "translation": "Mensagem"
     },
@@ -19128,6 +19161,15 @@
     },
     "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_UPDATED_BY": {
       "translation": "Atualizada por"
+    },
+    "LNG_WHATSAPP_MESSAGE_IMAGE_ENABLED_WITHOUT_IMAGE": {
+      "translation": "Selecione uma imagem ou desligue \"Enviar imagem\""
+    },
+    "LNG_WHATSAPP_MESSAGE_INVALID_IMAGE": {
+      "translation": "O arquivo selecionado não é uma imagem válida ( PNG, JPG, GIF ou WEBP de até 10 MB )"
+    },
+    "LNG_WHATSAPP_MESSAGE_NO_IMAGE": {
+      "translation": "Nenhuma imagem selecionada"
     },
     "LNG_WORLD_MAP_MOVEMENT_FIT_MARKER_BOUNDS_BUTTON": {
       "translation": "Ver todos os endereços"

@@ -1,0 +1,47 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE": {
+      "translation": "Image"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_ENABLED": {
+      "translation": "Send image"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_DESCRIPTION": {
+      "translation": "The image ( PNG, JPG, GIF or WEBP of up to 10 MB ) is reduced to at most 1600 px and is sent together with the message while <b>Send image</b> is on"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_SELECT_IMAGE": {
+      "translation": "Select image"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_CHANGE_IMAGE": {
+      "translation": "Change image"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_REMOVE_IMAGE": {
+      "translation": "Remove image"
+    },
+    "LNG_WHATSAPP_MESSAGE_NO_IMAGE": {
+      "translation": "No image selected"
+    },
+    "LNG_WHATSAPP_MESSAGE_INVALID_IMAGE": {
+      "translation": "The selected file is not a valid image ( PNG, JPG, GIF or WEBP of up to 10 MB )"
+    },
+    "LNG_WHATSAPP_MESSAGE_IMAGE_ENABLED_WITHOUT_IMAGE": {
+      "translation": "Select an image or turn off \"Send image\""
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_HINT": {
+      "translation": "The image is copied when the conversation opens. In the WhatsApp conversation, press Ctrl+V to attach it."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPIED": {
+      "translation": "Image copied. In the WhatsApp conversation, press Ctrl+V to attach it."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPY_FAILED": {
+      "translation": "The browser did not allow copying the image. Download it and attach it in the WhatsApp conversation."
+    },
+    "LNG_WHATSAPP_CHAT_BUTTON_COPY_IMAGE": {
+      "translation": "Copy image"
+    },
+    "LNG_WHATSAPP_CHAT_BUTTON_DOWNLOAD_IMAGE": {
+      "translation": "Download image"
+    }
+  }
+}

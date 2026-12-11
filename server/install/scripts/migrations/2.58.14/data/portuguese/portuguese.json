@@ -1,0 +1,47 @@
+{
+  "id": "portuguese_pt",
+  "tokens": {
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE": {
+      "translation": "Imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_ENABLED": {
+      "translation": "Enviar imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_DESCRIPTION": {
+      "translation": "A imagem ( PNG, JPG, GIF ou WEBP de até 10 MB ) é reduzida para no máximo 1600 px e é enviada junto com a mensagem enquanto <b>Enviar imagem</b> estiver ligado"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_SELECT_IMAGE": {
+      "translation": "Selecionar imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_CHANGE_IMAGE": {
+      "translation": "Trocar imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_BUTTON_REMOVE_IMAGE": {
+      "translation": "Remover imagem"
+    },
+    "LNG_WHATSAPP_MESSAGE_NO_IMAGE": {
+      "translation": "Nenhuma imagem selecionada"
+    },
+    "LNG_WHATSAPP_MESSAGE_INVALID_IMAGE": {
+      "translation": "O arquivo selecionado não é uma imagem válida ( PNG, JPG, GIF ou WEBP de até 10 MB )"
+    },
+    "LNG_WHATSAPP_MESSAGE_IMAGE_ENABLED_WITHOUT_IMAGE": {
+      "translation": "Selecione uma imagem ou desligue \"Enviar imagem\""
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_HINT": {
+      "translation": "A imagem é copiada quando a conversa abre. Na conversa do WhatsApp, pressione Ctrl+V para anexá-la."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPIED": {
+      "translation": "Imagem copiada. Na conversa do WhatsApp, pressione Ctrl+V para anexá-la."
+    },
+    "LNG_WHATSAPP_CHAT_IMAGE_COPY_FAILED": {
+      "translation": "O navegador não permitiu copiar a imagem. Baixe a imagem e anexe na conversa do WhatsApp."
+    },
+    "LNG_WHATSAPP_CHAT_BUTTON_COPY_IMAGE": {
+      "translation": "Copiar imagem"
+    },
+    "LNG_WHATSAPP_CHAT_BUTTON_DOWNLOAD_IMAGE": {
+      "translation": "Baixar imagem"
+    }
+  }
+}

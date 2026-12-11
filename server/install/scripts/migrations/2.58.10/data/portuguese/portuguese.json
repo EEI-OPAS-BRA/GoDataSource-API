@@ -1,173 +1,563 @@
 {
   "id": "portuguese_pt",
   "tokens": {
-    "LNG_LAYOUT_MENU_ITEM_WHATSAPP_MESSAGES_LABEL": {
-      "translation": "Mensagens de WhatsApp"
+    "LNG_LAYOUT_MENU_ITEM_OUTBREAK_DASHBOARD_LABEL": {
+      "translation": "Painel do surto"
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_TITLE": {
-      "translation": "Mensagens de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TITLE": {
+      "translation": "Painel do surto"
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_ACTION_MODIFY": {
-      "translation": "Modificar mensagem"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_OF_OUTBREAK": {
+      "translation": "Painel do surto"
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_ACTION_ENABLE_DISABLE": {
-      "translation": "Ativar / desativar"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NO_OUTBREAK": {
+      "translation": "Selecione um surto para ver o painel dele."
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_ACTION_DELETE": {
-      "translation": "Excluir mensagem"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_LOAD_FAILED": {
+      "translation": "Não foi possível carregar o painel."
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_ACTION_DELETE_SUCCESS_MESSAGE": {
-      "translation": "Mensagem excluída com sucesso"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_RETRY": {
+      "translation": "Tentar de novo"
     },
-    "LNG_PAGE_LIST_WHATSAPP_MESSAGES_ACTION_TOGGLE_ENABLED_SUCCESS_MESSAGE": {
-      "translation": "Mensagem atualizada com sucesso"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHARTS_COUNT": {
+      "translation": "{{count}} gráfico(s)"
     },
-    "LNG_DIALOG_CONFIRM_DELETE_WHATSAPP_MESSAGE": {
-      "translation": "Tem certeza que deseja excluir a mensagem \"{{name}}\"?"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_UPDATED_AT": {
+      "translation": "Alterado em {{date}}"
     },
-    "LNG_PAGE_CREATE_WHATSAPP_MESSAGE_TITLE": {
-      "translation": "Criar mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTERS": {
+      "translation": "Filtros"
     },
-    "LNG_PAGE_MODIFY_WHATSAPP_MESSAGE_TITLE": {
-      "translation": "Modificar mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REFRESH": {
+      "translation": "Atualizar os dados"
     },
-    "LNG_PAGE_CREATE_WHATSAPP_MESSAGE_ACTION_CREATE_SUCCESS_MESSAGE": {
-      "translation": "Mensagem criada com sucesso"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EXPORT_ALL": {
+      "translation": "Exportar todas as tabelas (CSV)"
     },
-    "LNG_PAGE_MODIFY_WHATSAPP_MESSAGE_ACTION_MODIFY_SUCCESS_MESSAGE": {
-      "translation": "Mensagem modificada com sucesso"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EDIT": {
+      "translation": "Editar painel"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_OUTBREAK": {
-      "translation": "Surto"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART": {
+      "translation": "Adicionar gráfico"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_TITLE": {
-      "translation": "Título"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR": {
+      "translation": "Remover todos os gráficos"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_MESSAGE": {
-      "translation": "Mensagem"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR_TITLE": {
+      "translation": "Remover todos os gráficos?"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_MESSAGE_DESCRIPTION": {
-      "translation": "A mensagem pode incluir os dados do registro: <b>{nome}</b> primeiro nome, <b>{sobrenome}</b> sobrenome, <b>{nome_completo}</b> nome completo, <b>{id}</b> ID do caso / contato e <b>{surto}</b> nome do surto"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CLEAR_MESSAGE": {
+      "translation": "O painel deste surto volta a ficar vazio. Os dados dos registros não são alterados."
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_APPLIES_TO": {
-      "translation": "Disponível para"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SAVING": {
+      "translation": "Salvando…"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_ACTIVE": {
-      "translation": "Ativa"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_TITLE": {
+      "translation": "Este surto ainda não tem um painel"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_CREATED_AT": {
-      "translation": "Criada em"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_MESSAGE": {
+      "translation": "Veja as respostas dos questionários em gráficos, com quantidades e percentuais, sem precisar exportar os dados. O painel é montado a partir dos questionários deste surto: cada surto tem o seu."
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_CREATED_BY": {
-      "translation": "Criada por"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_1": {
+      "translation": "Escolha os questionários que quer analisar"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_UPDATED_AT": {
-      "translation": "Atualizada em"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_2": {
+      "translation": "Aceite ou ajuste o gráfico sugerido para cada pergunta"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_UPDATED_BY": {
-      "translation": "Atualizada por"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_STEP_3": {
+      "translation": "O painel é gerado com as respostas já registradas"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_DELETED": {
-      "translation": "Excluída"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CREATE": {
+      "translation": "Criar painel"
     },
-    "LNG_WHATSAPP_MESSAGE_FIELD_LABEL_DELETED_AT": {
-      "translation": "Excluída em"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_RIGHTS": {
+      "translation": "Peça a quem pode editar o painel para criá-lo."
     },
-    "LNG_WHATSAPP_MESSAGE_APPLIES_TO_ALL": {
-      "translation": "Casos e contatos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EMPTY_NO_VARIABLES": {
+      "translation": "Os questionários deste surto não têm perguntas que possam virar gráfico, ou você não tem acesso aos dados deles."
     },
-    "LNG_WHATSAPP_MESSAGE_APPLIES_TO_CASE": {
-      "translation": "Casos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_TITLE": {
+      "translation": "Lendo as respostas do surto"
     },
-    "LNG_WHATSAPP_MESSAGE_APPLIES_TO_CONTACT": {
-      "translation": "Contatos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_PREPARING_MESSAGE": {
+      "translation": "Contando quantos registros responderam cada pergunta, para sugerir os gráficos. Com muitos registros, pode levar alguns segundos."
     },
-    "LNG_PAGE_LIST_CASES_ACTION_SEND_WHATSAPP_MESSAGE": {
-      "translation": "Enviar mensagem pelo WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING": {
+      "translation": "Gerando o painel"
     },
-    "LNG_PAGE_LIST_CONTACTS_ACTION_SEND_WHATSAPP_MESSAGE": {
-      "translation": "Enviar mensagem pelo WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_GENERATING_PROGRESS": {
+      "translation": "Contando as respostas: {{done}} de {{total}} gráficos"
     },
-    "LNG_WHATSAPP_CHAT_TITLE": {
-      "translation": "Mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_FROM": {
+      "translation": "De"
     },
-    "LNG_WHATSAPP_CHAT_LABEL_PHONE": {
-      "translation": "Telefone"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_TO": {
+      "translation": "Até"
     },
-    "LNG_WHATSAPP_CHAT_LABEL_PHONE_PLACEHOLDER": {
-      "translation": "DDI + DDD + número"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_PERIOD": {
+      "translation": "Período"
     },
-    "LNG_WHATSAPP_CHAT_LABEL_TEMPLATE": {
-      "translation": "Mensagem"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_PERIOD_HELP": {
+      "translation": "Data de notificação dos casos e contatos, data dos acompanhamentos e data da coleta dos resultados de laboratório."
     },
-    "LNG_WHATSAPP_CHAT_LABEL_MESSAGE_PLACEHOLDER": {
-      "translation": "Digite uma mensagem"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLASSIFICATION": {
+      "translation": "Classificação do caso"
     },
-    "LNG_WHATSAPP_CHAT_BUTTON_SEND": {
-      "translation": "Abrir no WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLASSIFICATION_HELP": {
+      "translation": "Vale para os gráficos de casos e de resultados de laboratório."
     },
-    "LNG_WHATSAPP_CHAT_BUTTON_MINIMIZE": {
-      "translation": "Minimizar"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_LOCATION": {
+      "translation": "Local de residência"
     },
-    "LNG_WHATSAPP_CHAT_BUTTON_RESTORE": {
-      "translation": "Restaurar"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_APPLY": {
+      "translation": "Aplicar"
     },
-    "LNG_WHATSAPP_CHAT_NO_PHONE": {
-      "translation": "Este registro não tem telefone salvo. Digite o número para enviar a mensagem."
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTER_CLEAR": {
+      "translation": "Limpar"
     },
-    "LNG_WHATSAPP_CHAT_INVALID_PHONE": {
-      "translation": "O telefone salvo não é válido para o WhatsApp. Confira o número."
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FILTERED": {
+      "translation": "Filtrado por"
     },
-    "LNG_WHATSAPP_CHAT_NO_MESSAGE": {
-      "translation": "Nenhuma mensagem de WhatsApp ativa configurada para este surto. Digite a mensagem a enviar."
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_ACTIONS": {
+      "translation": "Opções do gráfico"
     },
-    "LNG_WHATSAPP_CHAT_HINT": {
-      "translation": "A conversa abre no WhatsApp Web, numa janela pequena ao lado da tela, na conta conectada neste navegador, com a mensagem pronta para enviar."
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SHOW_TABLE": {
+      "translation": "Ver tabela"
     },
-    "LNG_WHATSAPP_CHAT_POPUP_BLOCKED": {
-      "translation": "O navegador bloqueou a janela do WhatsApp Web. Permita pop-ups para o Go.Data e tente novamente."
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SHOW_CHART": {
+      "translation": "Ver gráfico"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_GROUP_WHATSAPP_MESSAGE": {
-      "translation": "Mensagens de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EXPORT_CSV": {
+      "translation": "Exportar tabela (CSV)"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_GROUP_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Configurar as mensagens de WhatsApp dos surtos e enviá-las para casos e contatos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EXPORT_IMAGE": {
+      "translation": "Baixar imagem (PNG)"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_LIST_WHATSAPP_MESSAGE": {
-      "translation": "Listar mensagens de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_EDIT_CHART": {
+      "translation": "Editar gráfico"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_LIST_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite listar as mensagens de WhatsApp configuradas para os surtos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_FULL_WIDTH": {
+      "translation": "Largura inteira"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_WHATSAPP_MESSAGE": {
-      "translation": "Ver mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_HALF_WIDTH": {
+      "translation": "Meia largura"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite ver uma mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_MOVE_BEFORE": {
+      "translation": "Mover para trás"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_CREATE_WHATSAPP_MESSAGE": {
-      "translation": "Criar mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_MOVE_AFTER": {
+      "translation": "Mover para frente"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_CREATE_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite criar mensagens de WhatsApp para os surtos"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_REMOVE_CHART": {
+      "translation": "Remover gráfico"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_WHATSAPP_MESSAGE": {
-      "translation": "Modificar mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REMOVE_CHART_TITLE": {
+      "translation": "Remover gráfico?"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite modificar, ativar e desativar mensagens de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REMOVE_CHART_MESSAGE": {
+      "translation": "O gráfico \"{{title}}\" sai do painel. Ele pode ser adicionado de novo a qualquer momento."
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_DELETE_WHATSAPP_MESSAGE": {
-      "translation": "Excluir mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_ANSWERED": {
+      "translation": "respostas"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_DELETE_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite excluir mensagens de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MISSING": {
+      "translation": "sem resposta"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_SEND_WHATSAPP_MESSAGE": {
-      "translation": "Enviar mensagem de WhatsApp"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_COVERAGE": {
+      "translation": "responderam"
     },
-    "LNG_ROLE_AVAILABLE_PERMISSIONS_SEND_WHATSAPP_MESSAGE_DESCRIPTION": {
-      "translation": "Permite abrir o chat de WhatsApp nas listas de casos e contatos, com a mensagem configurada para o surto"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MEAN": {
+      "translation": "média"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_MEDIAN": {
+      "translation": "mediana"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_RANGE": {
+      "translation": "mín – máx"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_KPI_SD": {
+      "translation": "desvio padrão"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_FAILED": {
+      "translation": "Não foi possível contar as respostas."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_VARIABLE_MISSING": {
+      "translation": "A pergunta \"{{variable}}\" não está mais no questionário. Edite ou remova este gráfico."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NO_ANSWERS": {
+      "translation": "Ainda não há respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_ANSWER": {
+      "translation": "Resposta"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_COUNT": {
+      "translation": "Quantidade"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_PERCENT": {
+      "translation": "Percentual"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_NO_ANSWER": {
+      "translation": "Sem resposta"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_MULTIPLE": {
+      "translation": "Cada registro pode marcar mais de uma opção, então os percentuais (sobre os registros que responderam) somam mais de 100%."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_TEXT": {
+      "translation": "Texto livre: as respostas mais frequentes, sem diferenciar maiúsculas e minúsculas."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_TEXT_OTHERS": {
+      "translation": "Outras respostas ({{count}})"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_UP_TO": {
+      "translation": "até {{value}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_BETWEEN": {
+      "translation": "{{from}} – {{to}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_OR_MORE": {
+      "translation": "{{value}} ou mais"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS": {
+      "translation": "Ficha do caso (dados cadastrais)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS_DESCRIPTION": {
+      "translation": "Sexo, idade, classificação, evolução, residência e datas preenchidos no cadastro do caso."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE": {
+      "translation": "Questionário do caso"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas da investigação dos casos, criadas para este surto."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS": {
+      "translation": "Ficha do contato (dados cadastrais)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS_DESCRIPTION": {
+      "translation": "Sexo, idade, nível de risco, residência e datas preenchidos no cadastro do contato."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE": {
+      "translation": "Questionário do contato"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas da investigação dos contatos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE": {
+      "translation": "Questionário do evento"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas da investigação dos eventos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Questionário de acompanhamento do caso"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas respondidas em cada acompanhamento dos casos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE": {
+      "translation": "Questionário de acompanhamento do contato"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas respondidas em cada acompanhamento dos contatos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE": {
+      "translation": "Questionário dos resultados de laboratório"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION": {
+      "translation": "Perguntas respondidas em cada resultado de laboratório."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_FIELD_RESIDENCE_LOCATION": {
+      "translation": "Local de residência"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_NOMINAL": {
+      "translation": "Categorias"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_NOMINAL_DESCRIPTION": {
+      "translation": "Qualitativa nominal: categorias sem ordem (ex.: sexo, município, tipo de exposição). Gráfico de barras ou pizza."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_ORDINAL": {
+      "translation": "Categorias em ordem"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_ORDINAL_DESCRIPTION": {
+      "translation": "Qualitativa ordinal: categorias com ordem (ex.: intensidade dos sintomas). Barras na ordem escolhida."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DISCRETE": {
+      "translation": "Números contados"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DISCRETE_DESCRIPTION": {
+      "translation": "Quantitativa discreta: números inteiros contados um a um (ex.: quantidade de contatos, doses). Gráfico de barras."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_CONTINUOUS": {
+      "translation": "Números em faixas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_CONTINUOUS_DESCRIPTION": {
+      "translation": "Quantitativa contínua: números agrupados em faixas (ex.: idade, temperatura). Histograma."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DATE": {
+      "translation": "Datas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_DATE_DESCRIPTION": {
+      "translation": "Respostas contadas por dia, semana ou mês. Gráfico de linha ou barras ao longo do tempo."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_TEXT": {
+      "translation": "Texto livre"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SCALE_TEXT_DESCRIPTION": {
+      "translation": "As respostas escritas mais frequentes."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_BAR": {
+      "translation": "Barras"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_PIE": {
+      "translation": "Pizza"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_HISTOGRAM": {
+      "translation": "Histograma"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_LINE": {
+      "translation": "Linha"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_DAY": {
+      "translation": "Por dia"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_WEEK": {
+      "translation": "Por semana"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_DATE_GROUP_MONTH": {
+      "translation": "Por mês"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_HALF": {
+      "translation": "Meia largura"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_FULL": {
+      "translation": "Largura inteira"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_MULTIPLE": {
+      "translation": "Dá para marcar mais de uma opção: as barras mostram quantos registros marcaram cada uma."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_AGE": {
+      "translation": "A idade é mostrada em faixas etárias. Ajuste os limites das faixas se precisar."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_DISCRETE": {
+      "translation": "As respostas são números inteiros com poucos valores diferentes: a sugestão é contá-los um a um. Se forem medidas, escolha \"Números em faixas\"."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_CONTINUOUS": {
+      "translation": "As respostas são números que variam muito: a sugestão é agrupá-los em faixas. Se forem contagens, escolha \"Números contados\"."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_TEXT": {
+      "translation": "Respostas escritas raramente se repetem, por isso esta pergunta não vem marcada."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_REASON_EPI_CURVE": {
+      "translation": "Data de notificação ao longo do tempo: a curva epidêmica do surto."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_CONDITIONAL": {
+      "translation": "Esta pergunta depende da resposta de outra: \"sem resposta\" também conta os registros que não precisavam respondê-la."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_UNANSWERED": {
+      "translation": "Mostrar {{count}} pergunta(s) sem respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_HIDE_UNANSWERED": {
+      "translation": "Ocultar as {{count}} pergunta(s) sem respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_SOURCES": {
+      "translation": "Questionários"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_REVIEW": {
+      "translation": "Revisão"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_STEP_GENERATE": {
+      "translation": "Painel"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCES_TITLE": {
+      "translation": "O que você quer analisar?"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCES_HELP": {
+      "translation": "Escolha os questionários do surto. Em seguida, as perguntas que podem virar gráfico aparecem com uma sugestão para cada uma."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SOURCE_STATS": {
+      "translation": "{{variables}} perguntas, {{answered}} com respostas · {{records}} registros"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NO_SOURCES": {
+      "translation": "Não há nada que possa ser mostrado neste surto."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NEXT": {
+      "translation": "Avançar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BACK": {
+      "translation": "Voltar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_REVIEW_TITLE": {
+      "translation": "Revise os gráficos"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_REVIEW_HELP": {
+      "translation": "As perguntas respondidas por mais registros já vêm marcadas, cada uma com o tipo de variável e o gráfico identificados pelo questionário. Aceite as sugestões ou ajuste; as em amarelo precisam da sua decisão."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_PENDING": {
+      "translation": "{{count}} pergunta(s) marcada(s) precisa(m) da sua decisão: o questionário não diz como os números devem ser lidos."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_PENDING": {
+      "translation": "Mostrar só essas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SHOW_ALL": {
+      "translation": "Mostrar todas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ACCEPT_ALL": {
+      "translation": "Aceitar as sugestões"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ACCEPT": {
+      "translation": "Aceitar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST": {
+      "translation": "Ajustar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ADJUST_AND_PREVIEW": {
+      "translation": "Ajustar e ver"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CLOSE": {
+      "translation": "Fechar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_LIMIT": {
+      "translation": "Marcamos as {{max}} perguntas respondidas por mais registros, para o painel ficar fácil de ler. Outras {{count}} pergunta(s) sugerida(s) podem ser marcadas abaixo."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SEARCH": {
+      "translation": "Buscar pergunta"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ONLY_SELECTED": {
+      "translation": "Só as marcadas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_RECORDS": {
+      "translation": "{{count}} registros"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_SUGGESTED": {
+      "translation": "Sugeridas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_ALL": {
+      "translation": "Todas com respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECT_NONE": {
+      "translation": "Nenhuma"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_NOTHING_FOUND": {
+      "translation": "Nenhuma pergunta encontrada"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ANSWERED": {
+      "translation": "{{answered}} de {{total}} responderam"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_INACTIVE": {
+      "translation": "inativa"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECTED_COUNT": {
+      "translation": "{{count}} gráfico(s)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_GENERATE": {
+      "translation": "Gerar painel"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_UPDATE": {
+      "translation": "Atualizar painel"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SCALE": {
+      "translation": "Tipo de variável"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CHART": {
+      "translation": "Gráfico"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER": {
+      "translation": "Ordem das categorias"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER_HELP": {
+      "translation": "Arraste ou use as setas, da menor para a maior."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ORDER_REVERSE": {
+      "translation": "Inverter"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS": {
+      "translation": "Faixas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_AUTO": {
+      "translation": "Automáticas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_CUSTOM": {
+      "translation": "Eu escolho os limites"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_COUNT": {
+      "translation": "Quantidade de faixas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_COUNT_AUTO": {
+      "translation": "Auto"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_EDGES": {
+      "translation": "Limite superior de cada faixa"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS_EDGES_HELP": {
+      "translation": "Separados por vírgula, ex.: 18, 30, 45"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_DATE_GROUP": {
+      "translation": "Contar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_TITLE": {
+      "translation": "Título do gráfico (opcional)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_TITLE": {
+      "translation": "Novo gráfico"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EDIT_CHART_TITLE": {
+      "translation": "Editar gráfico"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_HELP": {
+      "translation": "Escolha o questionário e a pergunta: o gráfico é gerado a partir das respostas registradas e você o vê antes de salvar."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_SOURCE": {
+      "translation": "Questionário"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_VARIABLE": {
+      "translation": "Pergunta"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_IN_DASHBOARD": {
+      "translation": "já está no painel"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_PREVIEW": {
+      "translation": "Prévia"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_PREVIEW_EMPTY": {
+      "translation": "Escolha uma pergunta para ver o gráfico"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_ADD": {
+      "translation": "Adicionar ao painel"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_SAVE": {
+      "translation": "Salvar gráfico"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD": {
+      "translation": "Ver o painel do surto"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION": {
+      "translation": "Permite ver os gráficos das respostas dos questionários do surto. Cada gráfico só mostra dados que o usuário pode listar (casos, contatos, eventos, acompanhamentos, resultados de laboratório)."
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD": {
+      "translation": "Editar o painel do surto"
+    },
+    "LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION": {
+      "translation": "Permite criar o painel do surto e adicionar, alterar ou remover os gráficos dele."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_SOURCE": {
+      "translation": "O painel não tem a fonte de dados \"{{source}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_SOURCE_ACCESS_DENIED": {
+      "translation": "Você não tem acesso aos dados de \"{{source}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_VARIABLE_NOT_FOUND": {
+      "translation": "A pergunta \"{{variable}}\" não está mais no questionário."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_SCALE": {
+      "translation": "A pergunta \"{{variable}}\" não pode ser mostrada como \"{{scale}}\"."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_CHART": {
+      "translation": "A pergunta \"{{variable}}\" não pode ser mostrada neste gráfico."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_BINS": {
+      "translation": "As faixas de \"{{variable}}\" precisam de 1 a {{max}} limites."
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_CHARTS": {
+      "translation": "Os gráficos do painel são inválidos: {{reason}}."
     }
   }
 }

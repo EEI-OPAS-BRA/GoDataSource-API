@@ -14,20 +14,7 @@ const createUpdateLanguageTokens = (callback) => {
     .catch(callback);
 };
 
-/**
- * Create / Update Portuguese language tokens
- */
-const createUpdatePortugueseLanguageTokens = (callback) => {
-  languageMigrator
-    .createUpdateLanguageTokens(`${__dirname}/data/portuguese`, ['portuguese_pt'])
-    .then(() => {
-      callback();
-    })
-    .catch(callback);
-};
-
 // export list of migration jobs; functions that receive a callback
 module.exports = {
-  createUpdateLanguageTokens,
-  createUpdatePortugueseLanguageTokens,
+  createUpdateLanguageTokens
 };

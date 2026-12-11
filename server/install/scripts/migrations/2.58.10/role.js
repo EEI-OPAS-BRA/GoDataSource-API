@@ -3,22 +3,11 @@
 const MongoDBHelper = require('../../../../../components/mongoDBHelper');
 
 /**
- * Give the new WhatsApp message permissions to the existing roles
- * - roles that manage outbreaks or team notifications configure the messages ( whatsapp_message_all )
- * - roles that manage cases or contacts can send the messages ( whatsapp_message_send )
+ * Questionnaire dashboard of the outbreak
+ * - roles that see a dashlet of the dashboard also see the questionnaire dashboard
+ * - roles that also modify outbreaks can create / change the questionnaire dashboard
  */
-const addWhatsappMessagePermissions = (callback) => {
-  const managePermissions = [
-    'outbreak_all',
-    'team_notification_all'
-  ];
-  const sendPermissions = [
-    'case_all',
-    'case_modify',
-    'contact_all',
-    'contact_modify'
-  ];
-
+const addQuestionnaireDashboardPermissions = (callback) => {
   MongoDBHelper
     .getMongoDBConnection()
     .then((dbConn) => {
@@ -28,65 +17,52 @@ const addWhatsappMessagePermissions = (callback) => {
           deleted: {
             $ne: true
           },
-          permissionIds: {
-            $in: [
-              ...managePermissions,
-              ...sendPermissions
-            ]
-          }
+          permissionIds: /^dashboard_(view_|all$)/
         }, {
           projection: {
             _id: 1,
-            name: 1,
             permissionIds: 1
           }
         })
         .toArray()
         .then((roles) => {
-          const updates = [];
-          roles.forEach((role) => {
+          let updated = 0;
+          return Promise.all(roles.map((role) => {
             const permissionIds = role.permissionIds || [];
-            const toAdd = [];
 
-            // configure messages
+            // "all" already gives both
+            if (permissionIds.indexOf('dashboard_all') > -1) {
+              return Promise.resolve();
+            }
+
+            const add = [];
+            if (permissionIds.indexOf('dashboard_view_questionnaire_dashboard') < 0) {
+              add.push('dashboard_view_questionnaire_dashboard');
+            }
             if (
-              permissionIds.indexOf('whatsapp_message_all') < 0 &&
-              permissionIds.some((permission) => managePermissions.indexOf(permission) > -1)
+              permissionIds.indexOf('dashboard_modify_questionnaire_dashboard') < 0 && (
+                permissionIds.indexOf('outbreak_modify') > -1 ||
+                permissionIds.indexOf('outbreak_all') > -1
+              )
             ) {
-              toAdd.push('whatsapp_message_all');
+              add.push('dashboard_modify_questionnaire_dashboard');
+            }
+            if (!add.length) {
+              return Promise.resolve();
             }
 
-            // send messages
-            if (
-              permissionIds.indexOf('whatsapp_message_all') < 0 &&
-              toAdd.indexOf('whatsapp_message_all') < 0 &&
-              permissionIds.indexOf('whatsapp_message_send') < 0 &&
-              permissionIds.some((permission) => sendPermissions.indexOf(permission) > -1)
-            ) {
-              toAdd.push('whatsapp_message_send');
-            }
-
-            // nothing to do ?
-            if (!toAdd.length) {
-              return;
-            }
-
-            // update
-            console.log(`Role "${role.name}" ( ${role._id} ) received ${toAdd.join(', ')}`);
-            updates.push(
-              roleCollection.updateOne({
-                _id: role._id
-              }, {
-                $addToSet: {
-                  permissionIds: {
-                    $each: toAdd
-                  }
-                }
-              })
-            );
-          });
-
-          return Promise.all(updates);
+            updated++;
+            return roleCollection.updateOne({
+              _id: role._id
+            }, {
+              $set: {
+                permissionIds: permissionIds.concat(add)
+              }
+            });
+          }))
+            .then(() => {
+              console.log(`Questionnaire dashboard permissions added to ${updated} role(s)`);
+            });
         });
     })
     .then(() => callback())
@@ -94,5 +70,5 @@ const addWhatsappMessagePermissions = (callback) => {
 };
 
 module.exports = {
-  addWhatsappMessagePermissions
+  addQuestionnaireDashboardPermissions
 };

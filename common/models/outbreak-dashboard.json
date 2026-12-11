@@ -1,0 +1,37 @@
+{
+  "name": "outbreakDashboard",
+  "base": "extendedPersistedModel",
+  "idInjection": true,
+  "options": {
+    "validateUpsert": true
+  },
+  "properties": {
+    "outbreakId": {
+      "type": "string",
+      "required": true,
+      "description": "Outbreak of the dashboard (each outbreak has one dashboard)"
+    },
+    "charts": {
+      "type": [
+        "object"
+      ],
+      "default": [],
+      "description": "Charts of the dashboard: source (questionnaire / fields), variable, kind of variable (scale), chart & how to show it"
+    }
+  },
+  "indexes": {
+    "outbreakId_index": {
+      "outbreakId": 1
+    }
+  },
+  "validations": [],
+  "relations": {},
+  "acls": [
+    {
+      "principalType": "ROLE",
+      "principalId": "$everyone",
+      "permission": "DENY"
+    }
+  ],
+  "methods": {}
+}

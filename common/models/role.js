@@ -3775,6 +3775,22 @@ module.exports = function (Role) {
           requires: [
             'outbreak_view'
           ]
+        },
+        {
+          id: 'dashboard_view_questionnaire_dashboard',
+          label: 'LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD',
+          description: 'LNG_ROLE_AVAILABLE_PERMISSIONS_VIEW_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION',
+          requires: [
+            'outbreak_view'
+          ]
+        },
+        {
+          id: 'dashboard_modify_questionnaire_dashboard',
+          label: 'LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD',
+          description: 'LNG_ROLE_AVAILABLE_PERMISSIONS_MODIFY_DASHBOARD_QUESTIONNAIRE_DASHBOARD_DESCRIPTION',
+          requires: [
+            'dashboard_view_questionnaire_dashboard'
+          ]
         }
       ]
     },

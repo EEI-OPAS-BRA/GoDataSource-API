@@ -1,56 +1,32 @@
 {
   "id": "english_us",
   "tokens": {
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_TITLE": {
-      "translation": "Symptom alert"
+    "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE": {
+      "translation": "Postal code (CEP) on addresses"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_OPEN_RECORD": {
-      "translation": "Open record"
+    "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE_DESCRIPTION": {
+      "translation": "When enabled, the postal code is shown on every address and typing a valid Brazilian postal code (CEP) fills in the street, neighborhood and city from ViaCEP, and also the location when the city is registered in the locations. When disabled, the postal code is hidden on the addresses"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_QUESTION": {
-      "translation": "Question"
+    "LNG_OUTBREAK_FIELD_LABEL_GEOGRAPHIC_RESTRICTION": {
+      "translation": "Geographic restriction"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CASE": {
-      "translation": "Case"
+    "LNG_OUTBREAK_FIELD_LABEL_CONTACTS": {
+      "translation": "Contacts"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CONTACT": {
-      "translation": "Contact"
+    "LNG_OUTBREAK_FIELD_LABEL_ADDRESSES": {
+      "translation": "Addresses"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_EVENT": {
-      "translation": "Event"
+    "LNG_OUTBREAK_FIELD_LABEL_QUESTIONNAIRES": {
+      "translation": "Questionnaires"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_FOLLOW_UP": {
-      "translation": "Follow-up"
+    "LNG_OUTBREAK_FIELD_LABEL_TEAM_NOTIFICATION": {
+      "translation": "Team notification"
     },
-    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_LAB_RESULT": {
-      "translation": "Lab result"
+    "LNG_ADDRESS_LABEL_POSTAL_CODE_LOOKUP_FAILED": {
+      "translation": "The postal code could not be looked up right now, fill in the address manually"
     },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_SOURCE": {
-      "translation": "Source"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_USERS": {
-      "translation": "Users"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD_TYPE": {
-      "translation": "Record type"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD": {
-      "translation": "Record"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON": {
-      "translation": "Person"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_TYPE": {
-      "translation": "Person type"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_NAME": {
-      "translation": "Person name"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION": {
-      "translation": "Question"
-    },
-    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION_VARIABLE": {
-      "translation": "Question variable"
+    "LNG_ADDRESS_LABEL_POSTAL_CODE_NOT_FOUND": {
+      "translation": "Postal code not found, check the number or fill in the address manually"
     }
   }
 }

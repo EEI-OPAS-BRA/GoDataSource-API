@@ -1,0 +1,56 @@
+{
+  "id": "portuguese_pt",
+  "tokens": {
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_TITLE": {
+      "translation": "Alerta de sintomas"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_OPEN_RECORD": {
+      "translation": "Abrir registro"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_QUESTION": {
+      "translation": "Pergunta"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CASE": {
+      "translation": "Caso"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CONTACT": {
+      "translation": "Contato"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_EVENT": {
+      "translation": "Evento"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_FOLLOW_UP": {
+      "translation": "Acompanhamento"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_LAB_RESULT": {
+      "translation": "Resultado de laboratório"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_SOURCE": {
+      "translation": "Origem"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_USERS": {
+      "translation": "Usuários"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD_TYPE": {
+      "translation": "Tipo de registro"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD": {
+      "translation": "Registro"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON": {
+      "translation": "Pessoa"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_TYPE": {
+      "translation": "Tipo de pessoa"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_NAME": {
+      "translation": "Nome da pessoa"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION": {
+      "translation": "Pergunta"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION_VARIABLE": {
+      "translation": "Variável da pergunta"
+    }
+  }
+}

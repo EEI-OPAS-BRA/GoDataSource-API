@@ -9,8 +9,17 @@ const Config = require('../../server/config.json');
 
 // used in lab result import
 const labResultImportBatchSize = _.get(Config, 'jobSettings.importResources.batchSize', 100);
+const questionnaireAlertHelper = require('../../components/questionnaireAlertHelper');
 
 module.exports = function (LabResult) {
+
+  // notify questionnaire alert rules ( notifications bell )
+  questionnaireAlertHelper.attach(LabResult, {
+    recordType: 'labResult',
+    getPersonId: (record) => record.personId,
+    getTemplateKey: () => 'labResultsTemplate'
+  });
+
   // set flag to not get controller
   LabResult.hasController = false;
 

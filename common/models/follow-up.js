@@ -9,8 +9,19 @@ const FollowupGeneration = require('../../components/followupGeneration');
 const RoundRobin = require('rr');
 const Timer = require('../../components/Timer');
 const Uuid = require('uuid');
+const questionnaireAlertHelper = require('../../components/questionnaireAlertHelper');
 
 module.exports = function (FollowUp) {
+
+  // notify questionnaire alert rules ( notifications bell )
+  questionnaireAlertHelper.attach(FollowUp, {
+    recordType: 'followUp',
+    getPersonId: (record) => record.personId,
+    getTemplateKey: (record, person) => person && person.type === questionnaireAlertHelper.PERSON_TYPE.case ?
+      'caseFollowUpTemplate' :
+      'contactFollowUpTemplate'
+  });
+
   // set flag to not get controller
   FollowUp.hasController = false;
 

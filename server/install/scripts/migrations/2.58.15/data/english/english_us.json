@@ -1,0 +1,380 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_IMPORT_TREATMENT_TITLE": {
+      "translation": "Data treatment"
+    },
+    "LNG_IMPORT_TREATMENT_DESCRIPTION": {
+      "translation": "Treat the file before importing it ( e.g. SINAN DBF ), without preparing it first in R or Excel. The original file isn't changed."
+    },
+    "LNG_IMPORT_TREATMENT_ENABLED": {
+      "translation": "Treat the file before uploading"
+    },
+    "LNG_IMPORT_TREATMENT_DBF_NOTE": {
+      "translation": "DBF files are read in the browser and converted to CSV before being uploaded."
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_TEMPLATE": {
+      "translation": "Treatment template"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_BLANK": {
+      "translation": "Blank ( no treatments )"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_BUILT_IN": {
+      "translation": "default template"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_PUBLIC": {
+      "translation": "public"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_CHANGED": {
+      "translation": "Unsaved changes"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_SAVED": {
+      "translation": "Treatment template saved"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_DELETED": {
+      "translation": "Treatment template deleted"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_SAVE_TEMPLATE": {
+      "translation": "Save template"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_SAVE_TEMPLATE_AS": {
+      "translation": "Save as new template"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_DELETE_TEMPLATE": {
+      "translation": "Delete template"
+    },
+    "LNG_IMPORT_TREATMENT_DIALOG_SAVE_TEMPLATE_TITLE": {
+      "translation": "Save treatment template"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_TEMPLATE_NAME": {
+      "translation": "Template name"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_TEMPLATE_PUBLIC": {
+      "translation": "Visible to all users"
+    },
+    "LNG_IMPORT_TREATMENT_DIALOG_CONFIRM_DELETE_TEMPLATE": {
+      "translation": "Are you sure you want to delete the treatment template \"{{name}}\"?"
+    },
+    "LNG_IMPORT_TREATMENT_READING_FILE": {
+      "translation": "Reading file..."
+    },
+    "LNG_IMPORT_TREATMENT_FILE_DETAILS": {
+      "translation": "{{rows}} records · {{columns}} columns"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_ENCODING": {
+      "translation": "Text encoding"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_READ_FILE": {
+      "translation": "The file couldn't be read"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_INVALID_DBF": {
+      "translation": "The file isn't a valid DBF file"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_INVALID_JSON": {
+      "translation": "The JSON file must contain a list of records"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_UNSUPPORTED_FILE": {
+      "translation": "File type not supported by the data treatment"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_FILE_NOT_READY": {
+      "translation": "Wait until the file is read or fix the reading error before uploading"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_RULE_INCOMPLETE": {
+      "translation": "Fill in the columns and values required by the treatment"
+    },
+    "LNG_IMPORT_TREATMENT_ERROR_DICTIONARY_KEY_NOT_FOUND": {
+      "translation": "The dictionary doesn't have the column \"{{column}}\". Columns found: {{columns}}"
+    },
+    "LNG_IMPORT_TREATMENT_RULES_TITLE": {
+      "translation": "Treatments ( in execution order )"
+    },
+    "LNG_IMPORT_TREATMENT_ACTIVE_RULES": {
+      "translation": "{{count}} active treatments"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_ADD_RULE": {
+      "translation": "Add treatment"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_EDIT_RULE": {
+      "translation": "Modify treatment"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_MOVE_UP": {
+      "translation": "Move up"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_MOVE_DOWN": {
+      "translation": "Move down"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_REMOVE_RULE": {
+      "translation": "Remove treatment"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_LOAD_DICTIONARY": {
+      "translation": "Load dictionary"
+    },
+    "LNG_IMPORT_TREATMENT_DICTIONARY_ROWS": {
+      "translation": "{{rows}} dictionary rows"
+    },
+    "LNG_IMPORT_TREATMENT_DICTIONARY_NOT_LOADED": {
+      "translation": "Dictionary not loaded"
+    },
+    "LNG_IMPORT_TREATMENT_DICTIONARY_LOADED": {
+      "translation": "Dictionary {{name}} loaded ( {{rows}} rows )"
+    },
+    "LNG_IMPORT_TREATMENT_COLUMN_ACTIVE": {
+      "translation": "Active"
+    },
+    "LNG_IMPORT_TREATMENT_COLUMN_RULE": {
+      "translation": "Treatment"
+    },
+    "LNG_IMPORT_TREATMENT_COLUMN_FIELD": {
+      "translation": "Column / key"
+    },
+    "LNG_IMPORT_TREATMENT_COLUMN_VALUE": {
+      "translation": "Rule / value"
+    },
+    "LNG_IMPORT_TREATMENT_NO_RULES": {
+      "translation": "No treatments. Choose a template or add a treatment."
+    },
+    "LNG_IMPORT_TREATMENT_LABEL_ALL_COLUMNS": {
+      "translation": "All columns"
+    },
+    "LNG_IMPORT_TREATMENT_LABEL_AUTOMATIC": {
+      "translation": "Automatic"
+    },
+    "LNG_IMPORT_TREATMENT_LABEL_AVAILABLE_COLUMNS": {
+      "translation": "Available columns"
+    },
+    "LNG_IMPORT_TREATMENT_DIALOG_ADD_RULE_TITLE": {
+      "translation": "Add treatment"
+    },
+    "LNG_IMPORT_TREATMENT_DIALOG_MODIFY_RULE_TITLE": {
+      "translation": "Modify treatment"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_TYPE": {
+      "translation": "Operation"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_NAME": {
+      "translation": "Treatment name"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_COLUMNS": {
+      "translation": "Columns ( separated by comma )"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_TARGET_COLUMN": {
+      "translation": "Target column"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_KEY_COLUMN": {
+      "translation": "Column in the file"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_SOURCE_COLUMNS": {
+      "translation": "Source columns ( separated by comma )"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_SEPARATOR": {
+      "translation": "Separator"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_CONDITION_COLUMN": {
+      "translation": "Column checked"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_DICTIONARY_KEY_COLUMN": {
+      "translation": "Key column in the dictionary ( empty = same name )"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_REMOVE_UNMATCHED": {
+      "translation": "Remove records without match ( like merge in R )"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_FILTER_MODE": {
+      "translation": "Records"
+    },
+    "LNG_IMPORT_TREATMENT_FILTER_MODE_KEEP": {
+      "translation": "Keep only"
+    },
+    "LNG_IMPORT_TREATMENT_FILTER_MODE_REMOVE": {
+      "translation": "Remove"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_VALUES": {
+      "translation": "Values ( separated by comma )"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_VALUE": {
+      "translation": "Value"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_FILTER": {
+      "translation": "Filter records"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_FILTER_HINT": {
+      "translation": "Keeps ( or removes ) the records whose column has one of the values. Numeric codes are compared without the leading zeros."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_TEXT": {
+      "translation": "Convert to text"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_TEXT_HINT": {
+      "translation": "Keeps the columns as text ( e.g. notification number and CNS, without losing leading zeros or digits )."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CONCAT": {
+      "translation": "Concatenate columns"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CONCAT_HINT": {
+      "translation": "Creates the target column joining the source columns with the separator, ignoring empty values. The source columns are kept."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CONDITIONAL": {
+      "translation": "Conditional fill"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CONDITIONAL_HINT": {
+      "translation": "Fills the target column with the value when the checked column is filled ( e.g. \"CNS\" when ID_CNS_SUS isn't empty )."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_DATES": {
+      "translation": "Standardize dates"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_DATES_HINT": {
+      "translation": "Converts dd/mm/yyyy, yyyy-mm-dd, yyyymmdd, DBF and spreadsheet dates to the timestamp format accepted by the import ( yyyy-mm-ddT00:00:00.000Z ). Invalid dates are listed as issues."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_NOW": {
+      "translation": "Processing date"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_NOW_HINT": {
+      "translation": "Fills the target column with the date and time of the processing ( UTC )."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_FIXED": {
+      "translation": "Fixed value"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_FIXED_HINT": {
+      "translation": "Fills the target column with the same text in all records."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_EMPTY": {
+      "translation": "Fill empty values"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_EMPTY_HINT": {
+      "translation": "Fills the column with the value only where it is empty ( e.g. empty classification as \"Suspeito\" ). The column is created if it doesn't exist."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_LOOKUP": {
+      "translation": "Cross with dictionary"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_LOOKUP_HINT": {
+      "translation": "Adds the dictionary columns to the records with the same key ( e.g. municipality name from the IBGE code ). Load the dictionary ( XLSX, CSV, DBF ) in the list of treatments. Records without match are kept and listed as issues, unless removal is turned on."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_HEADERS": {
+      "translation": "Clean column names"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_HEADERS_HINT": {
+      "translation": "Removes control and special characters and extra spaces from the column names ( letters, numbers, \"_\" and spaces are kept )."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CLEAN": {
+      "translation": "Clean texts"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CLEAN_HINT": {
+      "translation": "Removes control characters ( including U+008D ) and extra spaces from all text values."
+    },
+    "LNG_IMPORT_TREATMENT_STAT_RECEIVED": {
+      "translation": "Received"
+    },
+    "LNG_IMPORT_TREATMENT_STAT_AFTER": {
+      "translation": "After treatments"
+    },
+    "LNG_IMPORT_TREATMENT_STAT_REMOVED": {
+      "translation": "Removed"
+    },
+    "LNG_IMPORT_TREATMENT_STAT_ISSUES": {
+      "translation": "Issues"
+    },
+    "LNG_IMPORT_TREATMENT_PREVIEW_TITLE": {
+      "translation": "Data preview"
+    },
+    "LNG_IMPORT_TREATMENT_PREVIEW_BEFORE": {
+      "translation": "Before"
+    },
+    "LNG_IMPORT_TREATMENT_PREVIEW_AFTER": {
+      "translation": "After"
+    },
+    "LNG_IMPORT_TREATMENT_PREVIEW_DETAILS": {
+      "translation": "First {{shown}} of {{total}} records"
+    },
+    "LNG_IMPORT_TREATMENT_NO_RECORDS": {
+      "translation": "No records"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_DOWNLOAD_RESULT": {
+      "translation": "Download treated data ( CSV )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUES_TITLE": {
+      "translation": "Issues found"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUES_DETAILS": {
+      "translation": "Records with issues are imported ( unless they were removed ); review them before continuing."
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_DOWNLOAD_ISSUES": {
+      "translation": "Download issues ( CSV )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_LINE": {
+      "translation": "Line"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_RECORD": {
+      "translation": "Record"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_RULE": {
+      "translation": "Treatment"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_FIELD": {
+      "translation": "Column"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_VALUE": {
+      "translation": "Value"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_REASON": {
+      "translation": "Reason"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_INVALID_DATE": {
+      "translation": "Invalid date ( value kept )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_NO_MATCH": {
+      "translation": "No match in the dictionary ( record kept )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_NO_MATCH_REMOVED": {
+      "translation": "No match in the dictionary ( record removed )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_DUPLICATED_KEY": {
+      "translation": "Duplicated key in the dictionary ( first row used )"
+    },
+    "LNG_IMPORT_TREATMENT_ISSUE_NO_DICTIONARY": {
+      "translation": "Dictionary not loaded"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_DESCRIPTION": {
+      "translation": "Load the file, configure the treatments and validate the data before importing."
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_STEP_FILE": {
+      "translation": "Load file"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_STEP_TREATMENTS": {
+      "translation": "Data treatment"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_STEP_MAPPING": {
+      "translation": "Mapping"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_STEP_IMPORT": {
+      "translation": "Validate and import"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_FILE_TITLE": {
+      "translation": "Import source file"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_BUTTON_BACK": {
+      "translation": "Back"
+    },
+    "LNG_IMPORT_TREATMENT_WIZARD_BUTTON_CONTINUE": {
+      "translation": "Continue"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_CARD_TITLE": {
+      "translation": "Treatment template"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_CARD_NONE": {
+      "translation": "No treatment template selected"
+    },
+    "LNG_IMPORT_TREATMENT_TEMPLATE_CARD_DESCRIPTION": {
+      "translation": "Start from scratch, use the SINAN template or load a saved template. You can adjust the treatments in the next step."
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_START_BLANK": {
+      "translation": "Start blank"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_USE_SINAN": {
+      "translation": "Use SINAN template"
+    },
+    "LNG_IMPORT_TREATMENT_FIELD_SAVED_TEMPLATE": {
+      "translation": "Load saved template"
+    },
+    "LNG_IMPORT_TREATMENT_EDITOR_TITLE": {
+      "translation": "Treatments"
+    }
+  }
+}

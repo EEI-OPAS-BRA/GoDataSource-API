@@ -396,6 +396,10 @@
     "dataSource": "mongoDb",
     "public": true
   },
+  "importTreatmentTemplate": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
   "importMappingValue": {
     "dataSource": null,
     "public": false

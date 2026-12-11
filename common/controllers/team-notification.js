@@ -22,9 +22,8 @@ module.exports = function (TeamNotification) {
 
   /**
    * Build the filter that matches the notification occurrences visible to a user
-   * - the occurrence targets at least one of the user's teams ( teamIds, or teamId for legacy occurrences )
+   * - the occurrence targets at least one of the user's teams ( teamIds, or teamId for legacy occurrences ) or the user directly ( userIds )
    * - the user has access to the occurrence outbreak ( users without outbreak restrictions access all outbreaks; legacy occurrences have no outbreak )
-   * Resolves with null if the user can't see any occurrence ( doesn't belong to any team )
    * @param userId
    * @return {Promise<Object|null>}
    */
@@ -36,14 +35,12 @@ module.exports = function (TeamNotification) {
       })
     ])
       .then(([teamIds, user]) => {
-        // no teams, nothing to retrieve
-        if (!teamIds.length) {
-          return null;
-        }
-
-        // teams
-        const conditions = [{
-          or: [{
+        // recipients - user's teams or the user directly
+        const recipients = [{
+          userIds: userId
+        }];
+        if (teamIds.length) {
+          recipients.push({
             teamIds: {
               inq: teamIds
             }
@@ -51,7 +48,12 @@ module.exports = function (TeamNotification) {
             teamId: {
               inq: teamIds
             }
-          }]
+          });
+        }
+
+        // teams
+        const conditions = [{
+          or: recipients
         }, {
           dismissedBy: {
             nin: [userId]

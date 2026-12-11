@@ -4,8 +4,17 @@ const app = require('../../server/server');
 const _ = require('lodash');
 const helpers = require('../../components/helpers');
 const async = require('async');
+const questionnaireAlertHelper = require('../../components/questionnaireAlertHelper');
 
 module.exports = function (Event) {
+
+  // notify questionnaire alert rules ( notifications bell )
+  questionnaireAlertHelper.attach(Event, {
+    recordType: 'event',
+    personType: questionnaireAlertHelper.PERSON_TYPE.event,
+    getTemplateKey: () => 'eventInvestigationTemplate'
+  });
+
   // set flag to not get controller
   Event.hasController = false;
 

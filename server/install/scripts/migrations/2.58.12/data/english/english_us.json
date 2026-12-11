@@ -1,0 +1,197 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_HIGHLIGHT": {
+      "translation": "Number in evidence"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COMPARE": {
+      "translation": "Side by side"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_RANKING": {
+      "translation": "Ranking"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_INDICATOR": {
+      "translation": "Indicator with alert"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_SUMMARY": {
+      "translation": "Number summary"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COVERAGE": {
+      "translation": "Coverage"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_CUSTOM": {
+      "translation": "Build my own"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_HIGHLIGHT": {
+      "translation": "One big number: the chosen answers or the most frequent one."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_COMPARE": {
+      "translation": "The answers side by side, with a split bar."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_RANKING": {
+      "translation": "The most frequent answers, in order."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_INDICATOR": {
+      "translation": "Percent of the chosen answers, with alert colors."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_SUMMARY": {
+      "translation": "Mean, median, range & standard deviation."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_COVERAGE": {
+      "translation": "How many records answered the question."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DESCRIPTION_CUSTOM": {
+      "translation": "Choose what to measure, the answers, colors & icon."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_OTHERS": {
+      "translation": "Others ({{count}})"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_COUNT": {
+      "translation": "Number of the answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_PERCENT": {
+      "translation": "% of who answered"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_PERCENT_TOTAL": {
+      "translation": "% of every record"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_MEAN": {
+      "translation": "Mean"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_MEDIAN": {
+      "translation": "Median"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_MIN": {
+      "translation": "Minimum"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_MAX": {
+      "translation": "Maximum"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_ANSWERED": {
+      "translation": "Answered"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_METRIC_COVERAGE": {
+      "translation": "Coverage (%)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DISPLAY_BOTH": {
+      "translation": "Number & percent"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DISPLAY_NUMBER": {
+      "translation": "Number"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_DISPLAY_PERCENT": {
+      "translation": "Percent"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_PRIMARY": {
+      "translation": "Green-blue"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_BLUE": {
+      "translation": "Blue"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_ORANGE": {
+      "translation": "Orange"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_RED": {
+      "translation": "Red"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_PURPLE": {
+      "translation": "Purple"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_COLOR_GREEN": {
+      "translation": "Green"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_METRIC": {
+      "translation": "What to measure"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_VALUES": {
+      "translation": "Answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_VALUES_AUTO": {
+      "translation": "Most frequent"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_VALUES_HELP": {
+      "translation": "Choose one or more answers: they are added up (ex.: Severe + Death)."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_DISPLAY": {
+      "translation": "Show"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_TOP": {
+      "translation": "How many answers"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_LABEL": {
+      "translation": "Sentence under the number"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_LABEL_PLACEHOLDER": {
+      "translation": "Ex.: women among the confirmed cases"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_THRESHOLDS": {
+      "translation": "Alert colors"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_WARNING": {
+      "translation": "Attention from"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_DANGER": {
+      "translation": "Alert from"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_LOWER_IS_WORSE": {
+      "translation": "The alert is for low values"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_THRESHOLDS_HELP": {
+      "translation": "Green below attention, orange from attention, red from alert (the opposite when the alert is for low values)."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_ICON": {
+      "translation": "Icon"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_ICON_AUTO": {
+      "translation": "Icon of the model"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CARD_EDITOR_COLOR": {
+      "translation": "Color"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SMALL_WIDTH": {
+      "translation": "Small"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_SMALL": {
+      "translation": "Small"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD": {
+      "translation": "Add card"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD_TITLE": {
+      "translation": "Add card"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_EDIT_CARD_TITLE": {
+      "translation": "Change card"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD_HELP": {
+      "translation": "Choose the questionnaire & the question, then a model of card or build your own: the numbers come from the registered answers & you see them before saving."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD_ADD": {
+      "translation": "Add card"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARDS": {
+      "translation": "Cards"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARDS_HELP": {
+      "translation": "Numbers in evidence. Choose one or more models (they are added to the charts) or build your own."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARDS_HELP_SINGLE": {
+      "translation": "Choose a model of card and adjust it below."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARD_CUSTOMIZE": {
+      "translation": "Customize"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARD_REMOVE": {
+      "translation": "Remove card"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_CARDS_COUNT": {
+      "translation": "{{count}} cards"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_SELECTED_CHARTS_CARDS": {
+      "translation": "{{charts}} chart(s) · {{cards}} card(s)"
+    },
+    "LNG_API_ERROR_CODE_OUTBREAK_DASHBOARD_INVALID_CARD": {
+      "translation": "The question \"{{variable}}\" can't be shown in this card."
+    }
+  }
+}

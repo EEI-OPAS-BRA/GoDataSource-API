@@ -47,6 +47,40 @@ const SCALE_CHARTS = {
 // grouping of the date answers
 const DATE_GROUPS = ['day', 'week', 'month'];
 
+// cards (numbers in evidence instead of a chart)
+// - highlight: one number (the chosen answers, or the most frequent one)
+// - compare: the answers side by side
+// - ranking: the most frequent answers
+// - indicator: percent of the chosen answers, with alert colors
+// - summary: mean, median & range of the numbers
+// - coverage: how many records answered the question
+// - custom: built by the user (what to measure, answers, display, colors)
+const CARD_CHART = 'card';
+const SCALE_CARDS = {
+  nominal: ['highlight', 'compare', 'ranking', 'indicator', 'coverage', 'custom'],
+  ordinal: ['highlight', 'compare', 'ranking', 'indicator', 'coverage', 'custom'],
+  discrete: ['summary', 'highlight', 'ranking', 'indicator', 'coverage', 'custom'],
+  continuous: ['summary', 'coverage', 'custom'],
+  date: ['coverage', 'custom'],
+  text: ['ranking', 'highlight', 'compare', 'indicator', 'coverage', 'custom']
+};
+
+// what a custom card can measure, per kind of variable
+const CATEGORY_CARD_METRICS = ['count', 'percent', 'percentTotal', 'answered', 'coverage'];
+const SCALE_CARD_METRICS = {
+  nominal: CATEGORY_CARD_METRICS,
+  ordinal: CATEGORY_CARD_METRICS,
+  discrete: ['mean', 'median', 'min', 'max', 'count', 'percent', 'percentTotal', 'answered', 'coverage'],
+  continuous: ['mean', 'median', 'min', 'max', 'answered', 'coverage'],
+  date: ['answered', 'coverage'],
+  text: CATEGORY_CARD_METRICS
+};
+const CARD_DISPLAYS = ['number', 'percent', 'both'];
+const CARD_COLORS = ['primary', 'blue', 'orange', 'red', 'purple', 'green'];
+const CARD_SIZES = ['small', 'half', 'full'];
+const MAX_CARD_LABEL_LENGTH = 120;
+const MAX_CARD_VALUES = 100;
+
 // limits
 const MAX_CHARTS = 60;
 const MAX_TITLE_LENGTH = 200;
@@ -1268,9 +1302,100 @@ const getVariables = (outbreak, options, withCounts = true) => {
   }))
     .then((result) => ({
       scaleCharts: SCALE_CHARTS,
+      scaleCards: SCALE_CARDS,
+      scaleCardMetrics: SCALE_CARD_METRICS,
       dateGroups: DATE_GROUPS,
       sources: result
     }));
+};
+
+/**
+ * Check & clean the options of a card
+ * Throws when the card can't show the variable
+ */
+const sanitizeCard = (chart) => {
+  const card = _.isPlainObject(chart.card) ? chart.card : {};
+  const presets = SCALE_CARDS[chart.scale] || [];
+  if (presets.indexOf(card.preset) < 0) {
+    throw error('OUTBREAK_DASHBOARD_INVALID_CARD', {
+      variable: chart.variable,
+      card: card.preset,
+      allowed: presets.join(', ')
+    });
+  }
+
+  const result = {
+    preset: card.preset
+  };
+
+  // what is measured (custom cards)
+  if (card.preset === 'custom') {
+    const metrics = SCALE_CARD_METRICS[chart.scale] || [];
+    if (metrics.indexOf(card.metric) < 0) {
+      throw error('OUTBREAK_DASHBOARD_INVALID_CARD', {
+        variable: chart.variable,
+        card: `${card.preset} / ${card.metric}`,
+        allowed: metrics.join(', ')
+      });
+    }
+    result.metric = card.metric;
+  }
+
+  // chosen answers (summed); none: the most frequent answer
+  if (Array.isArray(card.values)) {
+    const values = _.uniq(card.values
+      .filter((value) => typeof value === 'string' || typeof value === 'number')
+      .map((value) => String(value)))
+      .slice(0, MAX_CARD_VALUES);
+    if (values.length) {
+      result.values = values;
+    }
+  }
+
+  // number, percent or both
+  if (CARD_DISPLAYS.indexOf(card.display) > -1) {
+    result.display = card.display;
+  }
+
+  // how many answers are listed (ranking / compare)
+  const top = Number(card.top);
+  if (Number.isInteger(top) && top >= 2 && top <= 10) {
+    result.top = top;
+  }
+
+  // sentence under the number
+  if (typeof card.label === 'string' && card.label.trim()) {
+    result.label = card.label.trim().substring(0, MAX_CARD_LABEL_LENGTH);
+  }
+
+  // look
+  if (typeof card.icon === 'string' && /^[a-z0-9_]{1,40}$/.test(card.icon)) {
+    result.icon = card.icon;
+  }
+  if (CARD_COLORS.indexOf(card.color) > -1) {
+    result.color = card.color;
+  }
+
+  // alert colors (percent): warning from / danger from; lowerIsWorse: the alert is for low values
+  if (_.isPlainObject(card.thresholds)) {
+    const warning = Number(card.thresholds.warning);
+    const danger = Number(card.thresholds.danger);
+    const thresholds = {};
+    if (card.thresholds.warning !== null && card.thresholds.warning !== '' && isFinite(warning)) {
+      thresholds.warning = warning;
+    }
+    if (card.thresholds.danger !== null && card.thresholds.danger !== '' && isFinite(danger)) {
+      thresholds.danger = danger;
+    }
+    if (thresholds.warning !== undefined || thresholds.danger !== undefined) {
+      if (card.thresholds.lowerIsWorse === true) {
+        thresholds.lowerIsWorse = true;
+      }
+      result.thresholds = thresholds;
+    }
+  }
+
+  return result;
 };
 
 /**
@@ -1321,8 +1446,9 @@ const sanitizeCharts = (outbreak, charts) => {
         allowed: scales.join(', ')
       });
     }
+    const isCard = chart.chart === CARD_CHART;
     const charts = SCALE_CHARTS[chart.scale];
-    const chartType = charts.indexOf(chart.chart) > -1 ? chart.chart : charts[0];
+    const chartType = isCard ? CARD_CHART : (charts.indexOf(chart.chart) > -1 ? chart.chart : charts[0]);
     if (chart.scale === 'nominal' && chartType === 'pie' && variable.answerType === ANSWER_TYPE.MULTIPLE) {
       throw error('OUTBREAK_DASHBOARD_INVALID_CHART', {
         variable: chart.variable,
@@ -1345,6 +1471,12 @@ const sanitizeCharts = (outbreak, charts) => {
       chart: chartType,
       size: chart.size === 'full' ? 'full' : 'half'
     };
+
+    // card: its size & what it shows
+    if (isCard) {
+      result.size = CARD_SIZES.indexOf(chart.size) > -1 ? chart.size : 'small';
+      result.card = sanitizeCard(chart);
+    }
 
     // custom title
     if (typeof chart.title === 'string' && chart.title.trim()) {
@@ -1397,6 +1529,7 @@ const sanitizeCharts = (outbreak, charts) => {
 module.exports = {
   SOURCES,
   SCALE_CHARTS,
+  SCALE_CARDS,
   getVariables,
   getStatistics,
   sanitizeCharts,

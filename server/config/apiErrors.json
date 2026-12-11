@@ -455,6 +455,10 @@
     "defaultStatusCode": 422,
     "messagePattern": "The variable `<%= variable %>` can't be shown in a `<%= chart %>` chart."
   },
+  "OUTBREAK_DASHBOARD_INVALID_CARD": {
+    "defaultStatusCode": 422,
+    "messagePattern": "The variable `<%= variable %>` can't be shown in a `<%= card %>` card. Allowed: <%= allowed %>."
+  },
   "OUTBREAK_DASHBOARD_INVALID_BINS": {
     "defaultStatusCode": 422,
     "messagePattern": "The ranges of `<%= variable %>` need between 1 and <%= max %> limits."

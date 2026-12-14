@@ -7078,6 +7078,147 @@
     "LNG_PAGE_DASHBOARD_CONTACTS_KPI_TITLE": {
       "translation": "Indicadores de contatos"
     },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_BECAME_CASES_LABEL": {
+      "translation": "Tornaram-se casos"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_CASCADE_DESCRIPTION": {
+      "translation": "A altura de cada etapa é proporcional ao total de contatos identificados. Etapa 3 (em acompanhamento) = contatos que iniciaram o seguimento: ainda em acompanhamento, completos, perdidos e que se tornaram casos."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_CASCADE_LABEL": {
+      "translation": "Fluxo de acompanhamento dos contatos"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_COMPLETED_LABEL": {
+      "translation": "Acompanhamento completo"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DENOMINATOR_NOTE": {
+      "translation": "Etapa 2: percentual sobre o total de contatos identificados (n = {{identified}}). Etapas 3 a 6: percentual sobre o total de contatos elegíveis (n = {{eligible}})."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_BECAME_CASES_LABEL": {
+      "translation": "Tornaram-se casos"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_CENTER_LABEL": {
+      "translation": "elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_COMPLETED_LABEL": {
+      "translation": "Acompanhamento completo"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_DESCRIPTION": {
+      "translation": "Situação atual dos contatos elegíveis para seguimento."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_LABEL": {
+      "translation": "Distribuição dos contatos elegíveis por desfecho"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_LOST_LABEL": {
+      "translation": "Perdidos no acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_NOTE": {
+      "translation": "Outros elegíveis: contatos elegíveis sem status de seguimento ou com outro status final (ex.: óbito, nunca adoeceu)."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_OTHER_LABEL": {
+      "translation": "Outros elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_OUTCOME_LABEL": {
+      "translation": "Desfecho"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Ainda em acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_ELIGIBLE_LABEL": {
+      "translation": "Contatos elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_IDENTIFIED_LABEL": {
+      "translation": "Total de contatos identificados"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_INDICATORS_DESCRIPTION": {
+      "translation": "Taxas calculadas sobre o total de contatos elegíveis para seguimento."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_INDICATORS_LABEL": {
+      "translation": "Indicadores de acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LARGEST_REDUCTION_LABEL": {
+      "translation": "Maior redução"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LAST_UPDATE_LABEL": {
+      "translation": "Última atualização: {{date}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LOST_LABEL": {
+      "translation": "Perdidos no acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_NO_DATA_LABEL": {
+      "translation": "Não há contatos elegíveis no período selecionado"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_LABEL": {
+      "translation": "Período selecionado"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_UNTIL_LABEL": {
+      "translation": "Até a SE {{endWeek}} de {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_WEEKS_LABEL": {
+      "translation": "SE {{startWeek}} a SE {{endWeek}} de {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_WEEKS_YEARS_LABEL": {
+      "translation": "SE {{startWeek}} de {{startYear}} a SE {{endWeek}} de {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_COMPLETED_FORMULA": {
+      "translation": "completo / elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_COMPLETED_LABEL": {
+      "translation": "Taxa de acompanhamento completo"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_CONVERSION_FORMULA": {
+      "translation": "tornaram-se casos / elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_CONVERSION_LABEL": {
+      "translation": "Taxa de conversão para caso"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_FOLLOW_UP_FORMULA": {
+      "translation": "em acompanhamento / elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_FOLLOW_UP_LABEL": {
+      "translation": "Taxa de acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_LOST_FORMULA": {
+      "translation": "perdidos / elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_LOST_LABEL": {
+      "translation": "Taxa de perdas"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_SOURCE_LABEL": {
+      "translation": "Fonte: Go.Data – contatos do surto selecionado"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_BECAME_CASES_LABEL": {
+      "translation": "Tornaram-se casos"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_COMPLETED_LABEL": {
+      "translation": "Acompanhamento completo"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_ELIGIBLE_LABEL": {
+      "translation": "Elegíveis para seguimento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_IDENTIFIED_LABEL": {
+      "translation": "Identificados"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_LOST_LABEL": {
+      "translation": "Perdidos no acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Em acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TITLE": {
+      "translation": "Acompanhamento dos contatos"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TITLE_DESCRIPTION": {
+      "translation": "Fluxo de acompanhamento dos contatos, da identificação até a conclusão do seguimento ou a conversão em caso, segundo a localização do painel e o período selecionado (data de notificação)."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TOTAL_ELIGIBLE_LABEL": {
+      "translation": "Total de elegíveis"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Contatos em acompanhamento"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_VARIATION_LABEL": {
+      "translation": "Variação em relação à etapa anterior (n e %)"
+    },
     "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_REPORT_FOLLOWED_UP_LABEL": {
       "translation": "Acompanhado"
     },

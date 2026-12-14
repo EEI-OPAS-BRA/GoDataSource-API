@@ -375,6 +375,12 @@
     },
     "LNG_IMPORT_TREATMENT_EDITOR_TITLE": {
       "translation": "Treatments"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_DELETED": {
+      "translation": "This record was deleted and can no longer be opened"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_NO_ACCESS": {
+      "translation": "This record is outside your team's area and can't be opened"
     }
   }
 }

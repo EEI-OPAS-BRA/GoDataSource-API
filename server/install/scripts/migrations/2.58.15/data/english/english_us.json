@@ -1,0 +1,146 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_BECAME_CASES_LABEL": {
+      "translation": "Became cases"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_CASCADE_DESCRIPTION": {
+      "translation": "The height of each stage is proportional to the total of identified contacts. Stage 3 (under follow-up) = contacts that started the follow-up: still under follow-up, completed, lost and those that became cases."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_CASCADE_LABEL": {
+      "translation": "Contact follow-up flow"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_COMPLETED_LABEL": {
+      "translation": "Follow-up completed"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DENOMINATOR_NOTE": {
+      "translation": "Stage 2: percentage of the identified contacts (n = {{identified}}). Stages 3 to 6: percentage of the eligible contacts (n = {{eligible}})."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_BECAME_CASES_LABEL": {
+      "translation": "Became cases"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_CENTER_LABEL": {
+      "translation": "eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_COMPLETED_LABEL": {
+      "translation": "Follow-up completed"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_DESCRIPTION": {
+      "translation": "Current situation of the contacts eligible for follow-up."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_LABEL": {
+      "translation": "Distribution of eligible contacts by outcome"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_LOST_LABEL": {
+      "translation": "Lost to follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_NOTE": {
+      "translation": "Other eligible: eligible contacts without a follow-up status or with another final status (e.g. died, never ill)."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_OTHER_LABEL": {
+      "translation": "Other eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_OUTCOME_LABEL": {
+      "translation": "Outcome"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_DISTRIBUTION_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Still under follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_ELIGIBLE_LABEL": {
+      "translation": "Eligible contacts"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_IDENTIFIED_LABEL": {
+      "translation": "Total identified contacts"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_INDICATORS_DESCRIPTION": {
+      "translation": "Rates calculated over the total of contacts eligible for follow-up."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_INDICATORS_LABEL": {
+      "translation": "Follow-up indicators"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LARGEST_REDUCTION_LABEL": {
+      "translation": "Largest reduction"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LAST_UPDATE_LABEL": {
+      "translation": "Last update: {{date}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_LOST_LABEL": {
+      "translation": "Lost to follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_NO_DATA_LABEL": {
+      "translation": "There are no eligible contacts in the selected period"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_LABEL": {
+      "translation": "Selected period"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_UNTIL_LABEL": {
+      "translation": "Until EW {{endWeek}} of {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_WEEKS_LABEL": {
+      "translation": "EW {{startWeek}} to EW {{endWeek}} of {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_PERIOD_WEEKS_YEARS_LABEL": {
+      "translation": "EW {{startWeek}} of {{startYear}} to EW {{endWeek}} of {{endYear}}"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_COMPLETED_FORMULA": {
+      "translation": "completed / eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_COMPLETED_LABEL": {
+      "translation": "Completed follow-up rate"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_CONVERSION_FORMULA": {
+      "translation": "became cases / eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_CONVERSION_LABEL": {
+      "translation": "Conversion to case rate"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_FOLLOW_UP_FORMULA": {
+      "translation": "under follow-up / eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_FOLLOW_UP_LABEL": {
+      "translation": "Follow-up rate"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_LOST_FORMULA": {
+      "translation": "lost / eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_RATE_LOST_LABEL": {
+      "translation": "Loss rate"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_SOURCE_LABEL": {
+      "translation": "Source: Go.Data – contacts of the selected outbreak"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_BECAME_CASES_LABEL": {
+      "translation": "Became cases"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_COMPLETED_LABEL": {
+      "translation": "Follow-up completed"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_ELIGIBLE_LABEL": {
+      "translation": "Eligible for follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_IDENTIFIED_LABEL": {
+      "translation": "Identified"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_LOST_LABEL": {
+      "translation": "Lost to follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_STAGE_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Under follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TITLE": {
+      "translation": "Contact follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TITLE_DESCRIPTION": {
+      "translation": "Contact follow-up flow, from identification to the end of the follow-up or the conversion into a case, according to the dashboard location and the selected period (date of reporting)."
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_TOTAL_ELIGIBLE_LABEL": {
+      "translation": "Total eligible"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_UNDER_FOLLOW_UP_LABEL": {
+      "translation": "Contacts under follow-up"
+    },
+    "LNG_PAGE_DASHBOARD_CONTACT_FOLLOW_UP_FUNNEL_VARIATION_LABEL": {
+      "translation": "Variation in relation to the previous stage (n and %)"
+    }
+  }
+}

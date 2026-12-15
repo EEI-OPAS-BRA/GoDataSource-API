@@ -879,7 +879,7 @@ const migrationVersions = [{
     }]
   }]
 }, {
-  version: '2.58.11',
+  version: '2.58.15',
   scripts: [{
     fileName: 'languageToken.js',
     actions: [{

@@ -5,8 +5,17 @@ const localizationHelper = require('../../components/localizationHelper');
 const _ = require('lodash');
 const async = require('async');
 const helpers = require('../../components/helpers');
+const questionnaireAlertHelper = require('../../components/questionnaireAlertHelper');
 
 module.exports = function (Contact) {
+
+  // notify questionnaire alert rules ( notifications bell )
+  questionnaireAlertHelper.attach(Contact, {
+    recordType: 'contact',
+    personType: questionnaireAlertHelper.PERSON_TYPE.contact,
+    getTemplateKey: () => 'contactInvestigationTemplate'
+  });
+
   // set flag to not get controller
   Contact.hasController = false;
 

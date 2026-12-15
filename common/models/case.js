@@ -7,8 +7,17 @@ const helpers = require('../../components/helpers');
 const async = require('async');
 const caseConstants = require('../../components/baseModelOptions/case').constants;
 const localizationHelper = require('../../components/localizationHelper');
+const questionnaireAlertHelper = require('../../components/questionnaireAlertHelper');
 
 module.exports = function (Case) {
+
+  // notify questionnaire alert rules ( notifications bell )
+  questionnaireAlertHelper.attach(Case, {
+    recordType: 'case',
+    personType: questionnaireAlertHelper.PERSON_TYPE.case,
+    getTemplateKey: () => 'caseInvestigationTemplate'
+  });
+
   Case.getIsolatedContacts = function (caseId, callback) {
     // get all relations with a contact
     return app.models.relationship

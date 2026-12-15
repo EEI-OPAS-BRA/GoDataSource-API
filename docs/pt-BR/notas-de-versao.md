@@ -8,7 +8,7 @@ usada como base.
 
 ## 2026.10.0 (base OMS 2.51.0)
 
-Versão candidata, em validação. A data da versão final será informada na sua publicação.
+Publicada em 15 de dezembro de 2026.
 
 ### Resumo
 
@@ -52,6 +52,8 @@ completa para o português.
 - O filtro de usuário responsável passa a listar usuários com acesso a todos os surtos, e o e-mail continua visível ao
   lado do nome.
 - A importação de casos e contatos passa a mapear o usuário responsável.
+- Os acompanhamentos passam a ser gerados e exibidos para todas as pessoas que o surto permite ao usuário ver,
+  inclusive as de fora da sua área.
 
 ### Mudanças de comportamento
 
@@ -70,7 +72,10 @@ completa para o português.
 ### Instalação e compatibilidade
 
 - Base: Go.Data 2.51.0 da OMS.
-- Atualização a partir de qualquer versão 2.x da OMS instalada pelo código-fonte. As migrações do banco de dados são
-  executadas na atualização e não têm desfazer automático, por isso o backup é obrigatório.
-- Requisitos: Node.js 22 LTS e o MongoDB já utilizado pela instalação.
-- O passo a passo, com backup e retorno à versão anterior, está no [Guia de atualização](atualizacao.md).
+- Duas formas de instalar: com pm2, no Ubuntu 22.04, com Node.js 22 e MongoDB 7.0; ou com Docker, no Ubuntu 22.04 ou
+  24.04, com a imagem publicada. O passo a passo está no [manual de instalação](instalacao.md).
+- Atualização a partir de qualquer versão 2.x da OMS instalada pelo código-fonte ou pelo instalador da OMS. As
+  migrações do banco de dados são executadas na atualização e não têm desfazer automático, por isso o backup é
+  obrigatório. Servidores com MongoDB anterior ao 7.0 fazem uma instalação limpa e trazem os dados pelo backup.
+- O passo a passo da atualização, com backup e retorno à versão anterior, está no
+  [manual de atualização](atualizacao.md).

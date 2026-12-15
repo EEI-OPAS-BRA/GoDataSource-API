@@ -7,7 +7,7 @@ publication calendar (`YEAR.MONTH.PATCH`) and state the WHO Go.Data version they
 
 ## 2026.10.0 (WHO base 2.51.0)
 
-Release candidate, under validation. The date of the final release will be announced when it is published.
+Published on December 15, 2026.
 
 ### Summary
 
@@ -52,6 +52,8 @@ translation.
 - The responsible user filter lists users with access to every outbreak, and the e-mail stays visible next to the
   name.
 - Case and contact import maps the responsible user.
+- Follow-ups are generated and shown for every person the outbreak lets the user see, including those outside their
+  area.
 
 ### Changed behavior
 
@@ -70,7 +72,9 @@ translation.
 ### Installation and compatibility
 
 - Base: WHO Go.Data 2.51.0.
-- Update from any WHO 2.x version installed from source. Database migrations run during the update and cannot be
-  undone automatically, so a backup is mandatory.
-- Requirements: Node.js 22 LTS and the MongoDB the installation already uses.
-- The step by step procedure, with backup and rollback, is in the [Upgrade guide](upgrade.md).
+- Two ways to install: pm2 on Ubuntu 22.04 with Node.js 22 and MongoDB 7.0; or Docker on Ubuntu 22.04 or 24.04 with
+  the published image. The step by step procedure is in the [installation manual](installation.md).
+- Update from any WHO 2.x version installed from source or from the WHO installer. Database migrations run during the
+  update and cannot be undone automatically, so a backup is mandatory. Servers with MongoDB below 7.0 do a clean
+  installation and bring the data through the backup.
+- The update procedure, with backup and rollback, is in the [upgrade manual](upgrade.md).

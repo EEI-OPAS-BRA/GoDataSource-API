@@ -60,6 +60,10 @@
     "dataSource": "mongoDb",
     "public": true
   },
+  "whatsappMessage": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
   "auditLog": {
     "dataSource": "mongoDb",
     "public": true
@@ -161,6 +165,22 @@
     "public": false
   },
   "clientApplication": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
+  "syncOutbreakMapping": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
+  "outbreakDashboard": {
+    "dataSource": "mongoDb",
+    "public": false
+  },
+  "syncOutbreakAccess": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
+  "upstreamOutbreakAccess": {
     "dataSource": "mongoDb",
     "public": true
   },

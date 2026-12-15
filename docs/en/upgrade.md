@@ -1,215 +1,312 @@
-# Upgrade guide for Go.Data 2026.10.0
+# Go.Data upgrade manual
 
-[Português](../pt-BR/atualizacao.md) · [Release notes](release-notes.md)
+[Português](../pt-BR/atualizacao.md) · [Installation](installation.md) · [Checks](checks.md) ·
+[Post-installation](post-installation.md) · [Backup](backup.md) · [Release notes](release-notes.md)
 
 ## Disclaimer
 
-- This distribution is a fork of Go.Data as published by WHO. It is not a WHO release and WHO does not endorse it.
+- This distribution is a fork of WHO's Go.Data. It is not a WHO release and is not endorsed by WHO.
 - The software is provided as is, without warranty, under the GPL-3.0 license.
-- A backup is mandatory. Migrations change the database and cannot be undone automatically.
-- Whenever possible, upgrade a test copy first and plan a maintenance window.
-- The operator of each installation is responsible for its data, access control and compliance with data protection
-  law.
-- Report problems in the issues of the API repository.
+- The backup is mandatory. The upgrade changes the database, and the only way to undo it is to restore the backup.
+- Set a maintenance window and warn the users. If you can, test on a copy first.
+- Whoever operates the installation is responsible for its data. Adapt the commands to your environment.
 
-## Who this applies to
+## Which case is yours
 
-Go.Data 2.x installations installed from source on Linux and run with pm2. The procedure builds the new version in a
-folder next to the current one, which is left untouched and is the way back to the previous version.
+| What you have today | Follow |
+| --- | --- |
+| WHO's Go.Data, or any installation that did not follow our manual | [1. Clean installation](#1-clean-installation) |
+| Go.Data on pm2, installed with our [installation manual](installation.md) | [2. Version change on pm2](#2-version-change-on-pm2) |
+| Go.Data on Docker, installed with our [installation manual](installation.md) | [3. Version change on Docker](#3-version-change-on-docker) |
+
+To find out, run `ls /opt/godata`. With our manual, the folder has `atual` and `versions` (pm2) or `docker-compose.yml`
+(Docker). When in doubt, follow the clean installation, which works for everyone.
+
+The clean installation already uses MongoDB 7.0. If you prefer to upgrade your MongoDB, follow the
+[official documentation](https://www.mongodb.com/docs/v7.0/release-notes/7.0-upgrade-standalone/).
 
 ## Before you start
 
-Check on the server:
+Read the [release notes](release-notes.md) and always use a stable version, such as `2026.10.0`. Versions with `-rc` in
+the name are release candidates, for testing, and must not go to production. In the commands, replace what is between
+braces, including the braces, with your values:
 
-- Node.js 22 LTS (`node -v`), npm and pm2.
-- MongoDB tools: `mongodump`, `mongorestore` and `mongosh`.
-- Free disk space of at least twice the database size, plus 3 GB.
-- About 4 GB of free memory to build the user interface. If the server does not have it, build the interface on
-  another machine with Node.js 22 (step 5) and copy the resulting folder to the server.
+- **Process name:** shown in `pm2 list`.
+- **Database name:** shown in `database`, in the `server/datasources.json` file of Go.Data. The most common is
+  `go-data`.
+- **Old folder:** the folder of the Go.Data in use, which has the `server` folder. It is in the `exec cwd` line of the
+  `pm2 describe` command, followed by the process name.
 
-Also plan for:
+## 1. Clean installation
 
-- A maintenance window, with users informed. The system is offline from step 7 to step 9.
-- The Portuguese texts of system terms are rewritten during the upgrade. Translations of those terms customized
-  through spreadsheet import will be replaced.
-- The usual place of residence becomes required for cases and contacts, except in outbreaks configured with optional
-  addresses. Agree with the teams on how to handle older records without an address.
+You install the new version from scratch and bring the data of the old one. The new installation can be on a new server
+or on the same one.
 
-## 1. Set the variables
+### 1.1. Stop the old Go.Data and take the backup
 
-Adjust the values to your installation and run them in the same terminal you will use for every step. If the
-terminal is closed, run this block again.
+From your home folder:
 
 ```bash
-export GODATA_TAG=v2026.10.0
-export GODATA_ATUAL=/opt/godata/atual
-export GODATA_NOVA=/opt/godata/2026.10.0
-export GODATA_BACKUP=/opt/godata/backup-2026.10.0
-export GODATA_PM2=godata
-export GODATA_DB=go-data
-export GODATA_MONGO_URI=mongodb://127.0.0.1:27017
+pm2 stop {old-process-name}
+mongodump --db {old-database-name} --out backup-godata-preinstall/
 ```
 
-- `GODATA_ATUAL`: the API folder currently in use, the one that contains `server/config.json`.
-- `GODATA_NOVA` and `GODATA_BACKUP`: new folders that do not exist yet.
-- `GODATA_PM2`: the process name in pm2 (`pm2 list`).
-- `GODATA_DB` and `GODATA_MONGO_URI`: MongoDB database and address, as in `server/datasources.json`. If MongoDB
-  requires authentication, include user, password and `authSource` in the address.
-- To test a release candidate, set its tag in `GODATA_TAG`, for example `v2026.10.0-rc.2`.
+If MongoDB asks for a password, add `--username` with the user and `--authenticationDatabase admin`. On Windows,
+`mongodump` is part of the
+[MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/installation/installation-windows/).
 
-## 2. Record the current state
+Check that the `backup-godata-preinstall` folder has the database files. Also keep the old Go.Data folder, which has the
+configuration and the attachments: the files the users send through the system, such as documents and images, which
+stay outside the database, in the `server/storage` folder. If you will use a new server, copy both to your home folder
+on it.
+
+### 1.2. Install the new version
+
+Follow the [installation manual](installation.md), with pm2 or Docker, until the new Go.Data opens in the browser.
+
+When configuring, bring from the old `server/config.json` only the values that are yours, such as the address. **Keep
+the same `timezone`**, because changing it can shift the dates already recorded.
+
+**If it is on the same server, with Docker**, there is nothing else to prepare.
+
+**If it is on the same server, with pm2**, it must have Ubuntu 22.04 and MongoDB 7.0. Before installing, remove the old
+process from pm2:
 
 ```bash
-mkdir -p "$GODATA_BACKUP"
-pm2 describe "$GODATA_PM2" > "$GODATA_BACKUP/pm2-before.txt"
-cat > "$GODATA_BACKUP/counts.js" <<'EOF'
-const d = db.getSiblingDB(process.env.GODATA_DB);
-printjson({
-  person: d.person.aggregate([
-    { $match: { deleted: { $ne: true } } },
-    { $group: { _id: '$type', total: { $sum: 1 } } },
-    { $sort: { _id: 1 } }
-  ]).toArray(),
-  relationship: d.relationship.countDocuments({ deleted: { $ne: true } })
-});
-EOF
-mongosh "$GODATA_MONGO_URI" --quiet --file "$GODATA_BACKUP/counts.js" > "$GODATA_BACKUP/counts-before.txt"
-cat "$GODATA_BACKUP/counts-before.txt"
+pm2 delete {old-process-name}
+pm2 save --force
+pm2 kill
 ```
 
-Expected result: the number of non-deleted cases, contacts and events, and the number of relationships. These
-numbers are compared in step 10.
+`pm2 kill` also stops the other pm2 applications, if any. To bring them back, use `pm2 resurrect`. During the
+installation:
 
-## 3. Back up
+- after installing Node.js 22, run `nvm alias default 22`;
+- in step 1.4, before applying the configuration, create `/opt/godata/config/datasources.json` with another database
+  name. That way the old database stays as it is:
 
-```bash
-mongodump --uri="$GODATA_MONGO_URI" --db="$GODATA_DB" --archive="$GODATA_BACKUP/$GODATA_DB.archive.gz" --gzip
-cp -a "$GODATA_ATUAL/server/config.json" "$GODATA_ATUAL/server/datasources.json" "$GODATA_BACKUP/"
-tar -C "$GODATA_ATUAL" -czf "$GODATA_BACKUP/storage-backups.tar.gz" server/storage backups
-ls -lh "$GODATA_BACKUP"
+```json
+{
+  "mongoDb": {
+    "database": "{new-database-name}"
+  }
+}
 ```
 
-Expected result: the database archive, both configuration files and the package with attachments and system
-backups, all larger than zero. Keep a copy of the backup outside the server. Do not delete the `GODATA_ATUAL`
-folder: it is the way back.
+### 1.3. Restore the database and the attachments
 
-## 4. Download the new version
+The restore replaces the data of the new installation with the data of the backup. The new database is called `go-data`
+and the new process `godata`, if you did not change the names during the installation.
+
+**On pm2**, from the folder that has the backup:
 
 ```bash
-mkdir -p "$GODATA_NOVA/api" "$GODATA_NOVA/frontend"
-cd "$GODATA_NOVA"
-curl -fL -o api.tar.gz "https://github.com/EEI-OPAS-BRA/GoDataSource-API/archive/refs/tags/$GODATA_TAG.tar.gz"
-curl -fL -o frontend.tar.gz "https://github.com/EEI-OPAS-BRA/GoDataSource-FrontEnd/archive/refs/tags/$GODATA_TAG.tar.gz"
-tar -xzf api.tar.gz -C api --strip-components=1
-tar -xzf frontend.tar.gz -C frontend --strip-components=1
+pm2 stop {new-process-name}
+mongorestore --db {new-database-name} --drop backup-godata-preinstall/{old-database-name}/
 ```
 
-Expected result: the `api` and `frontend` folders with the code of the version.
-
-## 5. Install dependencies and build the user interface
+Copy the attachments:
 
 ```bash
-cd "$GODATA_NOVA/api"
-npm ci --no-audit --no-fund
-cd "$GODATA_NOVA/frontend"
-npm ci --no-audit --no-fund
-npm run build
-rm -rf "$GODATA_NOVA/api/client/dist"
-cp -a "$GODATA_NOVA/frontend/dist" "$GODATA_NOVA/api/client/dist"
+cp -r {old-folder}/server/storage/. /opt/godata/atual/server/storage/
 ```
 
-Expected result: the commands finish without errors and `api/client/dist` contains `index.html`. Building the
-interface takes a few minutes. If it is built on another machine, copy the `frontend/dist` folder produced there to
-`api/client/dist` on the server.
-
-## 6. Carry over the current configuration
-
-Compare the configuration files. Do not replace the new files with the old ones: the new version may have keys the
-previous one did not.
+**On Docker**, stop Go.Data and copy the backup into the MongoDB container:
 
 ```bash
-diff "$GODATA_ATUAL/server/config.json" "$GODATA_NOVA/api/server/config.json"
-diff "$GODATA_ATUAL/server/datasources.json" "$GODATA_NOVA/api/server/datasources.json"
+cd /opt/godata
+docker compose stop godata
+docker compose cp ~/backup-godata-preinstall/{old-database-name} mongo:/tmp/backup
 ```
 
-Copy the values specific to your installation into the files under `GODATA_NOVA/api/server/`:
-
-- `datasources.json`: MongoDB connection (host, port, database, user, password, `authSource`) and e-mail settings.
-- `config.json`: port, the public address users open, backup settings and any other value changed locally.
-
-Then carry over attachments and system backups:
+Restore. The command asks for the password in the `MONGO_ROOT_PASSWORD` line of `.env`:
 
 ```bash
-rm -rf "$GODATA_NOVA/api/server/storage" "$GODATA_NOVA/api/backups"
-cp -a "$GODATA_ATUAL/server/storage" "$GODATA_NOVA/api/server/storage"
-cp -a "$GODATA_ATUAL/backups" "$GODATA_NOVA/api/backups"
+docker compose exec mongo mongorestore --username root --authenticationDatabase admin --db {new-database-name} --drop /tmp/backup
 ```
 
-## 7. Stop the current instance
-
-From this step on the system is offline.
+Copy the attachments and delete the copy of the backup left in the container:
 
 ```bash
-pm2 stop "$GODATA_PM2"
-pm2 delete "$GODATA_PM2"
+sudo cp -r {old-folder}/server/storage/. data/storage/
+docker compose exec mongo rm -r /tmp/backup
 ```
 
-The previous process configuration was recorded in `pm2-before.txt` in step 2.
+In both cases, the end of the restore must show `0 document(s) failed to restore`.
 
-## 8. Migrate the database
+### 1.4. Upgrade the database and start
+
+**On pm2:**
 
 ```bash
-cd "$GODATA_NOVA/api"
+cd /opt/godata/atual
 npm run migrate-database
 ```
 
-Expected result: the command finishes without errors. The migration may take several minutes, and longer on
-installations older than 2.50. If it fails, do not run it again: follow
-[Rolling back to the previous version](#rolling-back-to-the-previous-version).
-
-## 9. Start the new version
+It takes a few minutes, and warnings may appear. If it ends without an error, start:
 
 ```bash
-cd "$GODATA_NOVA/api"
-pm2 start npm --name "$GODATA_PM2" --time -- start
-pm2 save
-pm2 logs "$GODATA_PM2" --lines 50 --nostream
+pm2 start {new-process-name}
 ```
 
-Expected result: the process shows as `online` in `pm2 list` and the log shows no errors.
-
-## 10. Check
+**On Docker**, the database is upgraded automatically on start:
 
 ```bash
-mongosh "$GODATA_MONGO_URI" --quiet --file "$GODATA_BACKUP/counts.js" > "$GODATA_BACKUP/counts-after.txt"
-diff "$GODATA_BACKUP/counts-before.txt" "$GODATA_BACKUP/counts-after.txt"
+docker compose up -d
+docker compose logs -f --since 1m godata
 ```
 
-Expected result: no difference. Then check in the browser:
+Wait for the line `starting Go.Data 2026.10.0` and leave the log with CTRL+C.
 
-- The login page shows version `2.51.0 - build 2026.10.0`.
-- An administrator and a user with a geographic restriction log in and see the expected case, contact and
-  relationship lists for each of them.
-- A transmission chain is generated.
-- In the settings of each outbreak, review the new options for geographic visibility, creation in another
-  municipality, optional address, address deletion lock, questionnaire bulk edit, and the address and document
-  fields.
+Follow [Final checks](#final-checks). If you used a new server, only then move the system address to it.
 
-## Rolling back to the previous version
+### 1.5. If you need to go back
 
-If the failure happened before step 7, the previous instance was not changed: simply stop there. From step 7 on,
-stop the new version and restore the database from the backup:
+The old database and folder did not change. If the new installation is on the same server, stop it first. Then start the
+old Go.Data:
 
 ```bash
-pm2 stop "$GODATA_PM2"
-pm2 delete "$GODATA_PM2"
-mongorestore --uri="$GODATA_MONGO_URI" --nsInclude="$GODATA_DB.*" --archive="$GODATA_BACKUP/$GODATA_DB.archive.gz" --gzip --drop
-cd "$GODATA_ATUAL"
-pm2 start npm --name "$GODATA_PM2" --time -- start
+pm2 start {old-process-name}
+```
+
+If you removed the old process from pm2, create it again. Run `nvm alias default` with the old version of Node.js
+(`nvm ls` shows the installed ones), open a new terminal and run:
+
+```bash
+pm2 kill
+cd {old-folder}
+pm2 start npm --name {old-process-name} --time -- start
 pm2 save
 ```
 
-If the failure was in the migration, the first two commands report that the process does not exist, which is
-expected. If the previous process was started in a different way, use the command and folder recorded in
-`pm2-before.txt`. Finally, repeat the check of step 10: the counts must match `counts-before.txt` and the login page
-must show the previous version.
+What was recorded on the new version does not go back to the old one.
+
+## 2. Version change on pm2
+
+### 2.1. Stop Go.Data and take the backup
+
+Write down the version in use, shown at the end of the answer:
+
+```bash
+readlink /opt/godata/atual
+```
+
+From your home folder:
+
+```bash
+pm2 stop {process-name}
+mongodump --db {database-name} --out backup-godata-preinstall/
+```
+
+If MongoDB asks for a password, add `--username` with the user and `--authenticationDatabase admin`.
+
+### 2.2. Install the new version
+
+Download the new version and install the dependencies as in
+[step 1.3 of the installation manual](installation.md#13-download-godata). Then apply the configuration you already have
+and copy the attachments:
+
+```bash
+cd /opt/godata/atual
+node deploy/lib/merge-config.js --defaults deploy/defaults --overrides /opt/godata/config --server-dir server
+cp -r /opt/godata/versions/{old-version}/server/storage/. server/storage/
+```
+
+### 2.3. Upgrade the database and start
+
+```bash
+cd /opt/godata/atual
+npm run migrate-database
+```
+
+It takes a few minutes, and warnings may appear. If it ends without an error, start:
+
+```bash
+pm2 delete {process-name}
+pm2 start npm --name {process-name} --time -- start
+pm2 save
+```
+
+If you changed the `apiKey`, apply the [API key](installation.md#api-key-apikey) again. Then follow
+[Final checks](#final-checks).
+
+### 2.4. If you need to go back
+
+From the folder that has the backup:
+
+```bash
+pm2 delete {process-name}
+mongorestore --db {database-name} --drop backup-godata-preinstall/{database-name}/
+```
+
+Point the shortcut back and start the old version:
+
+```bash
+ln -sfn versions/{old-version} /opt/godata/atual
+cd /opt/godata/atual
+pm2 start npm --name {process-name} --time -- start
+pm2 save
+```
+
+Whatever was recorded after the backup is lost.
+
+## 3. Version change on Docker
+
+### 3.1. Stop Go.Data and take the backup
+
+```bash
+cd /opt/godata
+docker compose stop godata
+./deploy/scripts/godata-backup.sh /opt/godata
+```
+
+The last line must start with `backup ok` and shows the file created in the `dumps` folder. Keep a copy of it.
+
+### 3.2. Change the version
+
+Open the `.env` file, write down the current version and change the number in the `GODATA_VERSION=` line to the new
+version:
+
+```bash
+nano /opt/godata/.env
+```
+
+Download and start:
+
+```bash
+docker compose pull godata
+docker compose up -d
+docker compose logs -f godata
+```
+
+The database is upgraded automatically, which takes a few minutes. Wait for the line `starting Go.Data 2026.10.0` and
+leave the log with CTRL+C. Then follow [Final checks](#final-checks).
+
+### 3.3. If you need to go back
+
+Put the old number back in the `GODATA_VERSION=` line of `.env` and restore the file of step 3.1 with the
+[backup manual](backup.md#script-file-on-docker). Whatever was recorded after the backup is lost.
+
+## Final checks
+
+- Log in with the user and password you already used and check the cases, the contacts and the attachments.
+- Follow the [post-installation](post-installation.md), with the automatic start and the daily backup.
+- **If you did the clean installation with pm2, change the folder of the system backups**, as the
+  [post-installation](post-installation.md#32-backups-from-the-system-screen) shows. The database still points to the
+  old folder, and on a new server the backup from the screen fails. On Docker, the change is automatic.
+- Coming from a 2.x version: the residence address becomes mandatory for cases and contacts, and the Portuguese texts
+  of the system are rewritten. Review the new options in the settings of each outbreak.
+
+## If the upgrade fails
+
+- No data is deleted, but the database may be half upgraded. Do not repeat the command: restore the backup, fix the
+  cause and try again.
+- On pm2, the reason is on the screen. On Docker, it is in `docker compose logs godata`.
+- On Docker, after a failure Go.Data no longer starts by itself and the log shows `refusing to start`. After restoring
+  the backup, delete the failure mark and restart:
+
+```bash
+cd /opt/godata
+sudo rm -f data/state/migration-failed data/state/db-command-running
+docker compose restart godata
+```

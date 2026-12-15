@@ -1,0 +1,56 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_TITLE": {
+      "translation": "Symptom alert"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_OPEN_RECORD": {
+      "translation": "Open record"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_QUESTION": {
+      "translation": "Question"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CASE": {
+      "translation": "Case"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_CONTACT": {
+      "translation": "Contact"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_EVENT": {
+      "translation": "Event"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_FOLLOW_UP": {
+      "translation": "Follow-up"
+    },
+    "LNG_TEAM_NOTIFICATION_QUESTIONNAIRE_ALERT_RECORD_TYPE_LAB_RESULT": {
+      "translation": "Lab result"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_SOURCE": {
+      "translation": "Source"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_USERS": {
+      "translation": "Users"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD_TYPE": {
+      "translation": "Record type"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_RECORD": {
+      "translation": "Record"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON": {
+      "translation": "Person"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_TYPE": {
+      "translation": "Person type"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_PERSON_NAME": {
+      "translation": "Person name"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION": {
+      "translation": "Question"
+    },
+    "LNG_TEAM_NOTIFICATION_OCCURRENCE_FIELD_LABEL_QUESTION_VARIABLE": {
+      "translation": "Question variable"
+    }
+  }
+}

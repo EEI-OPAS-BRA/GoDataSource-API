@@ -78,6 +78,7 @@ const SCALE_CARD_METRICS = {
 const CARD_DISPLAYS = ['number', 'percent', 'both'];
 const CARD_COLORS = ['primary', 'blue', 'orange', 'red', 'purple', 'green'];
 const CARD_SIZES = ['small', 'half', 'full'];
+const CHART_SIZES = ['third', 'half', 'full'];
 const MAX_CARD_LABEL_LENGTH = 120;
 const MAX_CARD_VALUES = 100;
 
@@ -1469,7 +1470,7 @@ const sanitizeCharts = (outbreak, charts) => {
       variable: chart.variable,
       scale: chart.scale,
       chart: chartType,
-      size: chart.size === 'full' ? 'full' : 'half'
+      size: CHART_SIZES.indexOf(chart.size) > -1 ? chart.size : 'half'
     };
 
     // card: its size & what it shows

@@ -154,6 +154,12 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_SMALL": {
       "translation": "Pequeno"
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_THIRD": {
+      "translation": "Um terço"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_THIRD_WIDTH": {
+      "translation": "Um terço da largura"
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD": {
       "translation": "Adicionar card"
     },

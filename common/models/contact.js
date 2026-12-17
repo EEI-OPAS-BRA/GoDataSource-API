@@ -1372,7 +1372,7 @@ module.exports = function (Contact) {
     }
   };
   
-    /**
+  /**
    * Count contacts grouped by gender, age (in completed years) and year of reporting
    * Used by the dashboard "Contact profile" dashlet (sex, age group, age pyramid and age boxplot tabs)
    * The result is a small frequency table, the client computes percentages, age groups and statistics from it

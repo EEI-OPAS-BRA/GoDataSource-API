@@ -1823,7 +1823,7 @@ module.exports = function (Outbreak) {
       .catch(callback);
   };
 
-    /**
+  /**
    * Count contacts grouped by gender, age and year of reporting (dashboard - contact profile)
    * @param filter
    * @param options

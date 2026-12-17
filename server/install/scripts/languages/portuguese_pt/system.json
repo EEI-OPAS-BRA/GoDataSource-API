@@ -9865,6 +9865,9 @@
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_CONTACT_OF_CONTACT_BUTTON": {
       "translation": "Contato de contato"
     },
+    "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_DISCARDED_CASE_DESCRIPTION": {
+      "translation": "Escolha Não para deixar de fora os acompanhamentos de casos descartados e de contatos vinculados apenas a casos descartados, Todos para incluí-los ou Sim para exportar somente eles."
+    },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_GROUP_BY_BUTTON": {
       "translation": "Agrupar por"
     },

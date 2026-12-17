@@ -834,8 +834,48 @@ module.exports = function (Contact) {
    * @param date
    * @param groupBy
    * @param options Options from request
+   * @param discardedCaseFollowUps hide, show (default) or only the people whose follow-ups belong to discarded cases
    */
   Contact.getGroupedByDate = function (
+    outbreak,
+    personType,
+    date,
+    groupBy,
+    options,
+    discardedCaseFollowUps
+  ) {
+    const mode = app.models.followUp.getDiscardedCaseFollowUpsMode({
+      flags: {
+        discardedCaseFollowUps
+      }
+    });
+    if (mode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.SHOW) {
+      return Contact.getAllGroupedByDate(outbreak, personType, date, groupBy, options);
+    }
+
+    return Promise
+      .all([
+        app.models.followUp.getDiscardedCasePersonIds(outbreak.id),
+        Contact.getAllGroupedByDate(outbreak, personType, date, groupBy, options)
+      ])
+      .then(([personIds, groups]) => {
+        const discardedCasePersonIds = new Set(personIds);
+        const keepDiscarded = mode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.ONLY;
+        Object.keys(groups).forEach((groupKey) => {
+          groups[groupKey] = groups[groupKey].filter((person) => discardedCasePersonIds.has(person.id) === keepDiscarded);
+          if (!groups[groupKey].length) {
+            delete groups[groupKey];
+          }
+        });
+
+        return groups;
+      });
+  };
+
+  /**
+   * Retrieve all case/contact's that have follow ups on the given date, grouped by place/case/riskLevel
+   */
+  Contact.getAllGroupedByDate = function (
     outbreak,
     personType,
     date,
@@ -1372,7 +1412,7 @@ module.exports = function (Contact) {
     }
   };
   
-    /**
+  /**
    * Count contacts grouped by gender, age (in completed years) and year of reporting
    * Used by the dashboard "Contact profile" dashlet (sex, age group, age pyramid and age boxplot tabs)
    * The result is a small frequency table, the client computes percentages, age groups and statistics from it

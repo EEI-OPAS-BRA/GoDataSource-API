@@ -367,9 +367,10 @@ module.exports = function (Outbreak) {
       app.models.followUp
         .preFilterForOutbreak(self, filter)
         .then(function (filter) {
-          // add geographical restriction to filter if needed
           return app.models.followUp
-            .addGeographicalRestrictions(options.remotingContext, filter.where)
+            .addDiscardedCaseCondition(self.id, filter)
+            // add geographical restriction to filter if needed
+            .then(() => app.models.followUp.addGeographicalRestrictions(options.remotingContext, filter.where))
             .then(updatedFilter => {
               // update where if needed
               updatedFilter && (filter.where = updatedFilter);
@@ -1900,7 +1901,8 @@ module.exports = function (Outbreak) {
           endDate: body.endDate
         },
         body.groupBy,
-        options
+        options,
+        body.discardedCaseFollowUps
       )
       .then((contactGroups) => {
         // create a map of group id and corresponding value that should be displayed

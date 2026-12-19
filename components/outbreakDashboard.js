@@ -47,6 +47,22 @@ const SCALE_CHARTS = {
 // grouping of the date answers
 const DATE_GROUPS = ['day', 'week', 'month'];
 
+// crossing of 2 variables (of the same records)
+// - kinds of variable that can be crossed (free text has too many different answers)
+// - how the 2nd variable is shown: stacked, side by side or percent of each bar (100%)
+// - most pairs of answers returned (2 numbers can have many)
+const CROSS_SCALES = ['nominal', 'ordinal', 'discrete', 'continuous', 'date'];
+const CROSS_MODES = ['stacked', 'grouped', 'percent'];
+const MAX_CROSS_PAIRS = 20000;
+
+/**
+ * Charts of a crossing: the date (if any) goes on the axis, else the 1st variable; no pie (2 variables)
+ */
+const getCrossCharts = (scale, crossScale) => {
+  const axisScale = crossScale === 'date' ? 'date' : scale;
+  return SCALE_CHARTS[axisScale].filter((chart) => chart !== 'pie');
+};
+
 // cards (numbers in evidence instead of a chart)
 // - highlight: one number (the chosen answers, or the most frequent one)
 // - compare: the answers side by side
@@ -101,9 +117,11 @@ const MIN_ANSWERED_RATIO_TO_SELECT = 0.2;
  * - dateField: field filtered by the period of the dashboard filters
  * - relationship collection: records with 2 persons (persons[].id); the person filters keep a record when one of them passes
  * - permission: needed to see the data
+ * - records: what the records are; variables of sources with the same records can be crossed (e.g. fields & questionnaire of the cases)
  */
 const SOURCES = {
   caseFields: {
+    records: 'case',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS_DESCRIPTION',
     collection: 'person',
@@ -175,6 +193,7 @@ const SOURCES = {
     }]
   },
   caseInvestigationTemplate: {
+    records: 'case',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'caseInvestigationTemplate',
@@ -184,6 +203,7 @@ const SOURCES = {
     permission: 'case_list'
   },
   contactFields: {
+    records: 'contact',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FIELDS_DESCRIPTION',
     collection: 'person',
@@ -227,6 +247,7 @@ const SOURCES = {
     }]
   },
   contactInvestigationTemplate: {
+    records: 'contact',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'contactInvestigationTemplate',
@@ -236,6 +257,7 @@ const SOURCES = {
     permission: 'contact_list'
   },
   eventInvestigationTemplate: {
+    records: 'event',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_EVENT_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'eventInvestigationTemplate',
@@ -245,6 +267,7 @@ const SOURCES = {
     permission: 'event_list'
   },
   caseFollowUpTemplate: {
+    records: 'caseFollowUp',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'caseFollowUpTemplate',
@@ -254,6 +277,7 @@ const SOURCES = {
     permission: 'follow_up_list'
   },
   contactFollowUpTemplate: {
+    records: 'contactFollowUp',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CONTACT_FOLLOW_UP_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'contactFollowUpTemplate',
@@ -263,6 +287,7 @@ const SOURCES = {
     permission: 'follow_up_list'
   },
   relationshipFields: {
+    records: 'relationship',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS_DESCRIPTION',
     collection: 'relationship',
@@ -311,6 +336,7 @@ const SOURCES = {
     }]
   },
   labResultsTemplate: {
+    records: 'labResult',
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION',
     questionnaire: 'labResultsTemplate',
@@ -525,17 +551,18 @@ const getValueExpression = (variable, prefix) => {
 /**
  * Condition (aggregation expression) of a value that was answered
  */
-const answeredCondition = {
+const answeredOf = (field) => ({
   $and: [{
     $ne: [{
-      $ifNull: ['$value', null]
+      $ifNull: [field, null]
     }, null]
   }, {
-    $ne: ['$value', '']
+    $ne: [field, '']
   }, {
-    $ne: ['$value', []]
+    $ne: [field, []]
   }]
-};
+});
+const answeredCondition = answeredOf('$value');
 
 /**
  * Parse a date of the filters (YYYY-MM-DD or ISO date)
@@ -639,9 +666,10 @@ const getPersonQuery = (sourceKey, filters, options) => {
 };
 
 /**
- * Aggregation pipeline that ends with one document per record of the source: {value}
+ * Aggregation pipeline that ends with one document per record of the source: {value} ({value, value2} when crossed)
+ * @param crossVariable Variable crossed with the 1st one (of a source with the same records)
  */
-const getValuesPipeline = (outbreak, sourceKey, variable, filters, options) => {
+const getValuesPipeline = (outbreak, sourceKey, variable, filters, options, crossVariable) => {
   const source = SOURCES[sourceKey];
 
   // records of the outbreak
@@ -734,11 +762,15 @@ const getValuesPipeline = (outbreak, sourceKey, variable, filters, options) => {
         });
       }
 
+      const projection = {
+        _id: 0,
+        value: getValueExpression(variable)
+      };
+      if (crossVariable) {
+        projection.value2 = getValueExpression(crossVariable);
+      }
       pipeline.push({
-        $project: {
-          _id: 0,
-          value: getValueExpression(variable)
-        }
+        $project: projection
       });
       return pipeline;
     });
@@ -850,11 +882,108 @@ const getClusterLabels = (clusterIds) => {
 };
 
 /**
+ * Value used to count the answers of a kind of variable (aggregation expression of a field: '$value' / '$value2')
+ * - text: without differences of case & spaces; numbers: as numbers; dates: the day (YYYY-MM-DD)
+ */
+const groupExpression = (scale, field) => {
+  if (scale === 'text') {
+    return {
+      $toLower: {
+        $trim: {
+          input: {
+            $toString: field
+          }
+        }
+      }
+    };
+  }
+  if (scale === 'continuous' || scale === 'discrete') {
+    return {
+      $convert: {
+        input: field,
+        to: 'double',
+        onError: null,
+        onNull: null
+      }
+    };
+  }
+  if (scale === 'date') {
+    return {
+      $cond: [{
+        $eq: [{
+          $type: field
+        }, 'date']
+      }, {
+        $dateToString: {
+          date: field,
+          format: '%Y-%m-%d'
+        }
+      }, {
+        $substrCP: [{
+          $toString: field
+        }, 0, 10]
+      }]
+    };
+  }
+  return field;
+};
+
+/**
+ * Labels of the values of a location / cluster field (other variables: none)
+ */
+const getValueLabels = (variable, values) => {
+  if (!variable.field || ['location', 'cluster'].indexOf(variable.field.kind) < 0) {
+    return Promise.resolve(undefined);
+  }
+  const getLabels = variable.field.kind === 'location' ? getLocationLabels : getClusterLabels;
+  return getLabels(values);
+};
+
+/**
+ * Variable crossed with the 1st one: of a source with the same records, that the user can see & of a kind that can be crossed
+ * Resolves with {variable, scale, sourceKey} / {notFound: true} (the questionnaire changed); rejects when the crossing is invalid
+ */
+const getCrossVariable = (outbreak, sourceKey, scale, cross, options) => {
+  const crossSource = SOURCES[cross.source];
+  if (!crossSource || crossSource.records !== SOURCES[sourceKey].records) {
+    return Promise.reject(error('OUTBREAK_DASHBOARD_INVALID_SOURCE', {
+      source: cross.source
+    }));
+  }
+  if (!userHasPermission(options, crossSource.permission)) {
+    return Promise.reject(error('OUTBREAK_DASHBOARD_SOURCE_ACCESS_DENIED', {
+      source: cross.source
+    }));
+  }
+  const variable = findVariable(outbreak, cross.source, cross.variable);
+  if (!variable) {
+    return Promise.resolve({
+      notFound: true
+    });
+  }
+  const scales = getAllowedScales(variable).filter((item) => CROSS_SCALES.indexOf(item) > -1);
+  const crossScale = scales.indexOf(cross.scale) > -1 ? cross.scale : scales[0];
+  if (!crossScale || CROSS_SCALES.indexOf(scale) < 0 || (scale === 'date' && crossScale === 'date')) {
+    return Promise.reject(error('OUTBREAK_DASHBOARD_INVALID_SCALE', {
+      variable: cross.variable,
+      scale: cross.scale,
+      allowed: scales.join(', ')
+    }));
+  }
+  return Promise.resolve({
+    variable,
+    scale: crossScale,
+    sourceKey: cross.source
+  });
+};
+
+/**
  * Statistics of the answers of a variable
  * @param outbreak
- * @param data {source, variable, scale, filters: {dateFrom, dateTo, classifications, locationIds}}
+ * @param data {source, variable, scale, filters: {dateFrom, dateTo, classifications, locationIds}, cross?: {source, variable, scale}}
+ * - cross: 2nd variable (of the same records); the response gets the count of each pair of answers (records with both answers)
  * @param options
- * @returns {Promise<{total, answered, missing, values: [{value, count}], others?, labels?}>}
+ * @returns {Promise<{total, answered, missing, values: [{value, count}], others?, labels?, cross?: {answered, values: [{value, value2, count}], labels?}}>}
  */
 const getStatistics = (outbreak, data, options) => {
   data = data || {};
@@ -886,87 +1015,114 @@ const getStatistics = (outbreak, data, options) => {
   const scale = scales.indexOf(data.scale) > -1 ? data.scale : scales[0];
   const filters = _.isPlainObject(data.filters) ? data.filters : {};
 
-  return getValuesPipeline(outbreak, sourceKey, variable, filters, options)
+  // 2nd variable (crossing)
+  const cross = _.isPlainObject(data.cross) && data.cross.source && data.cross.variable ? data.cross : null;
+  const crossPromise = cross ?
+    getCrossVariable(outbreak, sourceKey, scale, cross, options) :
+    Promise.resolve(null);
+
+  let crossed = null;
+  return crossPromise
+    .then((result) => {
+      crossed = result && !result.notFound ? result : null;
+      if (result && result.notFound) {
+        crossed = {
+          notFound: true
+        };
+      }
+      return getValuesPipeline(outbreak, sourceKey, variable, filters, options, crossed && crossed.variable);
+    })
     .then((pipeline) => {
-      // value of a category / of a number / of a day
-      let groupValue = '$value';
-      if (scale === 'text') {
-        groupValue = {
-          $toLower: {
-            $trim: {
-              input: {
-                $toString: '$value'
-              }
+      const facet = {
+        total: [{
+          $count: 'count'
+        }],
+        answered: [{
+          $match: {
+            $expr: answeredCondition
+          }
+        }, {
+          $count: 'count'
+        }],
+        values: [{
+          $match: {
+            $expr: answeredCondition
+          }
+        }, {
+          // multiple answers: each selected answer is counted
+          $unwind: '$value'
+        }, {
+          $group: {
+            _id: groupExpression(scale, '$value'),
+            count: {
+              $sum: 1
             }
           }
-        };
-      } else if (scale === 'continuous' || scale === 'discrete') {
-        groupValue = {
-          $convert: {
-            input: '$value',
-            to: 'double',
-            onError: null,
-            onNull: null
+        }, {
+          $match: {
+            _id: {
+              $nin: [null, '']
+            }
+          }
+        }, {
+          $sort: {
+            count: -1,
+            _id: 1
+          }
+        }]
+      };
+
+      // crossing: records with both answers & count of each pair of answers
+      if (crossed && crossed.variable) {
+        const bothAnswered = {
+          $expr: {
+            $and: [answeredCondition, answeredOf('$value2')]
           }
         };
-      } else if (scale === 'date') {
-        groupValue = {
-          $cond: [{
-            $eq: [{
-              $type: '$value'
-            }, 'date']
-          }, {
-            $dateToString: {
-              date: '$value',
-              format: '%Y-%m-%d'
+        facet.crossAnswered = [{
+          $match: bothAnswered
+        }, {
+          $count: 'count'
+        }];
+        facet.crossValues = [{
+          $match: bothAnswered
+        }, {
+          $unwind: '$value'
+        }, {
+          $unwind: '$value2'
+        }, {
+          $group: {
+            _id: {
+              a: groupExpression(scale, '$value'),
+              b: groupExpression(crossed.scale, '$value2')
+            },
+            count: {
+              $sum: 1
             }
-          }, {
-            $substrCP: [{
-              $toString: '$value'
-            }, 0, 10]
-          }]
-        };
+          }
+        }, {
+          $match: {
+            '_id.a': {
+              $nin: [null, '']
+            },
+            '_id.b': {
+              $nin: [null, '']
+            }
+          }
+        }, {
+          // ties always in the same order (the chart does not change between loads)
+          $sort: {
+            count: -1,
+            '_id.a': 1,
+            '_id.b': 1
+          }
+        }, {
+          $limit: MAX_CROSS_PAIRS
+        }];
       }
 
       pipeline.push({
-        $facet: {
-          total: [{
-            $count: 'count'
-          }],
-          answered: [{
-            $match: {
-              $expr: answeredCondition
-            }
-          }, {
-            $count: 'count'
-          }],
-          values: [{
-            $match: {
-              $expr: answeredCondition
-            }
-          }, {
-            // multiple answers: each selected answer is counted
-            $unwind: '$value'
-          }, {
-            $group: {
-              _id: groupValue,
-              count: {
-                $sum: 1
-              }
-            }
-          }, {
-            $match: {
-              _id: {
-                $nin: [null, '']
-              }
-            }
-          }, {
-            $sort: {
-              count: -1,
-              _id: 1
-            }
-          }]
-        }
+        $facet: facet
       });
 
       return getCollection(sourceKey)
@@ -1004,16 +1160,38 @@ const getStatistics = (outbreak, data, options) => {
       }
       response.values = values;
 
-      // labels of the locations / clusters
-      if (variable.field && ['location', 'cluster'].indexOf(variable.field.kind) > -1) {
-        const getLabels = variable.field.kind === 'location' ? getLocationLabels : getClusterLabels;
-        return getLabels(values.map((item) => item.value))
-          .then((labels) => {
-            response.labels = labels;
-            return response;
-          });
+      // crossing
+      const crossValues = (facet.crossValues || []).map((item) => ({
+        value: item._id.a,
+        value2: item._id.b,
+        count: item.count
+      }));
+      if (crossed && crossed.notFound) {
+        response.cross = {
+          variableNotFound: true
+        };
+      } else if (crossed) {
+        response.cross = {
+          source: crossed.sourceKey,
+          variable: crossed.variable.variable,
+          scale: crossed.scale,
+          multiple: crossed.variable.answerType === ANSWER_TYPE.MULTIPLE,
+          answered: _.get(facet, 'crossAnswered[0].count', 0),
+          values: crossValues
+        };
       }
-      return response;
+
+      // labels of the locations / clusters
+      return Promise.all([
+        getValueLabels(variable, _.uniq(values.map((item) => item.value).concat(crossValues.map((item) => item.value)))),
+        crossed && crossed.variable ?
+          getValueLabels(crossed.variable, _.uniq(crossValues.map((item) => item.value2))) :
+          Promise.resolve(undefined)
+      ]).then(([labels, crossLabels]) => {
+        labels && (response.labels = labels);
+        crossLabels && (response.cross.labels = crossLabels);
+        return response;
+      });
     });
 };
 
@@ -1361,6 +1539,7 @@ const getVariables = (outbreak, options, withCounts = true) => {
         key: source.key,
         label: source.definition.label,
         description: source.definition.description,
+        records: source.definition.records,
         allowed: false,
         total: 0,
         variables: []
@@ -1401,6 +1580,7 @@ const getVariables = (outbreak, options, withCounts = true) => {
           key: source.key,
           label: source.definition.label,
           description: source.definition.description,
+          records: source.definition.records,
           allowed: true,
           total: info.total,
           variables
@@ -1411,6 +1591,8 @@ const getVariables = (outbreak, options, withCounts = true) => {
       scaleCards: SCALE_CARDS,
       scaleCardMetrics: SCALE_CARD_METRICS,
       dateGroups: DATE_GROUPS,
+      crossScales: CROSS_SCALES,
+      crossModes: CROSS_MODES,
       sources: result
     }));
 };
@@ -1505,6 +1687,85 @@ const sanitizeCard = (chart) => {
 };
 
 /**
+ * Check & clean the ranges of the numbers
+ */
+const sanitizeBins = (bins, variableName) => {
+  bins = _.isPlainObject(bins) ? bins : {};
+  if (bins.mode === 'custom') {
+    const edges = (Array.isArray(bins.edges) ? bins.edges : [])
+      .map((edge) => Number(edge))
+      .filter((edge) => isFinite(edge));
+    const sortedEdges = _.sortedUniq(edges.slice().sort((a, b) => a - b));
+    if (!sortedEdges.length || sortedEdges.length > MAX_BIN_EDGES) {
+      throw error('OUTBREAK_DASHBOARD_INVALID_BINS', {
+        variable: variableName,
+        max: MAX_BIN_EDGES
+      });
+    }
+    return {
+      mode: 'custom',
+      edges: sortedEdges
+    };
+  }
+  const count = Number(bins.count);
+  const result = {
+    mode: 'auto'
+  };
+  if (Number.isInteger(count) && count >= 2 && count <= 30) {
+    result.count = count;
+  }
+  return result;
+};
+
+/**
+ * Check & clean the 2nd variable of a chart (crossing): of a source with the same records & of a kind that can be crossed
+ * Throws when it is invalid
+ */
+const sanitizeCross = (outbreak, chart) => {
+  const cross = chart.cross;
+  const crossSource = SOURCES[cross.source];
+  if (!crossSource || crossSource.records !== SOURCES[chart.source].records) {
+    throw error('OUTBREAK_DASHBOARD_INVALID_SOURCE', {
+      source: cross.source
+    });
+  }
+  const variable = findVariable(outbreak, cross.source, cross.variable);
+  if (!variable) {
+    throw error('OUTBREAK_DASHBOARD_VARIABLE_NOT_FOUND', {
+      source: cross.source,
+      variable: cross.variable
+    });
+  }
+  const scales = getAllowedScales(variable).filter((scale) => CROSS_SCALES.indexOf(scale) > -1);
+  const crossed = cross.source === chart.source && cross.variable === chart.variable;
+  if (
+    crossed ||
+    scales.indexOf(cross.scale) < 0 ||
+    CROSS_SCALES.indexOf(chart.scale) < 0 ||
+    (chart.scale === 'date' && cross.scale === 'date')
+  ) {
+    throw error('OUTBREAK_DASHBOARD_INVALID_SCALE', {
+      variable: cross.variable,
+      scale: cross.scale,
+      allowed: scales.join(', ')
+    });
+  }
+
+  const result = {
+    source: cross.source,
+    variable: cross.variable,
+    scale: cross.scale
+  };
+  if (cross.scale === 'continuous') {
+    result.bins = sanitizeBins(cross.bins, cross.variable);
+  }
+  if (cross.scale === 'date') {
+    result.dateGroup = DATE_GROUPS.indexOf(cross.dateGroup) > -1 ? cross.dateGroup : 'week';
+  }
+  return result;
+};
+
+/**
  * Check & clean the charts of a dashboard that is saved
  * Throws when a chart is invalid
  */
@@ -1553,7 +1814,10 @@ const sanitizeCharts = (outbreak, charts) => {
       });
     }
     const isCard = chart.chart === CARD_CHART;
-    const charts = SCALE_CHARTS[chart.scale];
+
+    // crossing with a 2nd variable (charts only)
+    const cross = !isCard && _.isPlainObject(chart.cross) ? sanitizeCross(outbreak, chart) : null;
+    const charts = cross ? getCrossCharts(chart.scale, cross.scale) : SCALE_CHARTS[chart.scale];
     const chartType = isCard ? CARD_CHART : (charts.indexOf(chart.chart) > -1 ? chart.chart : charts[0]);
     if (chart.scale === 'nominal' && chartType === 'pie' && variable.answerType === ANSWER_TYPE.MULTIPLE) {
       throw error('OUTBREAK_DASHBOARD_INVALID_CHART', {
@@ -1596,31 +1860,7 @@ const sanitizeCharts = (outbreak, charts) => {
 
     // ranges of the numbers
     if (chart.scale === 'continuous') {
-      const bins = _.isPlainObject(chart.bins) ? chart.bins : {};
-      if (bins.mode === 'custom') {
-        const edges = (Array.isArray(bins.edges) ? bins.edges : [])
-          .map((edge) => Number(edge))
-          .filter((edge) => isFinite(edge));
-        const sortedEdges = _.sortedUniq(edges.slice().sort((a, b) => a - b));
-        if (!sortedEdges.length || sortedEdges.length > MAX_BIN_EDGES) {
-          throw error('OUTBREAK_DASHBOARD_INVALID_BINS', {
-            variable: chart.variable,
-            max: MAX_BIN_EDGES
-          });
-        }
-        result.bins = {
-          mode: 'custom',
-          edges: sortedEdges
-        };
-      } else {
-        const count = Number(bins.count);
-        result.bins = {
-          mode: 'auto'
-        };
-        if (Number.isInteger(count) && count >= 2 && count <= 30) {
-          result.bins.count = count;
-        }
-      }
+      result.bins = sanitizeBins(chart.bins, chart.variable);
     }
 
     // grouping of the dates
@@ -1631,6 +1871,12 @@ const sanitizeCharts = (outbreak, charts) => {
     // direction of the bars (none: automatic, horizontal when there are many categories or long labels)
     if (chartType === 'bar' && BAR_ORIENTATIONS.indexOf(chart.orientation) > -1) {
       result.orientation = chart.orientation;
+    }
+
+    // crossing & how the 2nd variable is shown
+    if (cross) {
+      result.cross = cross;
+      result.crossMode = CROSS_MODES.indexOf(chart.crossMode) > -1 ? chart.crossMode : CROSS_MODES[0];
     }
 
     return result;

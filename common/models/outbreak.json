@@ -10908,6 +10908,11 @@
           "description": "dateFrom, dateTo (YYYY-MM-DD), classifications & locationIds - must be a JSON-encoded string"
         },
         {
+          "arg": "cross",
+          "type": "object",
+          "description": "2nd variable crossed with the 1st one (same records): source, variable & scale - must be a JSON-encoded string"
+        },
+        {
           "arg": "options",
           "type": "object",
           "http": "optionsFromRequest"

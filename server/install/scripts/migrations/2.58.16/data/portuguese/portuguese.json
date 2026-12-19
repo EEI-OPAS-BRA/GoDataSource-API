@@ -169,6 +169,81 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_FULL": {
       "translation": "Inteiro (linha toda)"
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS": {
+      "translation": "Cruzamento de variáveis"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_STEP": {
+      "translation": "Cruzar com outra variável"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_CHANGE": {
+      "translation": "Alterar o cruzamento"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_OPTIONAL": {
+      "translation": "opcional"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_HELP": {
+      "translation": "Escolha uma 2ª variável para ver como as respostas se dividem entre as categorias dela (ex.: Sexo × Classificação do caso). Ela aparece em cores e na tabela."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_NOT_POSSIBLE": {
+      "translation": "Respostas de texto livre não podem ser cruzadas. Mude o tipo da variável para cruzar."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_VARIABLE": {
+      "translation": "Variável para cruzar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_NONE": {
+      "translation": "Nenhuma (só esta variável)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE": {
+      "translation": "Como mostrar a 2ª variável"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_STACKED": {
+      "translation": "Empilhado"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_STACKED_DESCRIPTION": {
+      "translation": "As partes de cada barra uma sobre a outra: mostra o total e do que ele é composto."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_GROUPED": {
+      "translation": "Lado a lado"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_GROUPED_DESCRIPTION": {
+      "translation": "Uma barra para cada resposta: compara as quantidades diretamente."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_PERCENT": {
+      "translation": "Percentual (100%)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_MODE_PERCENT_DESCRIPTION": {
+      "translation": "Cada barra vale 100%: compara as proporções entre as categorias, mesmo com totais diferentes."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_SCALE": {
+      "translation": "Tipo da 2ª variável"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_BINS": {
+      "translation": "Faixas da 2ª variável"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_BINS_COUNT": {
+      "translation": "{{count}} faixas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_OTHERS": {
+      "translation": "Outras respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_TOTAL": {
+      "translation": "Total"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_ROW_PERCENT": {
+      "translation": "Percentual de cada linha"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_KPI_BOTH": {
+      "translation": "com as duas respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CROSS_KPI_WITHOUT": {
+      "translation": "sem uma das respostas"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_CROSS": {
+      "translation": "Só entram os registros que responderam às duas variáveis."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_CROSS_PERCENT": {
+      "translation": "Cada barra soma 100%."
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS_DESCRIPTION": {
       "translation": "Tipo, frequência, duração e contexto da exposição, nível de certeza, grupo e data do último contato de cada relacionamento entre casos, contatos e eventos."
     },

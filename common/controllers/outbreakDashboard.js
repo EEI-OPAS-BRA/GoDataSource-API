@@ -90,16 +90,18 @@ module.exports = function (Outbreak) {
    * @param variable Variable of the question / field
    * @param scale Kind of variable
    * @param filters {dateFrom, dateTo, classifications, locationIds}
+   * @param cross 2nd variable crossed with the 1st one {source, variable, scale} (optional)
    * @param options
    * @param callback
    */
-  Outbreak.prototype.getQuestionnaireDashboardStatistics = function (source, variable, scale, filters, options, callback) {
+  Outbreak.prototype.getQuestionnaireDashboardStatistics = function (source, variable, scale, filters, cross, options, callback) {
     outbreakDashboard
       .getStatistics(this, {
         source,
         variable,
         scale,
-        filters
+        filters,
+        cross
       }, options)
       .then((result) => callback(null, result))
       .catch(callback);

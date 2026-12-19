@@ -38,8 +38,8 @@ const PERSON_TYPE = {
 const SCALE_CHARTS = {
   nominal: ['bar', 'pie'],
   ordinal: ['bar'],
-  discrete: ['bar'],
-  continuous: ['histogram'],
+  discrete: ['bar', 'boxplot'],
+  continuous: ['histogram', 'boxplot'],
   date: ['line', 'bar'],
   text: ['bar']
 };
@@ -78,7 +78,9 @@ const SCALE_CARD_METRICS = {
 const CARD_DISPLAYS = ['number', 'percent', 'both'];
 const CARD_COLORS = ['primary', 'blue', 'orange', 'red', 'purple', 'green'];
 const CARD_SIZES = ['small', 'half', 'full'];
-const CHART_SIZES = ['third', 'half', 'full'];
+// charts: widths in thirds of the row (charts saved as half are shown as third)
+const CHART_SIZES = ['third', 'twoThirds', 'full'];
+const BAR_ORIENTATIONS = ['vertical', 'horizontal'];
 const MAX_CARD_LABEL_LENGTH = 120;
 const MAX_CARD_VALUES = 100;
 
@@ -97,6 +99,7 @@ const MIN_ANSWERED_RATIO_TO_SELECT = 0.2;
  * - fields: fields of the record that can be shown (instead of questions)
  * - collection: where the records are; personType: type of the person (person collection) / of the person of the record
  * - dateField: field filtered by the period of the dashboard filters
+ * - relationship collection: records with 2 persons (persons[].id); the person filters keep a record when one of them passes
  * - permission: needed to see the data
  */
 const SOURCES = {
@@ -259,6 +262,54 @@ const SOURCES = {
     dateField: 'date',
     permission: 'follow_up_list'
   },
+  relationshipFields: {
+    label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS',
+    description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS_DESCRIPTION',
+    collection: 'relationship',
+    dateField: 'contactDate',
+    permission: 'relationship_list',
+    fields: [{
+      variable: 'exposureTypeId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_EXPOSURE_TYPE',
+      path: 'exposureTypeId',
+      kind: 'category',
+      category: 'LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_TYPE'
+    }, {
+      variable: 'exposureFrequencyId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_EXPOSURE_FREQUENCY',
+      path: 'exposureFrequencyId',
+      kind: 'category',
+      category: 'LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_FREQUENCY'
+    }, {
+      variable: 'exposureDurationId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_EXPOSURE_DURATION',
+      path: 'exposureDurationId',
+      kind: 'category',
+      category: 'LNG_REFERENCE_DATA_CATEGORY_EXPOSURE_DURATION'
+    }, {
+      variable: 'certaintyLevelId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_CERTAINTY_LEVEL',
+      path: 'certaintyLevelId',
+      kind: 'category',
+      category: 'LNG_REFERENCE_DATA_CATEGORY_CERTAINTY_LEVEL'
+    }, {
+      variable: 'socialRelationshipTypeId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_RELATION',
+      path: 'socialRelationshipTypeId',
+      kind: 'category',
+      category: 'LNG_REFERENCE_DATA_CATEGORY_CONTEXT_OF_TRANSMISSION'
+    }, {
+      variable: 'clusterId',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_CLUSTER',
+      path: 'clusterId',
+      kind: 'cluster'
+    }, {
+      variable: 'contactDate',
+      text: 'LNG_RELATIONSHIP_FIELD_LABEL_CONTACT_DATE',
+      path: 'contactDate',
+      kind: 'date'
+    }]
+  },
   labResultsTemplate: {
     label: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE',
     description: 'LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION',
@@ -278,6 +329,7 @@ const SOURCES_ORDER = [
   'eventInvestigationTemplate',
   'caseFollowUpTemplate',
   'contactFollowUpTemplate',
+  'relationshipFields',
   'labResultsTemplate'
 ];
 
@@ -366,6 +418,7 @@ const getAllowedScales = (variable) => {
       case 'category':
         return ['nominal', 'ordinal'];
       case 'location':
+      case 'cluster':
         return ['nominal'];
       case 'number':
         return ['continuous', 'discrete'];
@@ -534,7 +587,7 @@ const getPersonQuery = (sourceKey, filters, options) => {
   const classifications = _.isArray(filters.classifications) ?
     filters.classifications.filter((item) => typeof item === 'string') :
     [];
-  const classificationApplies = source.personType === PERSON_TYPE.CASE || source.collection === 'labResult';
+  const classificationApplies = source.personType === PERSON_TYPE.CASE || source.collection === 'labResult' || source.collection === 'relationship';
   if (classifications.length && classificationApplies) {
     conditions.push({
       classification: {
@@ -630,6 +683,29 @@ const getValuesPipeline = (outbreak, sourceKey, variable, filters, options) => {
         // persons
         personQuery && pipeline.push({
           $match: personQuery
+        });
+      } else if (source.collection === 'relationship') {
+        // relationships: one of the 2 persons must be visible & pass the filters
+        // (e.g. classification: the relationships of the cases with that classification)
+        personQuery && pipeline.push({
+          $lookup: {
+            from: 'person',
+            localField: 'persons.id',
+            foreignField: '_id',
+            as: 'person'
+          }
+        }, {
+          $match: {
+            person: {
+              $elemMatch: {
+                $and: [{
+                  deleted: {
+                    $ne: true
+                  }
+                }, personQuery]
+              }
+            }
+          }
         });
       } else {
         // records of persons (follow-ups, lab results): the person of the record must be visible & pass the filters
@@ -740,6 +816,34 @@ const getLocationLabels = (locationIds) => {
       const labels = {};
       locations.forEach((location) => {
         labels[location.id] = location.name;
+      });
+      return labels;
+    });
+};
+
+/**
+ * Names of the clusters (values of the cluster fields)
+ */
+const getClusterLabels = (clusterIds) => {
+  const ids = (clusterIds || []).filter((id) => typeof id === 'string');
+  if (!ids.length) {
+    return Promise.resolve({});
+  }
+  return app.models.cluster
+    .rawFind({
+      _id: {
+        $in: ids
+      }
+    }, {
+      projection: {
+        _id: 1,
+        name: 1
+      }
+    })
+    .then((clusters) => {
+      const labels = {};
+      clusters.forEach((cluster) => {
+        labels[cluster.id] = cluster.name;
       });
       return labels;
     });
@@ -900,9 +1004,10 @@ const getStatistics = (outbreak, data, options) => {
       }
       response.values = values;
 
-      // labels of the locations
-      if (variable.field && variable.field.kind === 'location') {
-        return getLocationLabels(values.map((item) => item.value))
+      // labels of the locations / clusters
+      if (variable.field && ['location', 'cluster'].indexOf(variable.field.kind) > -1) {
+        const getLabels = variable.field.kind === 'location' ? getLocationLabels : getClusterLabels;
+        return getLabels(values.map((item) => item.value))
           .then((labels) => {
             response.labels = labels;
             return response;
@@ -1005,7 +1110,7 @@ const getSourceInfo = (outbreak, sourceKey, variables, options) => {
   const numberVariables = byScale('continuous');
   const dateVariables = byScale('date');
   const categoryFields = variables
-    .filter((variable) => variable.field && ['location', 'category'].indexOf(variable.field.kind) > -1)
+    .filter((variable) => variable.field && ['location', 'cluster', 'category'].indexOf(variable.field.kind) > -1)
     .map((variable) => variable.variable);
   const isField = !!SOURCES[sourceKey].fields;
 
@@ -1470,7 +1575,7 @@ const sanitizeCharts = (outbreak, charts) => {
       variable: chart.variable,
       scale: chart.scale,
       chart: chartType,
-      size: CHART_SIZES.indexOf(chart.size) > -1 ? chart.size : 'half'
+      size: CHART_SIZES.indexOf(chart.size) > -1 ? chart.size : 'third'
     };
 
     // card: its size & what it shows
@@ -1521,6 +1626,11 @@ const sanitizeCharts = (outbreak, charts) => {
     // grouping of the dates
     if (chart.scale === 'date') {
       result.dateGroup = DATE_GROUPS.indexOf(chart.dateGroup) > -1 ? chart.dateGroup : 'week';
+    }
+
+    // direction of the bars (none: automatic, horizontal when there are many categories or long labels)
+    if (chartType === 'bar' && BAR_ORIENTATIONS.indexOf(chart.orientation) > -1) {
+      result.orientation = chart.orientation;
     }
 
     return result;

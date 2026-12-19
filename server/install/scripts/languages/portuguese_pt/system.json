@@ -11653,8 +11653,8 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_SMALL_WIDTH": {
       "translation": "Pequeno"
     },
-    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_THIRD_WIDTH": {
-      "translation": "Um terço da largura"
+    "LNG_PAGE_OUTBREAK_DASHBOARD_ACTION_WIDTHS": {
+      "translation": "Larguras"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CARD": {
       "translation": "Adicionar card"
@@ -11698,6 +11698,15 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_ADD_CHART_VARIABLE": {
       "translation": "Pergunta"
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BAR_ORIENTATION_AUTO": {
+      "translation": "Automática"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BAR_ORIENTATION_HORIZONTAL": {
+      "translation": "Horizontais"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BAR_ORIENTATION_VERTICAL": {
+      "translation": "Verticais"
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_BETWEEN": {
       "translation": "{{from}} – {{to}}"
     },
@@ -11706,6 +11715,15 @@
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BIN_UP_TO": {
       "translation": "até {{value}}"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BOXPLOT_MEAN": {
+      "translation": "Média"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BOXPLOT_MEDIAN": {
+      "translation": "Mediana"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BOXPLOT_OUTLIERS": {
+      "translation": "Valores atípicos: {{count}}"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_ACCEPT": {
       "translation": "Aceitar"
@@ -11724,6 +11742,9 @@
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BACK": {
       "translation": "Voltar"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BAR_ORIENTATION": {
+      "translation": "Direção das barras"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_BUILDER_BINS": {
       "translation": "Faixas"
@@ -12022,11 +12043,17 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_CHARTS_COUNT": {
       "translation": "{{count}} gráfico(s)"
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHARTS_TITLE": {
+      "translation": "Gráficos do painel"
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_ACTIONS": {
       "translation": "Opções do gráfico"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_BAR": {
       "translation": "Barras"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_BOXPLOT": {
+      "translation": "Boxplot"
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_CHART_FAILED": {
       "translation": "Não foi possível contar as respostas."
@@ -12160,6 +12187,9 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_LOAD_FAILED": {
       "translation": "Não foi possível carregar o painel."
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_BOXPLOT": {
+      "translation": "A caixa vai do 1º ao 3º quartil (Q1 a Q3) e a linha dentro dela é a mediana. As hastes vão até os valores mais distantes que estejam a até 1,5 vez o tamanho da caixa; os pontos além delas são valores atípicos. O losango é a média."
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_NOTE_CONDITIONAL": {
       "translation": "Esta pergunta depende da resposta de outra: \"sem resposta\" também conta os registros que não precisavam respondê-la."
     },
@@ -12262,9 +12292,6 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_SMALL": {
       "translation": "Pequeno"
     },
-    "LNG_PAGE_OUTBREAK_DASHBOARD_SIZE_THIRD": {
-      "translation": "Um terço"
-    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_CASE_FIELDS": {
       "translation": "Ficha do caso (dados cadastrais)"
     },
@@ -12313,6 +12340,12 @@
     "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_LAB_RESULTS_QUESTIONNAIRE_DESCRIPTION": {
       "translation": "Perguntas respondidas em cada resultado de laboratório."
     },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS": {
+      "translation": "Relacionamentos (exposições)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_SOURCE_RELATIONSHIPS_DESCRIPTION": {
+      "translation": "Tipo, frequência, duração e contexto da exposição, nível de certeza, grupo e data do último contato de cada relacionamento entre casos, contatos e eventos."
+    },
     "LNG_PAGE_OUTBREAK_DASHBOARD_TABLE_ANSWER": {
       "translation": "Resposta"
     },
@@ -12336,6 +12369,21 @@
     },
     "LNG_PAGE_OUTBREAK_DASHBOARD_VARIABLE_MISSING": {
       "translation": "A pergunta \"{{variable}}\" não está mais no questionário. Edite ou remova este gráfico."
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_FULL": {
+      "translation": "Inteiro (linha toda)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_HALF": {
+      "translation": "Médio (1/2)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_SMALL": {
+      "translation": "Estreito (1/4)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_THIRD": {
+      "translation": "Estreito (1/3)"
+    },
+    "LNG_PAGE_OUTBREAK_DASHBOARD_WIDTH_TWOTHIRDS": {
+      "translation": "Médio (2/3)"
     },
     "LNG_PAGE_REFERENCE_DATA_CATEGORIES_LIST_ACTION_VIEW_CATEGORY": {
       "translation": "Ver categoria"

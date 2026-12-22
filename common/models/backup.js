@@ -33,6 +33,7 @@ module.exports = function (Backup) {
       'deviceHistory',
       'importMapping',
       'importTreatmentTemplate',
+      'importTreatmentDictionary',
       'filterMapping',
       'migrationLog'
     ],

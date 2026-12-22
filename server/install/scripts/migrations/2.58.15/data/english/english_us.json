@@ -112,6 +112,9 @@
     "LNG_IMPORT_TREATMENT_DICTIONARY_ROWS": {
       "translation": "{{rows}} dictionary rows"
     },
+    "LNG_IMPORT_TREATMENT_DICTIONARY_SYSTEM_ROWS": {
+      "translation": "System base: {{rows}} rows"
+    },
     "LNG_IMPORT_TREATMENT_DICTIONARY_NOT_LOADED": {
       "translation": "Dictionary not loaded"
     },

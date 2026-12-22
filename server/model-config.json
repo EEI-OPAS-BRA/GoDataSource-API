@@ -400,6 +400,10 @@
     "dataSource": "mongoDb",
     "public": true
   },
+  "importTreatmentDictionary": {
+    "dataSource": "mongoDb",
+    "public": true
+  },
   "importMappingValue": {
     "dataSource": null,
     "public": false

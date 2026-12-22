@@ -1,0 +1,61 @@
+{
+  "name": "importTreatmentDictionary",
+  "base": "extendedPersistedModel",
+  "idInjection": true,
+  "options": {
+    "validateUpsert": true
+  },
+  "properties": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "description": "Dictionary key ( same id used by the lookup treatments, e.g. dic-mun-res )"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Original file name"
+    },
+    "columns": {
+      "type": [
+        "string"
+      ],
+      "default": []
+    },
+    "rows": {
+      "type": [
+        "object"
+      ],
+      "default": [],
+      "description": "Dictionary rows ( column => value, values kept as text )"
+    }
+  },
+  "validations": [],
+  "relations": {},
+  "acls": [
+    {
+      "principalType": "ROLE",
+      "principalId": "$everyone",
+      "permission": "DENY"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "$authenticated",
+      "permission": "ALLOW",
+      "property": "find"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "$authenticated",
+      "permission": "ALLOW",
+      "property": "findById"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "$authenticated",
+      "permission": "ALLOW",
+      "property": "count"
+    }
+  ],
+  "methods": {}
+}

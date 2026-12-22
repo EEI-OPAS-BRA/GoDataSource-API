@@ -4555,6 +4555,9 @@
     "LNG_IMPORT_TREATMENT_DICTIONARY_ROWS": {
       "translation": "{{rows}} linhas no dicionário"
     },
+    "LNG_IMPORT_TREATMENT_DICTIONARY_SYSTEM_ROWS": {
+      "translation": "Base do sistema: {{rows}} linhas"
+    },
     "LNG_IMPORT_TREATMENT_EDITOR_TITLE": {
       "translation": "Tratamentos"
     },

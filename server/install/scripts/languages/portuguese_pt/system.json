@@ -3382,6 +3382,9 @@
     "LNG_FOLLOW_UP_FIELD_LABEL_DELETED_AT": {
       "translation": "Excluído em"
     },
+    "LNG_FOLLOW_UP_FIELD_LABEL_DISCARDED_CASE": {
+      "translation": "Caso descartado"
+    },
     "LNG_FOLLOW_UP_FIELD_LABEL_EMAIL": {
       "translation": "E-mail"
     },
@@ -10240,6 +10243,9 @@
     "LNG_PAGE_LIST_FOLLOW_UPS_CONTACT_TITLE": {
       "translation": "Ver acompanhamentos"
     },
+    "LNG_PAGE_LIST_FOLLOW_UPS_DISCARDED_CASE_INFO_LABEL": {
+      "translation": "* Os acompanhamentos de casos descartados, e de contatos vinculados apenas a casos descartados, ficam ocultos. Defina o filtro Caso descartado como Todos para vê-los."
+    },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_BUTTON": {
       "translation": "Exportar dados de acompanhamento"
     },
@@ -10251,6 +10257,9 @@
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_CONTACT_OF_CONTACT_BUTTON": {
       "translation": "Contato de contato"
+    },
+    "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_DISCARDED_CASE_DESCRIPTION": {
+      "translation": "Escolha Não para deixar de fora os acompanhamentos de casos descartados e de contatos vinculados apenas a casos descartados, Todos para incluí-los ou Sim para exportar somente eles."
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_GROUP_BY_BUTTON": {
       "translation": "Agrupar por"

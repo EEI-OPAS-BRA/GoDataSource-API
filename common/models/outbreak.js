@@ -3156,6 +3156,8 @@ module.exports = function (Outbreak) {
       fileName = 'Daily Contact List.pdf';
     }
 
+    const discardedCaseFollowUpsMode = app.models.followUp.getDiscardedCaseFollowUpsMode(filter);
+
     // generate report
     personModel
       .preFilterForOutbreak(outbreak, filter, options)
@@ -3264,6 +3266,19 @@ module.exports = function (Outbreak) {
                 dateOfLastContact: 1,
                 addresses: 1
               }
+            })
+            .then((contacts) => {
+              if (discardedCaseFollowUpsMode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.SHOW) {
+                return contacts;
+              }
+
+              return app.models.followUp
+                .getDiscardedCasePersonIds(outbreak.id)
+                .then((personIds) => {
+                  const discardedCasePersonIds = new Set(personIds);
+                  const keepDiscarded = discardedCaseFollowUpsMode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.ONLY;
+                  return contacts.filter((contact) => discardedCasePersonIds.has(contact.id) === keepDiscarded);
+                });
             })
             .then(function (contacts) {
               // map the contacts to easily reference them after

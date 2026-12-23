@@ -884,13 +884,19 @@ const migrationVersions = [{
 }, {
   version: '2.58.15',
   scripts: [{
+    fileName: 'referenceData.js',
+    actions: [{
+      name: 'createUpdateDefaultReferenceData',
+      buildNo: 1
+    }]
+  }, {
     fileName: 'languageToken.js',
     actions: [{
       name: 'createUpdateLanguageTokens',
-      buildNo: 5
+      buildNo: 8
     }, {
       name: 'createUpdatePortugueseLanguageTokens',
-      buildNo: 5
+      buildNo: 8
     }]
   }]
 }];

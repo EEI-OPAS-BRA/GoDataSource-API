@@ -214,6 +214,27 @@
     "LNG_IMPORT_TREATMENT_RULE_TYPE_CONCAT_HINT": {
       "translation": "Cria a coluna de destino juntando as colunas de origem com o separador, ignorando valores vazios. As colunas de origem são mantidas."
     },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_PHONE": {
+      "translation": "Telefone ( DDD + número )"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_PHONE_HINT": {
+      "translation": "Cria a coluna de destino juntando o DDD e o número no formato dos campos de telefone do Go.Data ( ex.: +55 (88) 99725-3411 ). Informe as colunas de origem na ordem: DDD, telefone. Números que já têm DDD são mantidos; sem DDD, ficam só os dígitos."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CASE_ID": {
+      "translation": "ID do caso pela máscara do surto"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CASE_ID_HINT": {
+      "translation": "Cria a coluna de destino com o número da coluna de origem no formato da máscara de ID do caso do surto selecionado ( ex.: máscara CA-9999999999: 0000123 => CA-0000000123 ). Valores que já seguem a máscara, ou que não cabem nela, são mantidos."
+    },
+    "LNG_IMPORT_TREATMENT_LABEL_NO_CASE_ID_MASK": {
+      "translation": "sem máscara"
+    },
+    "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CNS": {
+      "translation": "CNS"
+    },
+    "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CPF": {
+      "translation": "CPF"
+    },
     "LNG_IMPORT_TREATMENT_RULE_TYPE_CONDITIONAL": {
       "translation": "Preenchimento condicional"
     },

@@ -214,6 +214,21 @@
     "LNG_IMPORT_TREATMENT_RULE_TYPE_CONCAT_HINT": {
       "translation": "Creates the target column joining the source columns with the separator, ignoring empty values. The source columns are kept."
     },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_PHONE": {
+      "translation": "Phone ( area code + number )"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_PHONE_HINT": {
+      "translation": "Creates the target column joining the area code and the number in the format used by the Go.Data phone fields ( e.g. +55 (88) 99725-3411 ). Enter the source columns in this order: area code, phone. Numbers that already include the area code are kept; without area code only the digits are kept."
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CASE_ID": {
+      "translation": "Case ID using the outbreak mask"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_CASE_ID_HINT": {
+      "translation": "Creates the target column with the number from the source column in the case ID mask format of the selected outbreak ( e.g. mask CA-9999999999: 0000123 => CA-0000000123 ). Values that already match the mask, or that don't fit it, are kept."
+    },
+    "LNG_IMPORT_TREATMENT_LABEL_NO_CASE_ID_MASK": {
+      "translation": "no mask"
+    },
     "LNG_IMPORT_TREATMENT_RULE_TYPE_CONDITIONAL": {
       "translation": "Conditional fill"
     },

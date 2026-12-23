@@ -84,6 +84,148 @@ module.exports = function (TeamNotification) {
   }
 
   /**
+   * Flag notification occurrences whose record can't be opened by the current user
+   * - personDeleted: the record was deleted after the alert was triggered
+   * - personNoAccess: the record is outside the user's locations ( outbreak geographical restrictions )
+   * @param history Notification occurrences
+   * @param options
+   * @return {Promise<Object[]>}
+   */
+  const flagUnavailableRecords = function (history, options) {
+    // occurrences as plain objects
+    const occurrences = history.map((occurrence) => occurrence.toJSON ? occurrence.toJSON() : occurrence);
+
+    // nothing to check ?
+    const personIds = [...new Set(occurrences
+      .map((occurrence) => occurrence.personId)
+      .filter((personId) => !!personId))];
+    if (!personIds.length) {
+      return Promise.resolve(occurrences);
+    }
+
+    // existing ( not deleted ) records
+    return app.models.person
+      .rawFind({
+        _id: {
+          $in: personIds
+        }
+      }, {
+        projection: {
+          _id: 1,
+          type: 1,
+          outbreakId: 1
+        }
+      })
+      .then((people) => {
+        // group existing records by outbreak & model
+        const existingPersonIds = new Set();
+        const groups = {};
+        people.forEach((person) => {
+          existingPersonIds.add(person.id);
+          const modelName = app.models.person.typeToModelMap[person.type];
+          if (
+            !modelName ||
+            !person.outbreakId
+          ) {
+            return;
+          }
+          const groupKey = `${person.outbreakId}|${modelName}`;
+          groups[groupKey] = groups[groupKey] || {
+            outbreakId: person.outbreakId,
+            modelName: modelName,
+            ids: []
+          };
+          groups[groupKey].ids.push(person.id);
+        });
+
+        // check geographical restrictions ( same rule used when opening the record )
+        const remotingContext = options && options.remotingContext;
+        const noAccessPersonIds = new Set();
+        const groupsList = Object.values(groups);
+        if (
+          !remotingContext ||
+          !remotingContext.req ||
+          !remotingContext.req.authData ||
+          !groupsList.length
+        ) {
+          return {
+            existingPersonIds,
+            noAccessPersonIds
+          };
+        }
+        const outbreakIds = [...new Set(groupsList.map((group) => group.outbreakId))];
+        return app.models.outbreak
+          .find({
+            where: {
+              id: {
+                inq: outbreakIds
+              }
+            }
+          })
+          .then((outbreaks) => {
+            const outbreaksMap = {};
+            outbreaks.forEach((outbreak) => {
+              outbreaksMap[outbreak.id] = outbreak;
+            });
+            return Promise.all(groupsList.map((group) => {
+              const outbreak = outbreaksMap[group.outbreakId];
+              if (!outbreak) {
+                return Promise.resolve();
+              }
+              const PersonModel = app.models[group.modelName];
+              return PersonModel
+                .addGeographicalRestrictions({
+                  req: remotingContext.req,
+                  outbreakModelInstance: outbreak
+                }, {
+                  id: {
+                    inq: group.ids
+                  },
+                  outbreakId: group.outbreakId
+                }, PersonModel.modelName)
+                .then((where) => {
+                  // no restrictions
+                  if (!where) {
+                    return;
+                  }
+
+                  // records the user can access
+                  return PersonModel
+                    .find({
+                      where: where,
+                      fields: {
+                        id: true
+                      }
+                    })
+                    .then((allowedPeople) => {
+                      const allowedPersonIds = new Set(allowedPeople.map((person) => person.id));
+                      group.ids.forEach((personId) => {
+                        if (!allowedPersonIds.has(personId)) {
+                          noAccessPersonIds.add(personId);
+                        }
+                      });
+                    });
+                });
+            }));
+          })
+          .then(() => ({
+            existingPersonIds,
+            noAccessPersonIds
+          }));
+      })
+      .then(({ existingPersonIds, noAccessPersonIds }) => occurrences.map((occurrence) => {
+        if (occurrence.personId) {
+          if (!existingPersonIds.has(occurrence.personId)) {
+            occurrence.personDeleted = true;
+          } else if (noAccessPersonIds.has(occurrence.personId)) {
+            occurrence.personNoAccess = true;
+          }
+        }
+        return occurrence;
+      }));
+  };
+
+  /**
    * Retrieve the current user's unread notification occurrences count and the notification occurrences history
    * @param options
    * @param callback
@@ -131,10 +273,13 @@ module.exports = function (TeamNotification) {
               limit: historyCount
             })
         ])
-          .then(([unreadCount, history]) => ({
-            unreadCount: unreadCount,
-            history: history
-          }));
+          .then(([unreadCount, history]) => {
+            return flagUnavailableRecords(history, options)
+              .then((flaggedHistory) => ({
+                unreadCount: unreadCount,
+                history: flaggedHistory
+              }));
+          });
       })
       .then((result) => callback(null, result))
       .catch(callback);

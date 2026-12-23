@@ -18,12 +18,50 @@ module.exports = function (WhatsappMessage) {
     message: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_MESSAGE',
     appliesTo: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_APPLIES_TO',
     active: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_ACTIVE',
+    image: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE',
+    imageEnabled: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_IMAGE_ENABLED',
     createdAt: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_CREATED_AT',
     createdBy: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_CREATED_BY',
     updatedAt: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_UPDATED_AT',
     updatedBy: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_UPDATED_BY',
     deleted: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_DELETED',
     deletedAt: 'LNG_WHATSAPP_MESSAGE_FIELD_LABEL_DELETED_AT'
+  });
+
+  // image sent together with the message: data url of a png / jpeg / gif / webp image
+  // ( the web interface reduces the image before saving it, so the limit only stops abnormal payloads )
+  WhatsappMessage.imageDataUrlRegex = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+=*$/;
+  WhatsappMessage.imageMaxLength = 5 * 1024 * 1024;
+
+  /**
+   * Validate the message image
+   */
+  WhatsappMessage.observe('before save', function (ctx, next) {
+    const data = ctx.instance || ctx.data;
+
+    // no image ( or image removed ) ?
+    if (
+      data.image === undefined ||
+      data.image === null ||
+      data.image === ''
+    ) {
+      return next();
+    }
+
+    // valid image ?
+    if (
+      typeof data.image !== 'string' ||
+      data.image.length > WhatsappMessage.imageMaxLength ||
+      !WhatsappMessage.imageDataUrlRegex.test(data.image)
+    ) {
+      return next(app.utils.apiError.getError('VALIDATION_ERROR', {
+        model: WhatsappMessage.modelName,
+        details: 'the image must be a png, jpeg, gif or webp image of at most 5 MB'
+      }));
+    }
+
+    // valid
+    next();
   });
 
   /**

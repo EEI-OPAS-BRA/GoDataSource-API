@@ -34,6 +34,15 @@
     "active": {
       "type": "boolean",
       "default": true
+    },
+    "image": {
+      "type": "string",
+      "description": "Image sent together with the message ( data url: png, jpeg, gif or webp )"
+    },
+    "imageEnabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Send the image together with the message"
     }
   },
   "indexes": {

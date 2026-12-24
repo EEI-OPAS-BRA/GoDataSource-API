@@ -346,6 +346,15 @@ const convertPropsToDate = function (obj) {
 };
 
 /**
+ * Convert the date and time displayed in a spreadsheet cell to the same date and time in the configured timezone
+ * @param date Displayed date and time, as UTC
+ * @returns {string}
+ */
+const spreadsheetDateToISOString = function (date) {
+  return toMoment(moment.utc(date).toArray()).toISOString();
+};
+
+/**
  * Converts Excel date in integer format into JS date
  * @param serial
  * @returns {string}
@@ -358,7 +367,7 @@ const excelDateToJSDate = function (serial) {
   // get date in utc - unix epoch
   const utcDays = Math.floor(serial - DIFF_NUMBER_OF_DAYS);
   const utcValue = utcDays * SECONDS_IN_DAY;
-  const dateInfo = toMoment(utcValue * 1000);
+  const dateInfo = moment.utc(utcValue * 1000);
 
   // calculate hours, minutes and seconds
   const fractionalDay = serial - Math.floor(serial) + 0.0000001;
@@ -369,11 +378,12 @@ const excelDateToJSDate = function (serial) {
   const minutes = Math.floor(totalSeconds / 60) % 60;
 
   // return full date
-  return dateInfo
-    .hour(hours)
-    .minute(minutes)
-    .seconds(seconds)
-    .toISOString();
+  return spreadsheetDateToISOString(
+    dateInfo
+      .hour(hours)
+      .minute(minutes)
+      .seconds(seconds)
+  );
 };
 
 /**

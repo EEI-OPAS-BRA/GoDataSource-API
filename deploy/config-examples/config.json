@@ -8,6 +8,12 @@
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
   "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  },
   "passwordReset": {
     "from": "nao-responda@exemplo.gov.br"
   }

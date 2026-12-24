@@ -163,7 +163,13 @@ Paste the content below and adjust the values:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -177,6 +183,8 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
+- `alternateUniqueIdentifierQueryOnImport`: with `true`, importing a spreadsheet updates the record that already exists,
+  instead of treating it as new. See [how it works](#updating-records-through-the-import).
 
 Mind the quotes and commas. Then apply the configuration:
 
@@ -304,7 +312,13 @@ Paste the content below and adjust the values:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -315,6 +329,8 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
+- `alternateUniqueIdentifierQueryOnImport`: with `true`, importing a spreadsheet updates the record that already exists,
+  instead of treating it as new. See [how it works](#updating-records-through-the-import).
 
 ### 2.5. Start Go.Data
 
@@ -351,7 +367,8 @@ Go.Data reads two files from the `server` folder:
 - `datasources.json`: the connection to MongoDB (`mongoDb` key) and the mail server (`email` key), used for password
   resets.
 
-Do not edit those two files, because they are generated again on every upgrade. Your values stay in the
+Do not edit those two files, because they are generated again on every upgrade and, on Docker, also on every start: what
+was changed in them is lost. Your values stay in the
 `/opt/godata/config` folder, in files with the same names, with only the keys you want to change. The rest comes from
 the defaults of the version.
 
@@ -360,6 +377,25 @@ After changing a file in that folder, apply it:
 - **pm2:** run the command at the end of step 1.4 again and restart with `pm2 restart godata`.
 - **Docker:** restart with `docker compose restart godata`. The connection to MongoDB comes from `.env`, so
   `datasources.json` is only used for the email.
+
+### Updating records through the import
+
+The `alternateUniqueIdentifierQueryOnImport` key tells which records the spreadsheet import recognizes and updates:
+
+- `case` and `contact`: cases and contacts, by their ID (the CASE ID column, for a case). With `false`, the ones that
+  already exist are refused with `The visual identifier ... is not unique`.
+- `labResult`: lab results, by the sample ID. If a sample can have more than one test in your service, use `false`: with
+  `true`, the test imported later replaces the previous one.
+- `contactOfContact`: contacts of contacts, by their ID.
+
+To update, the spreadsheet also needs the "Updated at" column, with a date and time later than those of the record. Write
+it as text, in UTC (three hours ahead of Brasília): 19:04 on 23 December 2026 is `2026-12-23T22:04:47.000Z`. With an older
+date, the row counts as imported, but the record does not change.
+
+To check what is in effect:
+
+- **pm2:** `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
+- **Docker:** `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### API key (`apiKey`)
 
@@ -391,6 +427,8 @@ pm2 restart godata
 - **Go.Data does not open on Docker:** see the reason with `docker compose logs godata`. If the first creation
   of the database was interrupted, start over: in the `/opt/godata` folder, run `docker compose down`,
   `sudo mv data data-old` and `docker compose up -d`.
+- **`Configured backup location ... is not OK`:** the folder of the automatic backups does not exist on this server. It is
+  common after changing VMs. Follow the [post-installation](post-installation.md#32-backups-from-the-system-screen).
 - **`invalid JSON`:** there is a wrong quote or comma in the file shown. The message has the line and the column.
 - **`permission denied` on a `docker` command:** log out of the server and log in again, so that the `docker` group
   applies.

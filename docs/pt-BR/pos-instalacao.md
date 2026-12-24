@@ -205,3 +205,14 @@ Para restaurar um backup, siga o [manual de backup](backup.md).
 
 O Go.Data também faz backups próprios, em **Sistema > Backups**. No pm2, abra **Ações rápidas > Configurações de
 backup automático** e troque o **Local** para `/opt/godata/backups`, fora da pasta da versão.
+
+**Trocou de VM ou restaurou o banco de outro servidor? Revise essa pasta.** O caminho fica gravado no banco e continua
+apontando para o servidor antigo. Se a pasta não existe no novo, os backups automáticos param, e o log mostra
+`Configured backup location: ... is not OK`, com `ENOENT`. No pm2:
+
+1. Crie a pasta com o usuário que roda o Go.Data: `mkdir -p /opt/godata/backups`.
+2. Troque o **Local**, como acima, e salve.
+3. Em **Ações rápidas > Criar backup**, faça um backup e confira se o arquivo apareceu na pasta.
+
+No Docker, o caminho é ajustado sozinho a cada início. Nos dois casos, refaça o agendamento do `crontab`, que não vem
+com o banco.

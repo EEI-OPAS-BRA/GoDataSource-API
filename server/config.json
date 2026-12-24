@@ -239,9 +239,9 @@
   "alternateUniqueIdentifierQueryOnImport": {
     "event": false,
     "case": true,
-    "contact": false,
+    "contact": true,
     "contactOfContact": false,
-    "labResult": false
+    "labResult": true
   },
   "allowCustomIDsOnCreate": false
 }

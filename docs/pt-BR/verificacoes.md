@@ -42,7 +42,7 @@ curl http://127.0.0.1:3000/status
 
 No navegador:
 
-- A tela de login mostra `2.51.0 - build 2026.10.0`.
+- A tela de login mostra `2.51.0 - build 2026.10.1`.
 - Um backup criado em **Sistema > Backups** termina com o status **Sucesso**.
 
 ## Antes da atualização

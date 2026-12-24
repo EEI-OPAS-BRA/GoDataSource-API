@@ -33,7 +33,7 @@ There are two ways to install. Choose one:
 
 Then go to the [first access](#3-first-access).
 
-The commands install version `2026.10.0` in the `/opt/godata` folder. Always use a stable version. Versions with `-rc`
+The commands install version `2026.10.1` in the `/opt/godata` folder. Always use a stable version. Versions with `-rc`
 in the name are release candidates, for testing, and on the
 [releases page](https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases) they are marked as **Pre-release**: do not
 use them in production. For another stable version, change the number in the `VERSION=` line and, on Docker, also in
@@ -121,7 +121,7 @@ mkdir versions config backups dumps
 ### 1.3. Download Go.Data
 
 ```bash
-VERSION=2026.10.0
+VERSION=2026.10.1
 cd /opt/godata/versions
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases/download/v$VERSION/godata-$VERSION.tar.gz
 tar -xzf godata-$VERSION.tar.gz
@@ -248,7 +248,7 @@ mkdir config dumps
 ```
 
 ```bash
-VERSION=2026.10.0
+VERSION=2026.10.1
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/archive/refs/tags/v$VERSION.tar.gz
 tar -xzf v$VERSION.tar.gz
 cp -r GoDataSource-API-$VERSION/deploy .
@@ -275,7 +275,7 @@ nano /opt/godata/.env
 Leave the lines of the file like this, with one generated password in each `PASSWORD` line:
 
 ```text
-GODATA_VERSION=2026.10.0
+GODATA_VERSION=2026.10.1
 GODATA_BIND=0.0.0.0
 GODATA_PORT=3000
 GODATA_DB=go-data
@@ -341,7 +341,7 @@ docker compose logs -f godata
 ```
 
 On the first start, the database is created automatically, which takes a few minutes. Wait for the line
-`starting Go.Data 2026.10.0` and leave the log with CTRL+C. Go to the first access.
+`starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
 
 ## 3. First access
 

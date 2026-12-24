@@ -5,6 +5,33 @@ publication calendar (`YEAR.MONTH.PATCH`) and state the WHO Go.Data version they
 
 [Português](../pt-BR/notas-de-versao.md)
 
+## 2026.10.1 (WHO base 2.51.0)
+
+Published in December 2026.
+
+### Summary
+
+Patch version for the spreadsheet import. The interface does not change.
+
+### Fixed
+
+- The import updates the cases that already exist again when the spreadsheet has an "ID" column from another system. The
+  case is found by its case ID, instead of being refused with `The visual identifier ... is not unique`.
+- Dates in Excel date cells are no longer stored one day earlier on servers with a Brazilian time zone. This applies to
+  `.xlsx`, `.xls` and `.ods` files. Dates already imported are not changed.
+- A contact that already exists is no longer deleted when the row of the spreadsheet points to a case that is not found.
+
+### Changed behavior
+
+- By default, the import now updates cases, contacts and lab results that already exist, when "Updated at" is later. A
+  result with the same sample ID replaces the previous one. To change it, see
+  [Updating records through the import](installation.md#updating-records-through-the-import).
+
+### Installation and compatibility
+
+- To upgrade from 2026.10.0, follow the version change in the [upgrade manual](upgrade.md).
+- The manuals cover the import settings and the review of the automatic backup folder after a server change.
+
 ## 2026.10.0 (WHO base 2.51.0)
 
 Published on December 15, 2026.

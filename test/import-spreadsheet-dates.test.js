@@ -113,7 +113,7 @@ async function importDates(t, timezone, bookType) {
 
 TIMEZONES.forEach(timezone => {
   ['UTC', 'America/Sao_Paulo'].forEach(systemTimezone => {
-    ['xlsx'].forEach(bookType => {
+    ['xlsx', 'xls', 'ods'].forEach(bookType => {
       test(`${bookType} date cells keep the displayed date and time in ${timezone} with the system in ${systemTimezone}`, async t => {
         process.env.TZ = systemTimezone;
         const stored = await importDates(t, timezone, bookType);

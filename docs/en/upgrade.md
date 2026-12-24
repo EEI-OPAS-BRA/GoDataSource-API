@@ -138,9 +138,11 @@ In both cases, the end of the restore must show `0 document(s) failed to restore
 
 **On pm2:**
 
-**Do not skip this step.** `migrate-database` applies the migrations of the new version and is required on every upgrade:
+It is extremely important to run `migrate-database` on every upgrade: it is what applies the migrations of the new
+version to the database.
 
-**Do not skip this step.** `migrate-database` applies the migrations of the new version and is required on every upgrade:
+It is extremely important to run `migrate-database` on every upgrade: it is what applies the migrations of the new
+version to the database.
 
 ```bash
 cd /opt/godata/atual

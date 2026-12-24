@@ -136,9 +136,11 @@ Nos dois casos, o fim da restauração deve mostrar `0 document(s) failed to res
 
 **No pm2:**
 
-**Não pule este passo.** O `migrate-database` aplica as migrations da versão nova e é obrigatório em toda atualização:
+É extremamente importante executar o `migrate-database` em toda atualização: é ele que aplica as migrations da versão
+nova no banco.
 
-**Não pule este passo.** O `migrate-database` aplica as migrations da versão nova e é obrigatório em toda atualização:
+É extremamente importante executar o `migrate-database` em toda atualização: é ele que aplica as migrations da versão
+nova no banco.
 
 ```bash
 cd /opt/godata/atual

@@ -65,8 +65,7 @@ on it.
 Follow the [installation manual](installation.md), with pm2 or Docker, until the new Go.Data opens in the browser.
 
 When configuring, bring from the old `server/config.json` only the values that are yours, such as the address. **Keep
-the same `timezone`**, because changing it can shift the dates already recorded. Also keep the
-`alternateUniqueIdentifierQueryOnImport` block of the manual, which turns on updating records through the import.
+the same `timezone`**, because changing it can shift the dates already recorded.
 
 **If it is on the same server, with Docker**, there is nothing else to prepare.
 
@@ -139,6 +138,10 @@ In both cases, the end of the restore must show `0 document(s) failed to restore
 
 **On pm2:**
 
+**Do not skip this step.** `migrate-database` applies the migrations of the new version and is required on every upgrade:
+
+**Do not skip this step.** `migrate-database` applies the migrations of the new version and is required on every upgrade:
+
 ```bash
 cd /opt/godata/atual
 npm run migrate-database
@@ -150,7 +153,7 @@ It takes a few minutes, and warnings may appear. If it ends without an error, st
 pm2 start {new-process-name}
 ```
 
-**On Docker**, the database is upgraded automatically on start:
+**On Docker**, the migrations are applied automatically on start:
 
 ```bash
 docker compose up -d
@@ -280,7 +283,7 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-The database is upgraded automatically, which takes a few minutes. Wait for the line `starting Go.Data 2026.10.1` and
+The migrations are applied automatically, which takes a few minutes. Wait for the line `starting Go.Data 2026.10.1` and
 leave the log with CTRL+C. Then follow [Final checks](#final-checks).
 
 ### 3.3. If you need to go back

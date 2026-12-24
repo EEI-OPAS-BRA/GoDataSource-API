@@ -63,8 +63,7 @@ fora do banco, na pasta `server/storage`. Se for usar um servidor novo, copie as
 Siga o [manual de instalação](instalacao.md), com pm2 ou Docker, até o Go.Data novo abrir no navegador.
 
 Ao configurar, traga do `server/config.json` antigo só os valores que são seus, como o endereço. **Mantenha o mesmo
-`timezone`**, porque mudá-lo pode deslocar as datas já registradas. Mantenha também o bloco
-`alternateUniqueIdentifierQueryOnImport` do manual, que liga a atualização de registros pela importação.
+`timezone`**, porque mudá-lo pode deslocar as datas já registradas.
 
 **Se for no mesmo servidor, com Docker**, não há mais nada a preparar.
 
@@ -137,6 +136,10 @@ Nos dois casos, o fim da restauração deve mostrar `0 document(s) failed to res
 
 **No pm2:**
 
+**Não pule este passo.** O `migrate-database` aplica as migrations da versão nova e é obrigatório em toda atualização:
+
+**Não pule este passo.** O `migrate-database` aplica as migrations da versão nova e é obrigatório em toda atualização:
+
 ```bash
 cd /opt/godata/atual
 npm run migrate-database
@@ -148,7 +151,7 @@ Leva alguns minutos, e avisos (warnings) podem aparecer. Se terminar sem erro, i
 pm2 start {nome-do-processo-novo}
 ```
 
-**No Docker**, o banco é atualizado sozinho no início:
+**No Docker**, as migrations são aplicadas sozinhas no início:
 
 ```bash
 docker compose up -d
@@ -277,8 +280,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-O banco é atualizado sozinho, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.1` e saia do log com
-CTRL+C. Depois, siga a [conferência](#conferência).
+As migrations são aplicadas sozinhas, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.1` e saia do
+log com CTRL+C. Depois, siga a [conferência](#conferência).
 
 ### 3.3. Se precisar voltar
 

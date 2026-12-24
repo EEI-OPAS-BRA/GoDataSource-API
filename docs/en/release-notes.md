@@ -24,13 +24,15 @@ Patch version for the spreadsheet import. The interface does not change.
 ### Changed behavior
 
 - By default, the import now updates cases, contacts and lab results that already exist, when "Updated at" is later. A
-  result with the same sample ID replaces the previous one. To change it, see
-  [Updating records through the import](installation.md#updating-records-through-the-import).
+  result with the same sample ID replaces the previous one. To turn it off, use
+  `false` in the `alternateUniqueIdentifierQueryOnImport` key of
+  [`config.json`](installation.md#4-configuration-files).
 
 ### Installation and compatibility
 
 - To upgrade from 2026.10.0, follow the version change in the [upgrade manual](upgrade.md).
-- The manuals cover the import settings and the review of the automatic backup folder after a server change.
+- The manuals stress `npm run migrate-database` on upgrades and cover the review of the automatic backup folder after a
+  server change.
 
 ## 2026.10.0 (WHO base 2.51.0)
 

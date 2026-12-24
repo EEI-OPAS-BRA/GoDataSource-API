@@ -25,14 +25,15 @@ Versão de correção da importação de planilhas. A tela não muda.
 ### Mudanças de comportamento
 
 - A importação passa a atualizar, por padrão, casos, contatos e resultados de laboratório que já existem, quando
-  "Atualizado em" é mais recente. Um resultado com o mesmo ID de amostra substitui o anterior. Para mudar, veja
-  [Atualizar registros pela importação](instalacao.md#atualizar-registros-pela-importação).
+  "Atualizado em" é mais recente. Um resultado com o mesmo ID de amostra substitui o anterior. Para desligar, use
+  `false` na chave `alternateUniqueIdentifierQueryOnImport` do
+  [`config.json`](instalacao.md#4-arquivos-de-configuração).
 
 ### Instalação e compatibilidade
 
 - Para atualizar a partir da 2026.10.0, siga a troca de versão do [manual de atualização](atualizacao.md).
-- Os manuais trazem a configuração da importação e a revisão da pasta dos backups automáticos depois de trocar de
-  servidor.
+- Os manuais reforçam o `npm run migrate-database` na atualização e trazem a revisão da pasta dos backups automáticos
+  depois de trocar de servidor.
 
 ## 2026.10.0 (base OMS 2.51.0)
 

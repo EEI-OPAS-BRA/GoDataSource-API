@@ -183,8 +183,9 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
-- `alternateUniqueIdentifierQueryOnImport`: with `true`, importing a spreadsheet updates the record that already exists,
-  instead of treating it as new. See [how it works](#updating-records-through-the-import).
+- `alternateUniqueIdentifierQueryOnImport`: updating existing records through the spreadsheet import. It is already on
+  by default for cases, contacts and lab results. To check, after applying the configuration:
+  `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
 
 Mind the quotes and commas. Then apply the configuration:
 
@@ -212,6 +213,9 @@ npm run init-database
 ```
 
 It takes a few minutes. Warnings may appear and do not affect the installation.
+
+`init-database` already applies all the migrations, so there is no need to run `npm run migrate-database` on a new
+installation. It is required when [upgrading the version](upgrade.md).
 
 ### 1.6. Start Go.Data
 
@@ -329,8 +333,9 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
-- `alternateUniqueIdentifierQueryOnImport`: with `true`, importing a spreadsheet updates the record that already exists,
-  instead of treating it as new. See [how it works](#updating-records-through-the-import).
+- `alternateUniqueIdentifierQueryOnImport`: updating existing records through the spreadsheet import. It is already on
+  by default for cases, contacts and lab results. To check, with Go.Data started:
+  `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### 2.5. Start Go.Data
 
@@ -340,8 +345,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-On the first start, the database is created automatically, which takes a few minutes. Wait for the line
-`starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
+On the first start, the database is created automatically, with all the migrations, which takes a few minutes. Wait for
+the line `starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
 
 ## 3. First access
 
@@ -377,25 +382,6 @@ After changing a file in that folder, apply it:
 - **pm2:** run the command at the end of step 1.4 again and restart with `pm2 restart godata`.
 - **Docker:** restart with `docker compose restart godata`. The connection to MongoDB comes from `.env`, so
   `datasources.json` is only used for the email.
-
-### Updating records through the import
-
-The `alternateUniqueIdentifierQueryOnImport` key tells which records the spreadsheet import recognizes and updates:
-
-- `case` and `contact`: cases and contacts, by their ID (the CASE ID column, for a case). With `false`, the ones that
-  already exist are refused with `The visual identifier ... is not unique`.
-- `labResult`: lab results, by the sample ID. If a sample can have more than one test in your service, use `false`: with
-  `true`, the test imported later replaces the previous one.
-- `contactOfContact`: contacts of contacts, by their ID.
-
-To update, the spreadsheet also needs the "Updated at" column, with a date and time later than those of the record. Write
-it as text, in UTC (three hours ahead of Brasília): 19:04 on 23 December 2026 is `2026-12-23T22:04:47.000Z`. With an older
-date, the row counts as imported, but the record does not change.
-
-To check what is in effect:
-
-- **pm2:** `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
-- **Docker:** `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### API key (`apiKey`)
 

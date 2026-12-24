@@ -179,8 +179,9 @@ Cole o conteúdo abaixo e ajuste os valores:
 - `authToken.ttl`: tempo de login, em segundos. Depois desse tempo sem uso, a pessoa precisa entrar de novo. `3600` é 1
   hora. O padrão do Go.Data é `600` (10 minutos).
 - `timezone`: fuso horário. Defina antes de cadastrar dados.
-- `alternateUniqueIdentifierQueryOnImport`: com `true`, a importação de planilha atualiza o registro que já existe, em
-  vez de tratá-lo como novo. Veja [como funciona](#atualizar-registros-pela-importação).
+- `alternateUniqueIdentifierQueryOnImport`: atualização de registros existentes pela importação de planilha. Já vem
+  ligada por padrão para casos, contatos e resultados de laboratório. Para conferir, depois de aplicar a configuração:
+  `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
 
 Atenção às aspas e às vírgulas. Depois, aplique a configuração:
 
@@ -208,6 +209,9 @@ npm run init-database
 ```
 
 Leva alguns minutos. Avisos (warnings) podem aparecer e não interferem na instalação.
+
+O `init-database` já aplica todas as migrations, então não é preciso executar o `npm run migrate-database` numa
+instalação nova. Ele é obrigatório ao [atualizar a versão](atualizacao.md).
 
 ### 1.6. Inicie o Go.Data
 
@@ -324,8 +328,9 @@ Cole o conteúdo abaixo e ajuste os valores:
 - `authToken.ttl`: tempo de login, em segundos. Depois desse tempo sem uso, a pessoa precisa entrar de novo. `3600` é 1
   hora. O padrão do Go.Data é `600` (10 minutos).
 - `timezone`: fuso horário. Defina antes de cadastrar dados.
-- `alternateUniqueIdentifierQueryOnImport`: com `true`, a importação de planilha atualiza o registro que já existe, em
-  vez de tratá-lo como novo. Veja [como funciona](#atualizar-registros-pela-importação).
+- `alternateUniqueIdentifierQueryOnImport`: atualização de registros existentes pela importação de planilha. Já vem
+  ligada por padrão para casos, contatos e resultados de laboratório. Para conferir, com o Go.Data iniciado:
+  `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### 2.5. Inicie o Go.Data
 
@@ -335,8 +340,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-No primeiro início, o banco de dados é criado sozinho, o que leva alguns minutos. Espere a linha
-`starting Go.Data 2026.10.1` e saia do log com CTRL+C. Siga para o primeiro acesso.
+No primeiro início, o banco de dados é criado sozinho, já com todas as migrations, o que leva alguns minutos. Espere a
+linha `starting Go.Data 2026.10.1` e saia do log com CTRL+C. Siga para o primeiro acesso.
 
 ## 3. Primeiro acesso
 
@@ -371,25 +376,6 @@ Depois de mudar um arquivo dessa pasta, aplique:
 - **pm2:** execute de novo o comando do fim do passo 1.4 e reinicie com `pm2 restart godata`.
 - **Docker:** reinicie com `docker compose restart godata`. A conexão com o MongoDB vem do `.env`, então o
   `datasources.json` só é usado para o e-mail.
-
-### Atualizar registros pela importação
-
-A chave `alternateUniqueIdentifierQueryOnImport` diz quais registros a importação de planilha reconhece e atualiza:
-
-- `case` e `contact`: casos e contatos, pelo ID (a coluna CASE ID, no caso). Com `false`, o que já existe é recusado com
-  `The visual identifier ... is not unique`.
-- `labResult`: resultados de laboratório, pelo ID da amostra. Se uma amostra pode ter mais de um exame no seu serviço, use
-  `false`: com `true`, o exame importado depois substitui o anterior.
-- `contactOfContact`: contatos de contatos, pelo ID.
-
-Para atualizar, a planilha também precisa da coluna "Atualizado em", com data e hora mais recentes que as do registro.
-Escreva como texto, no horário UTC (três horas a mais que o de Brasília): 19h04 de 23/12/2026 é
-`2026-12-23T22:04:47.000Z`. Com uma data mais antiga, a linha conta como importada, mas o registro não muda.
-
-Para conferir o que está valendo:
-
-- **pm2:** `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
-- **Docker:** `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### Chave da API (`apiKey`)
 

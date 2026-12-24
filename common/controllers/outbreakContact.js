@@ -2371,6 +2371,11 @@ module.exports = function (Outbreak) {
                     // normalize people
                     Outbreak.helpers.validateAndNormalizePeople(self.id, contactRecord.id, 'LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_CONTACT', dataToSave.relationship, true, function (error) {
                       if (error) {
+                        // keep the contact if it already existed before this import
+                        if (syncResult.flag !== app.utils.dbSync.syncRecordFlags.CREATED) {
+                          return reject(error);
+                        }
+
                         // delete contact since contact was created without an error while relationship failed
                         return app.models.contact.destroyById(
                           contactRecord.id,

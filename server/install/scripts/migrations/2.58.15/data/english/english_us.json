@@ -247,6 +247,12 @@
     "LNG_IMPORT_TREATMENT_RULE_TYPE_NOW_HINT": {
       "translation": "Fills the target column with the date and time of the processing ( UTC )."
     },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_AGE": {
+      "translation": "Calculate age"
+    },
+    "LNG_IMPORT_TREATMENT_RULE_TYPE_AGE_HINT": {
+      "translation": "Creates the target column with the age in complete years, calculated in memory from the date of birth column ( on the processing date )."
+    },
     "LNG_IMPORT_TREATMENT_RULE_TYPE_FIXED": {
       "translation": "Fixed value"
     },
@@ -337,6 +343,9 @@
     "LNG_IMPORT_TREATMENT_ISSUE_INVALID_DATE": {
       "translation": "Invalid date ( value kept )"
     },
+    "LNG_IMPORT_TREATMENT_ISSUE_INVALID_AGE": {
+      "translation": "Invalid date of birth ( age not calculated )"
+    },
     "LNG_IMPORT_TREATMENT_ISSUE_NO_MATCH": {
       "translation": "No match in the dictionary ( record kept )"
     },
@@ -387,6 +396,111 @@
     },
     "LNG_IMPORT_TREATMENT_BUTTON_USE_SINAN": {
       "translation": "Use SINAN template"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_USE_CONTACTS": {
+      "translation": "Use contacts template"
+    },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_CNES": {
+      "translation": "Follow-up health unit CNES"
+    },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_NAME": {
+      "translation": "Follow-up health unit"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TITLE": {
+      "translation": "Health unit responsible for the follow-up"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION": {
+      "translation": "Use current location"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION_DESCRIPTION": {
+      "translation": "Uses this device location as the residence location and shows the nearest units"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATING": {
+      "translation": "Getting the current location..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_DENIED": {
+      "translation": "Location permission was denied in the browser"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_FAILED": {
+      "translation": "The current location could not be obtained. Try again."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_INSECURE": {
+      "translation": "The browser only provides the location when the system is accessed through HTTPS"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SELECT_PLACEHOLDER": {
+      "translation": "Select the unit"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TYPE_TO_SEARCH": {
+      "translation": "Type the name, CNES or postal code to search"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_ON_MAP": {
+      "translation": "Select on the map"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_UNIT": {
+      "translation": "Select unit"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_CONFIRM_POSITION": {
+      "translation": "Confirm the residence position on the map."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_EMPTY": {
+      "translation": "Fill in the coordinates or search the units to see the map"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT_VIEW": {
+      "translation": "Residence and follow-up health unit location."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCH_PLACEHOLDER": {
+      "translation": "Search by name, CNES or postal code"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCHING": {
+      "translation": "Searching units in CNES..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_RESULTS": {
+      "translation": "{{shown}} of {{total}} unit(s) found"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NOT_FOUND": {
+      "translation": "No unit found"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MUNICIPALITY_REQUIRED": {
+      "translation": "Fill in the address postal code or the residence coordinates to search by name"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_FAILED": {
+      "translation": "CNES could not be reached. Try again."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_DISTANCE": {
+      "translation": "{{distance}} from the residence"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_REMOVE": {
+      "translation": "Remove unit"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NONE": {
+      "translation": "No unit selected"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_TITLE": {
+      "translation": "Location and health units"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_RESIDENCE": {
+      "translation": "Residence"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_UNITS": {
+      "translation": "Health units"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT": {
+      "translation": "Drag the marker to adjust the residence location."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_LOADING": {
+      "translation": "Retrieving units from CNES..."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_ROWS": {
+      "translation": "{{rows}} unit(s) retrieved from CNES ( open data )"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_NOT_FOUND": {
+      "translation": "{{codes}} code(s) not found in CNES"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_FAILED": {
+      "translation": "CNES unavailable: {{codes}} code(s) not retrieved"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_RETRY_CNES": {
+      "translation": "Retrieve from CNES again"
     },
     "LNG_IMPORT_TREATMENT_FIELD_SAVED_TEMPLATE": {
       "translation": "Load saved template"

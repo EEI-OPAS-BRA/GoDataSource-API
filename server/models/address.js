@@ -20,7 +20,9 @@ module.exports = function (Address) {
     'logradouro': 'LNG_ADDRESS_FIELD_LABEL_LOGRADOURO',
     'numero': 'LNG_ADDRESS_FIELD_LABEL_NUMERO',
     'complemento': 'LNG_ADDRESS_FIELD_LABEL_COMPLEMENTO',
-    'bairro': 'LNG_ADDRESS_FIELD_LABEL_BAIRRO'
+    'bairro': 'LNG_ADDRESS_FIELD_LABEL_BAIRRO',
+    'healthUnitCnes': 'LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_CNES',
+    'healthUnitName': 'LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_NAME'
   };
 
   Address.referenceDataFields = [
@@ -42,7 +44,9 @@ module.exports = function (Address) {
     'logradouro',
     'numero',
     'complemento',
-    'bairro'
+    'bairro',
+    'healthUnitCnes',
+    'healthUnitName'
   ];
 
   // this is solely used for attaching parent locations custom fields in prints

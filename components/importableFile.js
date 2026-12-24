@@ -539,7 +539,15 @@ const getSpreadSheetHeaders = function (filesToParse, extension) {
             const sheetName = parsedData.SheetNames.shift();
             // convert data to JSON
             const jsonObj = xlsx.utils.sheet_to_json(parsedData.Sheets[sheetName], {
-              dateNF: 'YYYY-MM-DD'
+              dateNF: 'YYYY-MM-DD',
+              UTC: true
+            });
+            jsonObj.forEach(row => {
+              Object.keys(row).forEach(header => {
+                if (row[header] instanceof Date) {
+                  row[header] = localizationHelper.spreadsheetDateToISOString(row[header]);
+                }
+              });
             });
 
             // if this is first file parse headers

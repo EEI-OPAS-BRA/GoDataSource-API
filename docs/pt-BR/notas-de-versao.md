@@ -6,6 +6,35 @@ usada como base.
 
 [English](../en/release-notes.md)
 
+## 2026.10.1 (base OMS 2.51.0)
+
+Publicada em dezembro de 2026.
+
+### Resumo
+
+Versão de correção da importação de planilhas. A tela não muda.
+
+### Correções
+
+- A importação volta a atualizar os casos que já existem quando a planilha tem uma coluna "ID" de outro sistema. O caso
+  é encontrado pelo ID do caso, em vez de ser recusado com `The visual identifier ... is not unique`.
+- As datas em células de data do Excel deixam de ser gravadas com um dia a menos em servidores com o fuso do Brasil.
+  Vale para arquivos `.xlsx`, `.xls` e `.ods`. Datas já importadas não são alteradas.
+- Um contato que já existe não é mais excluído quando a linha da planilha aponta para um caso não encontrado.
+
+### Mudanças de comportamento
+
+- A importação passa a atualizar, por padrão, casos, contatos e resultados de laboratório que já existem, quando
+  "Atualizado em" é mais recente. Um resultado com o mesmo ID de amostra substitui o anterior. Para desligar, use
+  `false` na chave `alternateUniqueIdentifierQueryOnImport` do
+  [`config.json`](instalacao.md#4-arquivos-de-configuração).
+
+### Instalação e compatibilidade
+
+- Para atualizar a partir da 2026.10.0, siga a troca de versão do [manual de atualização](atualizacao.md).
+- Os manuais reforçam o `npm run migrate-database` na atualização e trazem a revisão da pasta dos backups automáticos
+  depois de trocar de servidor.
+
 ## 2026.10.0 (base OMS 2.51.0)
 
 Publicada em 15 de dezembro de 2026.

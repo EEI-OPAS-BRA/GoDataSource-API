@@ -33,7 +33,7 @@ There are two ways to install. Choose one:
 
 Then go to the [first access](#3-first-access).
 
-The commands install version `2026.10.0` in the `/opt/godata` folder. Always use a stable version. Versions with `-rc`
+The commands install version `2026.10.1` in the `/opt/godata` folder. Always use a stable version. Versions with `-rc`
 in the name are release candidates, for testing, and on the
 [releases page](https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases) they are marked as **Pre-release**: do not
 use them in production. For another stable version, change the number in the `VERSION=` line and, on Docker, also in
@@ -121,7 +121,7 @@ mkdir versions config backups dumps
 ### 1.3. Download Go.Data
 
 ```bash
-VERSION=2026.10.0
+VERSION=2026.10.1
 cd /opt/godata/versions
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases/download/v$VERSION/godata-$VERSION.tar.gz
 tar -xzf godata-$VERSION.tar.gz
@@ -163,7 +163,13 @@ Paste the content below and adjust the values:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -177,6 +183,9 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
+- `alternateUniqueIdentifierQueryOnImport`: updating existing records through the spreadsheet import. It is already on
+  by default for cases, contacts and lab results. To check, after applying the configuration:
+  `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
 
 Mind the quotes and commas. Then apply the configuration:
 
@@ -204,6 +213,9 @@ npm run init-database
 ```
 
 It takes a few minutes. Warnings may appear and do not affect the installation.
+
+`init-database` already applies all the migrations, so there is no need to run `npm run migrate-database` on a new
+installation. It is required when [upgrading the version](upgrade.md).
 
 ### 1.6. Start Go.Data
 
@@ -240,7 +252,7 @@ mkdir config dumps
 ```
 
 ```bash
-VERSION=2026.10.0
+VERSION=2026.10.1
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/archive/refs/tags/v$VERSION.tar.gz
 tar -xzf v$VERSION.tar.gz
 cp -r GoDataSource-API-$VERSION/deploy .
@@ -267,7 +279,7 @@ nano /opt/godata/.env
 Leave the lines of the file like this, with one generated password in each `PASSWORD` line:
 
 ```text
-GODATA_VERSION=2026.10.0
+GODATA_VERSION=2026.10.1
 GODATA_BIND=0.0.0.0
 GODATA_PORT=3000
 GODATA_DB=go-data
@@ -304,7 +316,13 @@ Paste the content below and adjust the values:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -315,6 +333,9 @@ Paste the content below and adjust the values:
 - `authToken.ttl`: login time, in seconds. After that time without use, the person has to log in again. `3600` is 1
   hour. The Go.Data default is `600` (10 minutes).
 - `timezone`: time zone. Set it before entering any data.
+- `alternateUniqueIdentifierQueryOnImport`: updating existing records through the spreadsheet import. It is already on
+  by default for cases, contacts and lab results. To check, with Go.Data started:
+  `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### 2.5. Start Go.Data
 
@@ -324,8 +345,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-On the first start, the database is created automatically, which takes a few minutes. Wait for the line
-`starting Go.Data 2026.10.0` and leave the log with CTRL+C. Go to the first access.
+On the first start, the database is created automatically, with all the migrations, which takes a few minutes. Wait for
+the line `starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
 
 ## 3. First access
 
@@ -351,7 +372,8 @@ Go.Data reads two files from the `server` folder:
 - `datasources.json`: the connection to MongoDB (`mongoDb` key) and the mail server (`email` key), used for password
   resets.
 
-Do not edit those two files, because they are generated again on every upgrade. Your values stay in the
+Do not edit those two files, because they are generated again on every upgrade and, on Docker, also on every start: what
+was changed in them is lost. Your values stay in the
 `/opt/godata/config` folder, in files with the same names, with only the keys you want to change. The rest comes from
 the defaults of the version.
 
@@ -391,6 +413,8 @@ pm2 restart godata
 - **Go.Data does not open on Docker:** see the reason with `docker compose logs godata`. If the first creation
   of the database was interrupted, start over: in the `/opt/godata` folder, run `docker compose down`,
   `sudo mv data data-old` and `docker compose up -d`.
+- **`Configured backup location ... is not OK`:** the folder of the automatic backups does not exist on this server. It is
+  common after changing VMs. Follow the [post-installation](post-installation.md#32-backups-from-the-system-screen).
 - **`invalid JSON`:** there is a wrong quote or comma in the file shown. The message has the line and the column.
 - **`permission denied` on a `docker` command:** log out of the server and log in again, so that the `docker` group
   applies.

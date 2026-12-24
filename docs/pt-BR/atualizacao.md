@@ -27,7 +27,7 @@ A instalação limpa já usa o MongoDB 7.0. Se você prefere atualizar o seu Mon
 
 ## Antes de começar
 
-Leia as [notas de versão](notas-de-versao.md) e use sempre uma versão estável, como `2026.10.0`. As versões com `-rc` no
+Leia as [notas de versão](notas-de-versao.md) e use sempre uma versão estável, como `2026.10.1`. As versões com `-rc` no
 nome são candidatas, para teste, e não devem ir para produção. Nos comandos, troque o que está entre chaves, inclusive
 as chaves, pelos seus valores:
 
@@ -136,6 +136,12 @@ Nos dois casos, o fim da restauração deve mostrar `0 document(s) failed to res
 
 **No pm2:**
 
+É extremamente importante executar o `migrate-database` em toda atualização: é ele que aplica as migrations da versão
+nova no banco.
+
+É extremamente importante executar o `migrate-database` em toda atualização: é ele que aplica as migrations da versão
+nova no banco.
+
 ```bash
 cd /opt/godata/atual
 npm run migrate-database
@@ -147,14 +153,14 @@ Leva alguns minutos, e avisos (warnings) podem aparecer. Se terminar sem erro, i
 pm2 start {nome-do-processo-novo}
 ```
 
-**No Docker**, o banco é atualizado sozinho no início:
+**No Docker**, as migrations são aplicadas sozinhas no início:
 
 ```bash
 docker compose up -d
 docker compose logs -f --since 1m godata
 ```
 
-Espere a linha `starting Go.Data 2026.10.0` e saia do log com CTRL+C.
+Espere a linha `starting Go.Data 2026.10.1` e saia do log com CTRL+C.
 
 Siga a [conferência](#conferência). Se usou um servidor novo, só então passe o endereço do sistema para ele.
 
@@ -276,8 +282,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-O banco é atualizado sozinho, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.0` e saia do log com
-CTRL+C. Depois, siga a [conferência](#conferência).
+As migrations são aplicadas sozinhas, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.1` e saia do
+log com CTRL+C. Depois, siga a [conferência](#conferência).
 
 ### 3.3. Se precisar voltar
 
@@ -290,7 +296,9 @@ Volte o número antigo na linha `GODATA_VERSION=` do `.env` e restaure o arquivo
 - Siga a [pós-instalação](pos-instalacao.md), com o início automático e o backup diário.
 - **Se fez a instalação limpa com pm2, troque a pasta dos backups do sistema**, como mostra a
   [pós-instalação](pos-instalacao.md#32-backups-pela-tela-do-sistema). O banco ainda aponta para a pasta antiga, e num
-  servidor novo o backup pela tela falha. No Docker, a troca é automática.
+  servidor novo os backups automáticos e pela tela falham. No Docker, a troca é automática.
+- **Se trocou de servidor**, faça um backup pela tela para testar e refaça o agendamento do `crontab`, que não vem com o
+  banco.
 - Vindo de uma versão 2.x: o endereço de residência passa a ser obrigatório para casos e contatos, e os textos em
   português do sistema são regravados. Revise as novas opções nas configurações de cada surto.
 

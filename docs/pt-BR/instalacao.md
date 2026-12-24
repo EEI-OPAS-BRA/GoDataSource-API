@@ -33,7 +33,7 @@ Há duas formas de instalar. Escolha uma:
 
 Depois, siga para o [primeiro acesso](#3-primeiro-acesso).
 
-Os comandos instalam a versão `2026.10.0` na pasta `/opt/godata`. Use sempre uma versão estável. As versões com `-rc` no
+Os comandos instalam a versão `2026.10.1` na pasta `/opt/godata`. Use sempre uma versão estável. As versões com `-rc` no
 nome são candidatas, para teste, e na [página de versões](https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases)
 aparecem marcadas como **Pre-release**: não as use em produção. Para outra versão estável, troque o número na linha
 `VERSAO=` e, no Docker, também no `.env`.
@@ -119,7 +119,7 @@ mkdir versions config backups dumps
 ### 1.3. Baixe o Go.Data
 
 ```bash
-VERSAO=2026.10.0
+VERSAO=2026.10.1
 cd /opt/godata/versions
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/releases/download/v$VERSAO/godata-$VERSAO.tar.gz
 tar -xzf godata-$VERSAO.tar.gz
@@ -161,7 +161,13 @@ Cole o conteúdo abaixo e ajuste os valores:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -173,6 +179,9 @@ Cole o conteúdo abaixo e ajuste os valores:
 - `authToken.ttl`: tempo de login, em segundos. Depois desse tempo sem uso, a pessoa precisa entrar de novo. `3600` é 1
   hora. O padrão do Go.Data é `600` (10 minutos).
 - `timezone`: fuso horário. Defina antes de cadastrar dados.
+- `alternateUniqueIdentifierQueryOnImport`: atualização de registros existentes pela importação de planilha. Já vem
+  ligada por padrão para casos, contatos e resultados de laboratório. Para conferir, depois de aplicar a configuração:
+  `grep -A 6 alternateUnique /opt/godata/atual/server/config.json`
 
 Atenção às aspas e às vírgulas. Depois, aplique a configuração:
 
@@ -200,6 +209,9 @@ npm run init-database
 ```
 
 Leva alguns minutos. Avisos (warnings) podem aparecer e não interferem na instalação.
+
+O `init-database` já aplica todas as migrations, então não é preciso executar o `npm run migrate-database` numa
+instalação nova. Ele é obrigatório ao [atualizar a versão](atualizacao.md).
 
 ### 1.6. Inicie o Go.Data
 
@@ -236,7 +248,7 @@ mkdir config dumps
 ```
 
 ```bash
-VERSAO=2026.10.0
+VERSAO=2026.10.1
 wget https://github.com/EEI-OPAS-BRA/GoDataSource-API/archive/refs/tags/v$VERSAO.tar.gz
 tar -xzf v$VERSAO.tar.gz
 cp -r GoDataSource-API-$VERSAO/deploy .
@@ -263,7 +275,7 @@ nano /opt/godata/.env
 Deixe as linhas do arquivo assim, com uma senha gerada em cada linha `PASSWORD`:
 
 ```text
-GODATA_VERSION=2026.10.0
+GODATA_VERSION=2026.10.1
 GODATA_BIND=0.0.0.0
 GODATA_PORT=3000
 GODATA_DB=go-data
@@ -300,7 +312,13 @@ Cole o conteúdo abaixo e ajuste os valores:
   },
   "timezone": "America/Sao_Paulo",
   "dateDisplayFormat": "DD/MM/YYYY",
-  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm"
+  "dateTimeDisplayFormat": "DD/MM/YYYY HH:mm",
+  "alternateUniqueIdentifierQueryOnImport": {
+    "case": true,
+    "contact": true,
+    "contactOfContact": false,
+    "labResult": true
+  }
 }
 ```
 
@@ -310,6 +328,9 @@ Cole o conteúdo abaixo e ajuste os valores:
 - `authToken.ttl`: tempo de login, em segundos. Depois desse tempo sem uso, a pessoa precisa entrar de novo. `3600` é 1
   hora. O padrão do Go.Data é `600` (10 minutos).
 - `timezone`: fuso horário. Defina antes de cadastrar dados.
+- `alternateUniqueIdentifierQueryOnImport`: atualização de registros existentes pela importação de planilha. Já vem
+  ligada por padrão para casos, contatos e resultados de laboratório. Para conferir, com o Go.Data iniciado:
+  `docker compose exec godata grep -A 6 alternateUnique server/config.json`
 
 ### 2.5. Inicie o Go.Data
 
@@ -319,8 +340,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-No primeiro início, o banco de dados é criado sozinho, o que leva alguns minutos. Espere a linha
-`starting Go.Data 2026.10.0` e saia do log com CTRL+C. Siga para o primeiro acesso.
+No primeiro início, o banco de dados é criado sozinho, já com todas as migrations, o que leva alguns minutos. Espere a
+linha `starting Go.Data 2026.10.1` e saia do log com CTRL+C. Siga para o primeiro acesso.
 
 ## 3. Primeiro acesso
 
@@ -345,7 +366,8 @@ O Go.Data lê dois arquivos da pasta `server`:
 - `datasources.json`: conexão com o MongoDB (chave `mongoDb`) e servidor de e-mail (chave `email`), usado na troca de
   senha.
 
-Não edite esses dois arquivos, porque eles são gerados de novo a cada atualização. Os seus valores ficam na pasta
+Não edite esses dois arquivos, porque eles são gerados de novo a cada atualização e, no Docker, também a cada início: o
+que foi mudado neles se perde. Os seus valores ficam na pasta
 `/opt/godata/config`, em arquivos com os mesmos nomes, só com as chaves que você quer mudar. O resto vem do padrão da
 versão.
 
@@ -385,5 +407,7 @@ pm2 restart godata
 - **O Go.Data não abre no Docker:** veja o motivo com `docker compose logs godata`. Se a primeira criação
   do banco foi interrompida, recomece: na pasta `/opt/godata`, execute `docker compose down`,
   `sudo mv data data-antiga` e `docker compose up -d`.
+- **`Configured backup location ... is not OK`:** a pasta dos backups automáticos não existe neste servidor. É comum
+  depois de trocar de VM. Siga a [pós-instalação](pos-instalacao.md#32-backups-pela-tela-do-sistema).
 - **`invalid JSON`:** há um erro de aspas ou vírgula no arquivo indicado. A mensagem mostra a linha e a coluna.
 - **`permission denied` num comando `docker`:** saia do servidor e entre de novo, para o grupo `docker` valer.

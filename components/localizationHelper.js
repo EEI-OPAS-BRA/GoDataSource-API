@@ -436,5 +436,6 @@ module.exports = {
   getPeriodIntervalForDate,
   checkIfDateAndConvert,
   convertPropsToDate,
+  spreadsheetDateToISOString,
   excelDateToJSDate
 };

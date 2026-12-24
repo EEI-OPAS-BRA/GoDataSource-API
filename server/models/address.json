@@ -61,6 +61,14 @@
     },
     "bairro": {
       "type": "string"
+    },
+    "healthUnitCnes": {
+      "type": "string",
+      "description": "CNES code of the health unit responsible for the follow-up"
+    },
+    "healthUnitName": {
+      "type": "string",
+      "description": "Name of the health unit responsible for the follow-up"
     }
   },
   "validations": [],

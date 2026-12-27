@@ -4516,6 +4516,108 @@
     "LNG_IMPORT_TREATMENT_BUTTON_USE_SINAN": {
       "translation": "Usar modelo SINAN"
     },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_CNES": {
+      "translation": "CNES da unidade de acompanhamento"
+    },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_NAME": {
+      "translation": "Unidade de acompanhamento"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TITLE": {
+      "translation": "Unidade responsável pelo acompanhamento"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION": {
+      "translation": "Usar localização atual"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION_DESCRIPTION": {
+      "translation": "Usa a localização deste dispositivo como localização da residência e mostra as unidades mais próximas"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATING": {
+      "translation": "Obtendo a localização atual..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_DENIED": {
+      "translation": "A permissão de localização foi negada no navegador"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_FAILED": {
+      "translation": "Não foi possível obter a localização atual. Tente novamente."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_INSECURE": {
+      "translation": "O navegador só libera a localização quando o sistema é acessado por HTTPS"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SELECT_PLACEHOLDER": {
+      "translation": "Selecione a unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TYPE_TO_SEARCH": {
+      "translation": "Digite o nome, o CNES ou o CEP para buscar"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_ON_MAP": {
+      "translation": "Selecionar no mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_UNIT": {
+      "translation": "Selecionar unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_CONFIRM_POSITION": {
+      "translation": "Confirme a posição do imóvel no mapa."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_EMPTY": {
+      "translation": "Informe as coordenadas ou busque as unidades para ver o mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT_VIEW": {
+      "translation": "Localização da residência e da unidade responsável pelo acompanhamento."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCH_PLACEHOLDER": {
+      "translation": "Buscar por nome, CNES ou CEP"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCHING": {
+      "translation": "Buscando unidades no CNES..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_RESULTS": {
+      "translation": "{{shown}} de {{total}} unidade(s) encontrada(s)"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NOT_FOUND": {
+      "translation": "Nenhuma unidade encontrada"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MUNICIPALITY_REQUIRED": {
+      "translation": "Informe o CEP do endereço ou as coordenadas da residência para buscar por nome"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_FAILED": {
+      "translation": "Não foi possível consultar o CNES. Tente novamente."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_DISTANCE": {
+      "translation": "{{distance}} da residência"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_REMOVE": {
+      "translation": "Remover unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NONE": {
+      "translation": "Nenhuma unidade selecionada"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_TITLE": {
+      "translation": "Localização e unidades de saúde"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_RESIDENCE": {
+      "translation": "Residência"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_UNITS": {
+      "translation": "Unidades de saúde"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT": {
+      "translation": "Arraste o marcador para ajustar a localização da residência."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_LOADING": {
+      "translation": "Consultando unidades no CNES..."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_ROWS": {
+      "translation": "{{rows}} unidade(s) obtida(s) do CNES ( dados abertos )"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_NOT_FOUND": {
+      "translation": "{{codes}} código(s) não encontrado(s) no CNES"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_FAILED": {
+      "translation": "CNES indisponível: {{codes}} código(s) não consultado(s)"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_RETRY_CNES": {
+      "translation": "Consultar CNES novamente"
+    },
     "LNG_IMPORT_TREATMENT_COLUMN_ACTIVE": {
       "translation": "Ativo"
     },

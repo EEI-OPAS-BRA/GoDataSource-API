@@ -409,7 +409,8 @@ module.exports = function (ImportTreatmentDictionary) {
 
     // CNES code
     if (/^\d{1,7}$/.test(text.replace(/\D/g, '')) && /^[\d\s.-]+$/.test(text)) {
-      return getCnesEstablishment(text.replace(/\D/g, '').replace(/^0+(?=\d)/, ''))
+      // don't return the promise, the remote method would answer twice
+      getCnesEstablishment(text.replace(/\D/g, '').replace(/^0+(?=\d)/, ''))
         .then((establishment) => {
           if (!establishment) {
             return callback(null, {
@@ -429,6 +430,7 @@ module.exports = function (ImportTreatmentDictionary) {
           serviceName: 'CNES',
           error: 'CNES unavailable'
         })));
+      return;
     }
 
     // municipality

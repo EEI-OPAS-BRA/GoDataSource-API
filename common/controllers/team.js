@@ -70,6 +70,29 @@ module.exports = function (Team) {
   });
 
   /**
+   * Find for filters
+   */
+  Team.findForFilters = function (where, callback) {
+    app.models.team
+      .find({
+        where: where || {},
+        fields: {
+          id: true,
+          name: true,
+          userIds: true
+        },
+        order: ['name ASC']
+      })
+      .then((teams) => {
+        callback(
+          null,
+          teams
+        );
+      })
+      .catch(callback);
+  };
+
+  /**
    * Export filtered teams to file
    * @param filter
    * @param exportType json, csv, xls, xlsx, ods, pdf or csv. Default: json

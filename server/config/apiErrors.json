@@ -462,5 +462,17 @@
   "OUTBREAK_DASHBOARD_INVALID_CHARTS": {
     "defaultStatusCode": 422,
     "messagePattern": "Invalid charts: <%= reason %>."
+  },
+  "TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+    "defaultStatusCode": 403,
+    "messagePattern": "A team needs at least one location, all inside the area of the current user."
+  },
+  "TEAM_USERS_OUTSIDE_USER_AREA": {
+    "defaultStatusCode": 403,
+    "messagePattern": "Only users that the current user can access can be added to a team."
+  },
+  "TEAM_LAST_OF_CURRENT_USER": {
+    "defaultStatusCode": 403,
+    "messagePattern": "The current user can't leave or delete their only team."
   }
 }

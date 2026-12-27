@@ -5028,6 +5028,24 @@
           "unauthenticated"
         ]
       },
+      "LNG_API_ERROR_CODE_TEAM_LAST_OF_CURRENT_USER": {
+        "translation": "This is your only team. You can't leave it or delete it.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+        "translation": "The team needs at least one location, and all its locations must be inside the area of your teams.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_TEAM_USERS_OUTSIDE_USER_AREA": {
+        "translation": "You can only add to the team users that you can already see: members of the teams in your area and users you created. To add other people, ask an administrator.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
       "LNG_API_ERROR_CODE_UNKNOWN_ERROR": {
         "translation": "This action triggered an error.  Details are available in the Go.Data log files, please contact an administrator for help.",
         "modules": [

@@ -9,6 +9,7 @@ const Platform = require('../../components/platform');
 const _ = require('lodash');
 const exportHelper = require('../../components/exportHelper');
 const localizationHelper = require('../../components/localizationHelper');
+const teamScope = require('../../components/teamScope');
 
 // used in team import
 const teamImportBatchSize = _.get(Config, 'jobSettings.importResources.batchSize', 100);
@@ -22,6 +23,23 @@ module.exports = function (Team) {
     'prototype.__updateById__followUps',
     'prototype.__destroyById__followUps'
   ]);
+
+  /**
+   * Geographically restricted users reach only the teams in their area
+   */
+  ['find', 'count', 'exportFilteredTeams'].forEach((method) => {
+    Team.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.restrictQuery(app, context, 'team').then(() => next(), next);
+    });
+  });
+  ['findById', 'deleteById'].forEach((method) => {
+    Team.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.checkRecord(app, context, 'team').then(() => next(), next);
+    });
+  });
+  Team.observe('before save', (context, next) => {
+    teamScope.checkTeamSave(app, context).then(() => next(), next);
+  });
 
   /**
    * Do not allow deletion of teams that are currently in use

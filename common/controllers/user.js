@@ -15,6 +15,7 @@ const importableFile = require('../../components/importableFile');
 const Config = require('../../server/config.json');
 const exportHelper = require('../../components/exportHelper');
 const localizationHelper = require('../../components/localizationHelper');
+const teamScope = require('../../components/teamScope');
 
 // used in user import
 const userImportBatchSize = _.get(Config, 'jobSettings.importResources.batchSize', 100);
@@ -32,6 +33,23 @@ module.exports = function (User) {
   app.utils.remote.disableStandardRelationRemoteMethods(User, 'activeOutbreak');
   // disable email verification, confirm endpoints
   app.utils.remote.disableRemoteMethods(User, ['prototype.verify', 'confirm']);
+
+  /**
+   * Geographically restricted users reach only the users in their area
+   */
+  ['find', 'count', 'exportFilteredUsers'].forEach((method) => {
+    User.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.restrictQuery(app, context, 'user').then(() => next(), next);
+    });
+  });
+  ['findById', 'deleteById'].forEach((method) => {
+    User.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.checkRecord(app, context, 'user').then(() => next(), next);
+    });
+  });
+  User.observe('before save', (context, next) => {
+    teamScope.checkUserSave(app, context).then(() => next(), next);
+  });
 
   User.afterRemote('setPassword', (ctx, modelInstance, next) => {
     // update user details so next time it's not required to change its password again

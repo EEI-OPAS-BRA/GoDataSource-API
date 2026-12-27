@@ -331,6 +331,15 @@
     "LNG_API_ERROR_CODE_REUSING_PASSWORDS_ERROR": {
       "translation": "Reutilizar senhas é proibido"
     },
+    "LNG_API_ERROR_CODE_TEAM_LAST_OF_CURRENT_USER": {
+      "translation": "Esta é a sua única equipe. Você não pode sair dela nem excluí-la."
+    },
+    "LNG_API_ERROR_CODE_TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+      "translation": "A equipe precisa ter pelo menos um local, e todos os locais dela devem estar dentro da área das suas equipes."
+    },
+    "LNG_API_ERROR_CODE_TEAM_USERS_OUTSIDE_USER_AREA": {
+      "translation": "Você só pode adicionar à equipe usuários que já consegue ver: membros das equipes da sua área e usuários criados por você. Para adicionar outras pessoas, peça a um administrador."
+    },
     "LNG_API_ERROR_CODE_UNKNOWN_ERROR": {
       "translation": "Esta ação gerou um erro. Os detalhes estão nos arquivos de log do Go.Data. Entre em contato com um administrador para obter ajuda."
     },

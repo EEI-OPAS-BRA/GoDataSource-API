@@ -199,6 +199,9 @@
     "LNG_API_ERROR_CODE_ACTIVE_OUTBREAK_NOT_ALLOWED": {
       "translation": "Surto ativo não permitido"
     },
+    "LNG_API_ERROR_CODE_ADDRESS_DELETION_NOT_ALLOWED": {
+      "translation": "Endereços já salvos não podem ser excluídos nem ficar em branco, porque este surto está configurado para impedir a exclusão de endereços."
+    },
     "LNG_API_ERROR_CODE_ADDRESS_MULTIPLE_USUAL_PLACE_OF_RESIDENCE": {
       "translation": "Vários endereços foram definidos como Endereço atual. Apenas um endereço deve ser definido como Endereço atual."
     },
@@ -225,6 +228,9 @@
     },
     "LNG_API_ERROR_CODE_DISABLED_CAPTCHA": {
       "translation": "Captcha desabilitado"
+    },
+    "LNG_API_ERROR_CODE_DOCUMENT_DELETION_NOT_ALLOWED": {
+      "translation": "Documentos já salvos não podem ser excluídos nem ficar em branco, porque este surto está configurado para impedir a exclusão de vacinas e documentos."
     },
     "LNG_API_ERROR_CODE_DUPLICATE_VISUAL_ID": {
       "translation": "ID duplicado"
@@ -342,6 +348,9 @@
     },
     "LNG_API_ERROR_CODE_UPSTREAM_SERVER_SYNC_IN_PROGRESS": {
       "translation": "Apenas uma ação de sincronização pode estar em progresso por vez"
+    },
+    "LNG_API_ERROR_CODE_VACCINE_DELETION_NOT_ALLOWED": {
+      "translation": "Vacinas já salvas não podem ser excluídas nem ficar em branco, porque este surto está configurado para impedir a exclusão de vacinas e documentos."
     },
     "LNG_APP_PAGE_AVAILABLE_ENTITIES_FOR_ADD_EXPOSURE": {
       "translation": "Entidades disponíveis"
@@ -6144,6 +6153,12 @@
     },
     "LNG_OUTBREAK_FIELD_LABEL_PREVENT_ADDRESS_DELETION_DESCRIPTION": {
       "translation": "Quando ativado, o botão de excluir fica indisponível nos blocos de endereço de casos, contatos e contatos de contatos"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_PREVENT_VACCINE_DOCUMENT_DELETION": {
+      "translation": "Impedir a exclusão de vacinas e documentos"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_PREVENT_VACCINE_DOCUMENT_DELETION_DESCRIPTION": {
+      "translation": "Quando ativado, as vacinas e os documentos já salvos de casos, contatos e contatos de contatos não podem ser excluídos"
     },
     "LNG_OUTBREAK_FIELD_LABEL_QUESTIONNAIRES": {
       "translation": "Questionários"

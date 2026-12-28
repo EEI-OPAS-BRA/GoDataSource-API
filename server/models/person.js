@@ -8,6 +8,7 @@ const _ = require('lodash');
 const personConstants = require('../../components/baseModelOptions/person').constants;
 const addressConstants = require('../../components/baseModelOptions/address').constants;
 const localizationHelper = require('../../components/localizationHelper');
+const deletionLock = require('../../components/deletionLock');
 
 module.exports = function (Person) {
 
@@ -388,6 +389,13 @@ module.exports = function (Person) {
   /**
    * Before save hooks
    */
+  // must be the first one, since it can change the lists used by the next ones
+  Person.observe('before save', function (context, next) {
+    deletionLock
+      .checkUpdate(context, (outbreakId) => app.models.outbreak.findById(outbreakId))
+      .then(() => next(), next);
+  });
+
   Person.observe('before save', function (context, next) {
     // normalize geo-points
     normalizeGeolocationCoordinates(context);

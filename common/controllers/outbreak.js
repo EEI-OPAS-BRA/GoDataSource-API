@@ -11,6 +11,7 @@ const Uuid = require('uuid');
 const templateParser = require('./../../components/templateParser');
 const fork = require('child_process').fork;
 const Platform = require('../../components/platform');
+const deletionLock = require('../../components/deletionLock');
 
 module.exports = function (Outbreak) {
 
@@ -2487,6 +2488,7 @@ module.exports = function (Outbreak) {
     // friendly person type value
     const modelType = appModels.person.typeToModelMap[data.type];
 
+    const self = this;
     const outbreakId = this.id;
 
     /**
@@ -2555,6 +2557,12 @@ module.exports = function (Outbreak) {
         }))
       )
       .then((models) => {
+        // the outbreak can forbid deleting addresses, documents and vaccines
+        const deletionLockError = deletionLock.getMergeError(self, models, data.model);
+        if (deletionLockError) {
+          return callback(deletionLockError);
+        }
+
         // generate a unique id for the new instance to be created
         let winnerId = Uuid.v4();
 

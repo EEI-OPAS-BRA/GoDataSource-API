@@ -210,9 +210,6 @@ npm run init-database
 
 Leva alguns minutos. Avisos (warnings) podem aparecer e não interferem na instalação.
 
-O `init-database` já aplica todas as migrations, então não é preciso executar o `npm run migrate-database` numa
-instalação nova. Ele é obrigatório ao [atualizar a versão](atualizacao.md).
-
 ### 1.6. Inicie o Go.Data
 
 ```bash
@@ -340,8 +337,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-No primeiro início, o banco de dados é criado sozinho, já com todas as migrations, o que leva alguns minutos. Espere a
-linha `starting Go.Data 2026.10.1` e saia do log com CTRL+C. Siga para o primeiro acesso.
+No primeiro início, o banco de dados é criado sozinho, o que leva alguns minutos. Espere a linha
+`starting Go.Data 2026.10.1` e saia do log com CTRL+C. Siga para o primeiro acesso.
 
 ## 3. Primeiro acesso
 
@@ -407,7 +404,5 @@ pm2 restart godata
 - **O Go.Data não abre no Docker:** veja o motivo com `docker compose logs godata`. Se a primeira criação
   do banco foi interrompida, recomece: na pasta `/opt/godata`, execute `docker compose down`,
   `sudo mv data data-antiga` e `docker compose up -d`.
-- **`Configured backup location ... is not OK`:** a pasta dos backups automáticos não existe neste servidor. É comum
-  depois de trocar de VM. Siga a [pós-instalação](pos-instalacao.md#32-backups-pela-tela-do-sistema).
 - **`invalid JSON`:** há um erro de aspas ou vírgula no arquivo indicado. A mensagem mostra a linha e a coluna.
 - **`permission denied` num comando `docker`:** saia do servidor e entre de novo, para o grupo `docker` valer.

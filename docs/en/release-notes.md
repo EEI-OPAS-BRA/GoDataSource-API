@@ -31,8 +31,7 @@ Patch version for the spreadsheet import. The interface does not change.
 ### Installation and compatibility
 
 - To upgrade from 2026.10.0, follow the version change in the [upgrade manual](upgrade.md).
-- The manuals stress `npm run migrate-database` on upgrades and cover the review of the automatic backup folder after a
-  server change.
+- The manuals stress `npm run migrate-database` on upgrades.
 
 ## 2026.10.0 (WHO base 2.51.0)
 

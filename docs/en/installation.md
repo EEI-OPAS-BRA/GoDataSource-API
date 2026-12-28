@@ -214,9 +214,6 @@ npm run init-database
 
 It takes a few minutes. Warnings may appear and do not affect the installation.
 
-`init-database` already applies all the migrations, so there is no need to run `npm run migrate-database` on a new
-installation. It is required when [upgrading the version](upgrade.md).
-
 ### 1.6. Start Go.Data
 
 ```bash
@@ -345,8 +342,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-On the first start, the database is created automatically, with all the migrations, which takes a few minutes. Wait for
-the line `starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
+On the first start, the database is created automatically, which takes a few minutes. Wait for the line
+`starting Go.Data 2026.10.1` and leave the log with CTRL+C. Go to the first access.
 
 ## 3. First access
 
@@ -413,8 +410,6 @@ pm2 restart godata
 - **Go.Data does not open on Docker:** see the reason with `docker compose logs godata`. If the first creation
   of the database was interrupted, start over: in the `/opt/godata` folder, run `docker compose down`,
   `sudo mv data data-old` and `docker compose up -d`.
-- **`Configured backup location ... is not OK`:** the folder of the automatic backups does not exist on this server. It is
-  common after changing VMs. Follow the [post-installation](post-installation.md#32-backups-from-the-system-screen).
 - **`invalid JSON`:** there is a wrong quote or comma in the file shown. The message has the line and the column.
 - **`permission denied` on a `docker` command:** log out of the server and log in again, so that the `docker` group
   applies.

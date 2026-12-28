@@ -32,8 +32,7 @@ Versão de correção da importação de planilhas. A tela não muda.
 ### Instalação e compatibilidade
 
 - Para atualizar a partir da 2026.10.0, siga a troca de versão do [manual de atualização](atualizacao.md).
-- Os manuais reforçam o `npm run migrate-database` na atualização e trazem a revisão da pasta dos backups automáticos
-  depois de trocar de servidor.
+- Os manuais reforçam o `npm run migrate-database` na atualização.
 
 ## 2026.10.0 (base OMS 2.51.0)
 

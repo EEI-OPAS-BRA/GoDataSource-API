@@ -27,7 +27,7 @@ The clean installation already uses MongoDB 7.0. If you prefer to upgrade your M
 
 ## Before you start
 
-Read the [release notes](release-notes.md) and always use a stable version, such as `2026.10.0`. Versions with `-rc` in
+Read the [release notes](release-notes.md) and always use a stable version, such as `2026.10.1`. Versions with `-rc` in
 the name are release candidates, for testing, and must not go to production. In the commands, replace what is between
 braces, including the braces, with your values:
 
@@ -138,6 +138,9 @@ In both cases, the end of the restore must show `0 document(s) failed to restore
 
 **On pm2:**
 
+It is extremely important to run `migrate-database` on every upgrade: it is what applies the migrations of the new
+version to the database.
+
 ```bash
 cd /opt/godata/atual
 npm run migrate-database
@@ -149,14 +152,14 @@ It takes a few minutes, and warnings may appear. If it ends without an error, st
 pm2 start {new-process-name}
 ```
 
-**On Docker**, the database is upgraded automatically on start:
+**On Docker**, the migrations are applied automatically on start:
 
 ```bash
 docker compose up -d
 docker compose logs -f --since 1m godata
 ```
 
-Wait for the line `starting Go.Data 2026.10.0` and leave the log with CTRL+C.
+Wait for the line `starting Go.Data 2026.10.1` and leave the log with CTRL+C.
 
 Follow [Final checks](#final-checks). If you used a new server, only then move the system address to it.
 
@@ -279,7 +282,7 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-The database is upgraded automatically, which takes a few minutes. Wait for the line `starting Go.Data 2026.10.0` and
+The migrations are applied automatically, which takes a few minutes. Wait for the line `starting Go.Data 2026.10.1` and
 leave the log with CTRL+C. Then follow [Final checks](#final-checks).
 
 ### 3.3. If you need to go back

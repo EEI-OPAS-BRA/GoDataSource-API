@@ -27,7 +27,7 @@ A instalação limpa já usa o MongoDB 7.0. Se você prefere atualizar o seu Mon
 
 ## Antes de começar
 
-Leia as [notas de versão](notas-de-versao.md) e use sempre uma versão estável, como `2026.10.0`. As versões com `-rc` no
+Leia as [notas de versão](notas-de-versao.md) e use sempre uma versão estável, como `2026.10.1`. As versões com `-rc` no
 nome são candidatas, para teste, e não devem ir para produção. Nos comandos, troque o que está entre chaves, inclusive
 as chaves, pelos seus valores:
 
@@ -136,6 +136,9 @@ Nos dois casos, o fim da restauração deve mostrar `0 document(s) failed to res
 
 **No pm2:**
 
+É extremamente importante executar o `migrate-database` em toda atualização: é ele que aplica as migrations da versão
+nova no banco.
+
 ```bash
 cd /opt/godata/atual
 npm run migrate-database
@@ -147,14 +150,14 @@ Leva alguns minutos, e avisos (warnings) podem aparecer. Se terminar sem erro, i
 pm2 start {nome-do-processo-novo}
 ```
 
-**No Docker**, o banco é atualizado sozinho no início:
+**No Docker**, as migrations são aplicadas sozinhas no início:
 
 ```bash
 docker compose up -d
 docker compose logs -f --since 1m godata
 ```
 
-Espere a linha `starting Go.Data 2026.10.0` e saia do log com CTRL+C.
+Espere a linha `starting Go.Data 2026.10.1` e saia do log com CTRL+C.
 
 Siga a [conferência](#conferência). Se usou um servidor novo, só então passe o endereço do sistema para ele.
 
@@ -276,8 +279,8 @@ docker compose up -d
 docker compose logs -f godata
 ```
 
-O banco é atualizado sozinho, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.0` e saia do log com
-CTRL+C. Depois, siga a [conferência](#conferência).
+As migrations são aplicadas sozinhas, o que leva alguns minutos. Espere a linha `starting Go.Data 2026.10.1` e saia do
+log com CTRL+C. Depois, siga a [conferência](#conferência).
 
 ### 3.3. Se precisar voltar
 

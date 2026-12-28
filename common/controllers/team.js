@@ -41,7 +41,11 @@ module.exports = function (Team) {
     teamScope.checkImport(app, context).then(() => next(), next);
   });
   Team.beforeRemote('findForFilters', (context, modelInstance, next) => {
-    if (!context.args.onlyVisible) {
+    // the complete list requires 'team_list', who can only create users retrieves the teams that can be assigned
+    const permissions = _.get(context, 'req.authData.user.permissionsList', []);
+    const canList = permissions.includes('team_list') ||
+      permissions.includes(app.models.role.permissionGroupMap['team_list'].groupAllId);
+    if (canList && !context.args.onlyVisible) {
       return next();
     }
     teamScope.restrictQuery(app, context, 'team').then(() => next(), next);

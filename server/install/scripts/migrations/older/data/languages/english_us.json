@@ -5046,6 +5046,24 @@
           "unauthenticated"
         ]
       },
+      "LNG_API_ERROR_CODE_CURRENT_USER_WITHOUT_TEAM": {
+        "translation": "You need to be in a team to see or change teams and users. Ask an administrator to add you to one.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_USER_TEAM_REQUIRED": {
+        "translation": "Select at least one team for the user. The active outbreak requires a team when creating a user.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_USER_TEAMS_NOT_ALLOWED": {
+        "translation": "You can only choose teams that exist and that you can already see. The user was not created.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
       "LNG_API_ERROR_CODE_UNKNOWN_ERROR": {
         "translation": "This action triggered an error.  Details are available in the Go.Data log files, please contact an administrator for help.",
         "modules": [
@@ -5631,6 +5649,12 @@
       },
       "LNG_OUTBREAK_FIELD_LABEL_APPLY_GEOGRAPHIC_RESTRICTIONS_DESCRIPTION": {
         "translation": ""
+      },
+      "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+        "translation": "Require a team when creating a user"
+      },
+      "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+        "translation": "Anyone creating or importing users while this is their active outbreak must choose at least one team for each new user. Existing users don't change."
       },
       "LNG_OUTBREAK_FIELD_LABEL_ALLOW_CROSS_LOCATION_CREATION": {
         "translation": "Allow creating contacts in other locations"
@@ -11593,6 +11617,9 @@
       "LNG_USER_FIELD_LABEL_TEAMS": {
         "translation": "Teams"
       },
+      "LNG_USER_FIELD_LABEL_TEAMS_DESCRIPTION": {
+        "translation": "Teams that the user will be part of. When the active outbreak applies geographic restrictions, a user without a team doesn't see any teams or users."
+      },
       "LNG_USER_FIELD_LABEL_DONT_CACHE_FILTERS": {
         "translation": "Don't use cached filters"
       },
@@ -12283,6 +12310,12 @@
       },
       "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_APPLY_GEOGRAPHIC_RESTRICTIONS_DESCRIPTION": {
         "translation": ""
+      },
+      "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+        "translation": "Require a team when creating a user"
+      },
+      "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+        "translation": "Anyone creating or importing users while this is their active outbreak must choose at least one team for each new user. Existing users don't change."
       },
       "LNG_OUTBREAK_TEMPLATE_FIELD_IS_CONTACT_OF_CONTACT_ACTIVE": {
         "translation": "Allow registration of contacts of contacts?"

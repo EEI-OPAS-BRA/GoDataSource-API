@@ -3,6 +3,7 @@
 const app = require('../../server/server');
 const WorkerRunner = require('./../../components/workerRunner');
 const importableFileHelpers = require('./../../components/importableFile');
+const teamScope = require('./../../components/teamScope');
 
 /**
  * Get a list of model names associated with passed model name
@@ -63,7 +64,14 @@ module.exports = function (ImportableFile) {
       // get user information from request options
       const contextUser = app.utils.remote.getUserFromOptions(options);
 
-      return Promise.resolve()
+      // only teams that the user can access are offered as options
+      const foreignKeyFieldsMap = {};
+      return Promise
+        .all(getModelNamesFor(modelName).filter((name) => app.models[name]).map((name) => teamScope
+          .restrictForeignKeyFields(app, contextUser, app.models[name].foreignKeyFields)
+          .then((fields) => {
+            foreignKeyFieldsMap[name] = fields;
+          })))
         .then(() => {
           if (outbreakId) {
             return app.models.outbreak
@@ -125,7 +133,7 @@ module.exports = function (ImportableFile) {
                   importableProperties,
                   referenceDataFieldsToCategoryMap: app.models[modelName].referenceDataFieldsToCategoryMap,
                   extendedForm: app.models[modelName].extendedForm,
-                  foreignKeyFields: app.models[modelName].foreignKeyFields
+                  foreignKeyFields: foreignKeyFieldsMap[modelName]
                 };
 
                 return acc;

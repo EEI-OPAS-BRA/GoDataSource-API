@@ -37,6 +37,15 @@ module.exports = function (Team) {
       teamScope.checkRecord(app, context, 'team').then(() => next(), next);
     });
   });
+  Team.beforeRemote('importImportableTeamsFileUsingMap', (context, modelInstance, next) => {
+    teamScope.checkImport(app, context).then(() => next(), next);
+  });
+  Team.beforeRemote('findForFilters', (context, modelInstance, next) => {
+    if (!context.args.onlyVisible) {
+      return next();
+    }
+    teamScope.restrictQuery(app, context, 'team').then(() => next(), next);
+  });
   Team.observe('before save', (context, next) => {
     teamScope.checkTeamSave(app, context).then(() => next(), next);
   });
@@ -89,8 +98,11 @@ module.exports = function (Team) {
 
   /**
    * Find for filters
+   * @param where
+   * @param onlyVisible Handled before the request, by limiting "where"
+   * @param callback
    */
-  Team.findForFilters = function (where, callback) {
+  Team.findForFilters = function (where, onlyVisible, callback) {
     app.models.team
       .find({
         where: where || {},

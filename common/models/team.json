@@ -61,6 +61,12 @@
     },
     {
       "principalType": "ROLE",
+      "principalId": "user_create",
+      "permission": "ALLOW",
+      "property": "findForFilters"
+    },
+    {
+      "principalType": "ROLE",
       "principalId": "team_view",
       "permission": "ALLOW",
       "property": "findById"
@@ -134,6 +140,11 @@
           "arg": "where",
           "type": "object",
           "description": "Criteria to match model instances"
+        },
+        {
+          "arg": "onlyVisible",
+          "type": "boolean",
+          "description": "Return only the teams that the current user can access. Default: false"
         }
       ],
       "returns": [

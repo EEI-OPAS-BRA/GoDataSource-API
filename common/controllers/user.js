@@ -47,8 +47,14 @@ module.exports = function (User) {
       teamScope.checkRecord(app, context, 'user').then(() => next(), next);
     });
   });
+  User.beforeRemote('importImportableUsersFileUsingMap', (context, modelInstance, next) => {
+    teamScope.checkImport(app, context).then(() => next(), next);
+  });
   User.observe('before save', (context, next) => {
     teamScope.checkUserSave(app, context).then(() => next(), next);
+  });
+  User.observe('after save', (context, next) => {
+    teamScope.addUserToTeams(app, context).then(() => next(), next);
   });
 
   User.afterRemote('setPassword', (ctx, modelInstance, next) => {
@@ -974,7 +980,8 @@ module.exports = function (User) {
         modelName: app.models.user.modelName,
         scopeQuery: app.models.user.definition.settings.scope,
         arrayProps: app.models.user.arrayProps,
-        fieldLabelsMap: app.models.user.fieldLabelsMap,
+        // the teams are received only when a user is created
+        fieldLabelsMap: _.omit(app.models.user.fieldLabelsMap, 'teamIds'),
         exportFieldsOrder: app.models.user.exportFieldsOrder,
 
         // fields that we need to bring from db, but we might not include in the export (you can still include it since we need it on import)

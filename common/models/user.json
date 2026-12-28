@@ -40,6 +40,12 @@
         "string"
       ]
     },
+    "teamIds": {
+      "description": "Teams that a new user is added to. Used only on create, the members are kept in the team",
+      "type": [
+        "string"
+      ]
+    },
     "activeOutbreakId": {
       "type": "string"
     },

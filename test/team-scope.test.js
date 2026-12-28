@@ -32,41 +32,50 @@ const USERS = [
   { id: 'free-user' },
   { id: 'teamless-user' },
   { id: 'exempt-user', disregardGeographicRestrictions: true },
+  { id: 'teamless-admin', roleIds: ['ROLE_SYSTEM_ADMINISTRATOR'] },
+  { id: 'created-by-teamless', createdBy: 'teamless-user' },
   { id: 'created-by-city', createdBy: 'city-user' },
   { id: 'created-by-other', createdBy: 'state-user' }
 ];
 
-async function setup({ applyGeographicRestrictions = true, extraTeams = [] } = {}) {
+async function setup({ applyGeographicRestrictions = true, requireTeamOnUserCreation = false, extraTeams = [] } = {}) {
   const dataSource = new DataSource('memory');
   const id = { type: 'string', id: true, generated: false };
-  const Outbreak = dataSource.define('outbreak', { id, applyGeographicRestrictions: 'boolean' });
+  const Outbreak = dataSource.define('outbreak', { id, applyGeographicRestrictions: 'boolean', requireTeamOnUserCreation: 'boolean' });
   const Team = dataSource.define('team', { id, userIds: ['string'], locationIds: ['string'], deleted: 'boolean' });
-  const User = dataSource.define('user', { id, createdBy: 'string', disregardGeographicRestrictions: 'boolean' });
-  await Outbreak.create({ id: 'outbreak', applyGeographicRestrictions });
+  const User = dataSource.define('user', {
+    id,
+    email: 'string',
+    createdBy: 'string',
+    disregardGeographicRestrictions: 'boolean',
+    roleIds: ['string'],
+    teamIds: ['string']
+  });
+  User.validatesUniquenessOf('email', { allowNull: true });
+  await Outbreak.create({ id: 'outbreak', applyGeographicRestrictions, requireTeamOnUserCreation });
   await Team.create(TEAMS.concat(extraTeams));
   await User.create(USERS);
 
   Team.rawFind = async () => (await Team.find()).map((team) => team.toObject());
   User.helpers = {
-    // same rules as the real model
-    getUserAllowedLocationsIds: async ({ req, instance }) => {
-      const user = req.authData.user;
-      const teams = (await Team.find()).filter((team) => team.userIds.includes(user.id));
-      if (
-        user.disregardGeographicRestrictions ||
-        !instance.applyGeographicRestrictions ||
-        !teams.length ||
-        teams.some((team) => !team.locationIds.length)
-      ) {
-        return undefined;
+    // same rule as the real model
+    applyGeographicRestrictions: (user, outbreak) => user.disregardGeographicRestrictions ?
+      false :
+      outbreak.applyGeographicRestrictions
+  };
+  const Location = {
+    cache: {
+      getSublocationsIds: async (locationIds) => {
+        assert.ok(locationIds.length, 'the real method refuses an empty list');
+        return locationIds.flatMap((locationId) => SUB_LOCATIONS[locationId]);
       }
-      return teams.flatMap((team) => [...team.locationIds]).flatMap((locationId) => SUB_LOCATIONS[locationId]);
     }
   };
 
-  const app = { models: { outbreak: Outbreak, team: Team, user: User } };
+  const app = { models: { outbreak: Outbreak, team: Team, user: User, location: Location } };
   Team.observe('before save', (context) => teamScope.checkTeamSave(app, context));
   User.observe('before save', (context) => teamScope.checkUserSave(app, context));
+  User.observe('after save', (context) => teamScope.addUserToTeams(app, context));
 
   const requestOf = (userId, activeOutbreakId = 'outbreak') => ({
     authData: {
@@ -88,6 +97,9 @@ async function setup({ applyGeographicRestrictions = true, extraTeams = [] } = {
     User,
     query,
     list,
+    importOptions: (userId, fields) => teamScope.restrictForeignKeyFields(app, requestOf(userId).authData.user, fields),
+    startImport: (userId) => teamScope.checkImport(app, { req: requestOf(userId) }),
+    membersOf: async (teamId) => [...(await Team.findById(teamId)).userIds],
     open: (modelName, id, userId) => teamScope.checkRecord(app, { args: { id }, req: requestOf(userId) }, modelName),
     as: (userId, options) => Object.assign({ remotingContext: { req: requestOf(userId) } }, options)
   };
@@ -117,17 +129,16 @@ test('a created user follows the team after being added to one', async () => {
 
 test('nothing changes when the restriction does not apply', async () => {
   const { list, open, as, Team } = await setup();
-  for (const userId of ['exempt-user', 'teamless-user', 'free-user']) {
-    assert.deepEqual(await list('team', userId), ALL_TEAMS);
-    assert.deepEqual(await list('user', userId), ALL_USERS);
-    await open('team', 'team-city2', userId);
-  }
+  assert.deepEqual(await list('team', 'exempt-user'), ALL_TEAMS);
+  assert.deepEqual(await list('user', 'exempt-user'), ALL_USERS);
+  await open('team', 'team-city2', 'exempt-user');
   assert.deepEqual(await list('team', 'city-user', null), ALL_TEAMS);
   await (await Team.findById('team-city2')).updateAttributes({ locationIds: [] }, as('exempt-user'));
 
   const unrestricted = await setup({ applyGeographicRestrictions: false });
   assert.deepEqual(await unrestricted.list('team', 'city-user'), ALL_TEAMS);
   assert.deepEqual(await unrestricted.list('user', 'city-user'), ALL_USERS);
+  assert.deepEqual(await unrestricted.list('user', 'teamless-user'), ALL_USERS);
 });
 
 test('count and export keep the received conditions and flags', async () => {
@@ -203,4 +214,159 @@ test('syncs and system updates are not restricted', async () => {
   const { Team, User, as } = await setup();
   await (await Team.findById('team-city2')).updateAttributes({ locationIds: ['state'] }, as('city-user', { _sync: true }));
   await (await User.findById('city2-user')).updateAttributes({ loginRetriesCount: 0 });
+});
+
+const NO_TEAM = { code: 'CURRENT_USER_WITHOUT_TEAM', statusCode: 403 };
+
+test('a user without a team sees no teams and no users', async () => {
+  const { list, query, Team, User } = await setup();
+  assert.deepEqual(await list('team', 'teamless-user'), []);
+  assert.deepEqual(await list('user', 'teamless-user'), []);
+  for (const [modelName, Model] of [['team', Team], ['user', User]]) {
+    assert.equal(await Model.count((await query(modelName, 'count', {}, 'teamless-user')).where), 0);
+  }
+});
+
+test('a user without a team reaches only the own record', async () => {
+  const { Team, User, open, as, startImport } = await setup();
+  const options = as('teamless-user');
+  await open('user', 'teamless-user', 'teamless-user');
+  await (await User.findById('teamless-user')).updateAttributes({ firstName: 'x' }, options);
+  for (const [modelName, id] of [['team', 'team-city'], ['user', 'city-user'], ['user', 'created-by-teamless']]) {
+    await assert.rejects(open(modelName, id, 'teamless-user'), NO_TEAM);
+  }
+  await assert.rejects(startImport('teamless-user'), NO_TEAM);
+  await assert.rejects((await Team.findById('team-city')).updateAttributes({ name: 'x' }, options), NO_TEAM);
+  await assert.rejects((await Team.findById('team-city')).updateAttributes({ deleted: true }, options), NO_TEAM);
+  await assert.rejects((await User.findById('city-user')).updateAttributes({ firstName: 'x' }, options), NO_TEAM);
+  await assert.rejects(Team.create({ id: 'new-team', userIds: ['teamless-user'], locationIds: ['city'] }, options), NO_TEAM);
+  await assert.rejects(User.create({ id: 'new-user' }, options), NO_TEAM);
+  await assert.rejects(User.create({ id: 'new-user', teamIds: ['team-city'] }, options), NO_TEAM);
+  assert.equal(await User.count({ id: 'new-user' }), 0);
+  await startImport('city-user');
+  await startImport('exempt-user');
+});
+
+test('the access follows the user in and out of a team', async () => {
+  const { Team, list } = await setup();
+  const team = await Team.findById('team-city-empty');
+  await team.updateAttributes({ userIds: ['teamless-user'] });
+  assert.deepEqual(await list('team', 'teamless-user'), ['team-city', 'team-city-b', 'team-city-empty']);
+  await team.updateAttributes({ userIds: [] });
+  assert.deepEqual(await list('team', 'teamless-user'), []);
+});
+
+test('a system administrator without a team still sees everything, and in a team follows the team', async () => {
+  const { Team, User, list, open, as, startImport } = await setup();
+  assert.deepEqual(await list('team', 'teamless-admin'), ALL_TEAMS);
+  assert.deepEqual(await list('user', 'teamless-admin'), ALL_USERS);
+  await open('team', 'team-city2', 'teamless-admin');
+  await startImport('teamless-admin');
+  await User.create({ id: 'new-user' }, as('teamless-admin'));
+  await (await Team.findById('team-city')).updateAttributes({ userIds: ['teamless-user', 'teamless-admin'] }, as('teamless-admin'));
+  assert.deepEqual(await list('team', 'teamless-admin'), ['team-city', 'team-city-b', 'team-city-empty']);
+});
+
+test('a team without locations gives access only to the team and its members', async () => {
+  const { Team, list, as } = await setup({
+    extraTeams: [
+      { id: 'team-no-location-2', userIds: ['free-user', 'city2-user'], locationIds: null },
+      { id: 'team-no-location-other', userIds: ['colleague'], locationIds: [] }
+    ]
+  });
+  assert.deepEqual(await list('team', 'free-user'), ['team-no-location', 'team-no-location-2']);
+  assert.deepEqual(await list('user', 'free-user'), ['city2-user', 'free-user']);
+  assert.deepEqual(await list('team', 'city2-user'), ['team-city2', 'team-no-location-2']);
+
+  const team = await Team.findById('team-no-location');
+  await team.updateAttributes({ name: 'x', locationIds: [] }, as('free-user'));
+  await assert.rejects(team.updateAttributes({ locationIds: ['state'] }, as('free-user')), { code: 'TEAM_LOCATIONS_OUTSIDE_USER_AREA' });
+  await assert.rejects(Team.create({ id: 'new-team', userIds: [], locationIds: ['city'] }, as('free-user')), { code: 'TEAM_LOCATIONS_OUTSIDE_USER_AREA' });
+});
+
+test('a new user is added to the chosen teams', async () => {
+  const { User, list, membersOf, as } = await setup();
+  await User.create({ id: 'new-user', createdBy: 'state-user', teamIds: ['team-city', 'team-city2', 'team-city'] }, as('state-user'));
+  assert.deepEqual(await membersOf('team-city'), ['city-user', 'colleague', 'new-user']);
+  assert.deepEqual(await membersOf('team-city2'), ['city2-user', 'both-user', 'new-user']);
+  assert.equal((await User.findById('new-user')).toObject().teamIds, undefined);
+  assert.ok((await list('user', 'city-user')).includes('new-user'));
+
+  await User.create({ id: 'free-choice', teamIds: ['team-no-location'] }, as('exempt-user'));
+  assert.deepEqual(await membersOf('team-no-location'), ['free-user', 'free-choice']);
+  await User.create({ id: 'no-choice', teamIds: [] }, as('city-user'));
+});
+
+test('users created at the same time are all added to the team', async () => {
+  const { User, membersOf, as } = await setup();
+  const ids = ['new-1', 'new-2', 'new-3', 'new-4'];
+  await Promise.all(ids.map((id) => User.create({ id, createdBy: 'city-user', teamIds: ['team-city'] }, as('city-user'))));
+  assert.deepEqual((await membersOf('team-city')).sort(), ['city-user', 'colleague', ...ids]);
+});
+
+test('an invalid team or user does not leave a user or a member behind', async () => {
+  const { Team, User, membersOf, as } = await setup();
+  const denied = { code: 'USER_TEAMS_NOT_ALLOWED', statusCode: 403 };
+  for (const [userId, teamIds] of [
+    ['city-user', ['team-city2']],
+    ['city-user', ['team-city', 'team-state']],
+    ['city-user', ['team-city', 'missing']],
+    ['exempt-user', ['missing']],
+    ['exempt-user', [{ neq: null }]]
+  ]) {
+    await assert.rejects(User.create({ id: 'new-user', teamIds }, as(userId)), denied);
+  }
+  assert.equal(await User.count({ id: 'new-user' }), 0);
+
+  await User.create({ id: 'first', email: 'a@a.com' });
+  await assert.rejects(User.create({ id: 'second', email: 'a@a.com', teamIds: ['team-city'] }, as('city-user')), { name: 'ValidationError' });
+  assert.deepEqual(await membersOf('team-city'), ['city-user', 'colleague']);
+
+  // the second team fails while it is being saved
+  Team.observe('before save', async (context) => {
+    if (context.currentInstance && context.currentInstance.id === 'team-city2' && context.data.userIds.includes('new-user')) {
+      throw new Error('save failed');
+    }
+  });
+  await assert.rejects(User.create({ id: 'new-user', createdBy: 'state-user', teamIds: ['team-city', 'team-city2'] }, as('state-user')), /save failed/);
+  assert.equal(await User.count({ id: 'new-user' }), 0);
+  assert.deepEqual(await membersOf('team-city'), ['city-user', 'colleague']);
+});
+
+test('the active outbreak can require a team for new users', async () => {
+  for (const applyGeographicRestrictions of [true, false]) {
+    const { User, membersOf, as } = await setup({ applyGeographicRestrictions, requireTeamOnUserCreation: true });
+    const required = { code: 'USER_TEAM_REQUIRED', statusCode: 422 };
+    for (const userId of ['city-user', 'exempt-user', 'teamless-admin']) {
+      for (const teamIds of [undefined, null, [], ['']]) {
+        await assert.rejects(User.create({ id: 'new-user', teamIds }, as(userId)), required);
+      }
+    }
+    await User.create({ id: 'new-user', createdBy: 'city-user', teamIds: ['team-city'] }, as('city-user'));
+    assert.deepEqual(await membersOf('team-city'), ['city-user', 'colleague', 'new-user']);
+
+    // only applies to new users, and never to syncs or to the system
+    await (await User.findById('created-by-city')).updateAttributes({ firstName: 'x' }, as('city-user'));
+    await User.create({ id: 'synced' }, as('city-user', { _sync: true }));
+    await User.create({ id: 'system' });
+  }
+});
+
+test('an update never changes or stores the teams of the user', async () => {
+  const { User, membersOf, as } = await setup();
+  await (await User.findById('colleague')).updateAttributes({ firstName: 'x', teamIds: ['team-city-empty'] }, as('city-user'));
+  assert.equal((await User.findById('colleague')).toObject().teamIds, undefined);
+  assert.deepEqual(await membersOf('team-city-empty'), []);
+});
+
+test('an import offers only the teams that the user can reach', async () => {
+  const { importOptions, Team } = await setup();
+  const fields = { activeOutbreakId: { modelName: 'outbreak' }, 'teamIds[]': { modelName: 'team', labelProperty: 'name' } };
+  const restricted = await importOptions('city-user', fields);
+  assert.deepEqual(restricted.activeOutbreakId, { modelName: 'outbreak' });
+  assert.equal(restricted['teamIds[]'].labelProperty, 'name');
+  assert.equal(await Team.count(restricted['teamIds[]'].filter), 3);
+  assert.equal(await Team.count((await importOptions('teamless-user', fields))['teamIds[]'].filter), 0);
+  assert.deepEqual(await importOptions('exempt-user', fields), fields);
+  assert.equal(await importOptions('city-user', undefined), undefined);
 });

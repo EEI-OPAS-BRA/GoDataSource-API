@@ -55,7 +55,100 @@
       "principalId": "$authenticated",
       "permission": "ALLOW",
       "property": "count"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "$authenticated",
+      "permission": "ALLOW",
+      "property": "cnesEstablishments"
+    },
+    {
+      "principalType": "ROLE",
+      "principalId": "$authenticated",
+      "permission": "ALLOW",
+      "property": "cnesSearch"
     }
   ],
-  "methods": {}
+  "methods": {
+    "cnesEstablishments": {
+      "accepts": [
+        {
+          "arg": "codes",
+          "type": "string",
+          "required": true,
+          "description": "CNES codes separated by comma"
+        },
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "response",
+          "type": "object",
+          "root": true,
+          "description": "Dictionary columns & rows ( ID_UNIDADE, Unidade notificadora ... ), codes not found & codes that couldn't be retrieved"
+        }
+      ],
+      "description": "Retrieve health establishments from CNES ( Ministério da Saúde open data api )",
+      "http": {
+        "verb": "get",
+        "path": "/cnes-establishments"
+      }
+    },
+    "cnesSearch": {
+      "accepts": [
+        {
+          "arg": "municipality",
+          "type": "string",
+          "description": "Municipality IBGE code ( 6 or 7 digits, e.g. from the postal code )"
+        },
+        {
+          "arg": "q",
+          "type": "string",
+          "description": "CNES code, name or address"
+        },
+        {
+          "arg": "lat",
+          "type": "number",
+          "description": "Person latitude ( sort by distance / municipality when not provided )"
+        },
+        {
+          "arg": "lng",
+          "type": "number",
+          "description": "Person longitude"
+        },
+        {
+          "arg": "neighborhood",
+          "type": "string",
+          "description": "Person neighborhood ( units of the neighborhood first )"
+        },
+        {
+          "arg": "limit",
+          "type": "number",
+          "description": "Maximum number of units ( default 30, maximum 100 )"
+        },
+        {
+          "arg": "options",
+          "type": "object",
+          "http": "optionsFromRequest"
+        }
+      ],
+      "returns": [
+        {
+          "arg": "response",
+          "type": "object",
+          "root": true,
+          "description": "Municipality, units ( cnes, name, address, neighborhood, postalCode, phone, lat, lng, distance ) & total"
+        }
+      ],
+      "description": "Search health units in CNES ( unit responsible for the follow-up of a person )",
+      "http": {
+        "verb": "get",
+        "path": "/cnes-search"
+      }
+    }
+  }
 }

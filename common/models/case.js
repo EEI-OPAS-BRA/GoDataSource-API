@@ -332,6 +332,8 @@ module.exports = function (Case) {
         'addresses[].numero',
         'addresses[].complemento',
         'addresses[].bairro',
+        'addresses[].healthUnitCnes',
+        'addresses[].healthUnitName',
         'addresses[].postalCode',
         'addresses[].locationId',
         'addresses[].geoLocation',

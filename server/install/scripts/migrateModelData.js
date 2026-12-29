@@ -900,6 +900,15 @@ const migrationVersions = [{
     }]
   }]
 }, {
+  version: '2.58.16',
+  scripts: [{
+    fileName: 'languageToken.js',
+    actions: [{
+      name: 'createUpdateLanguageTokens',
+      buildNo: 1
+    }]
+  }]
+}, {
   version: '2.58.20',
   scripts: [{
     fileName: 'languageToken.js',

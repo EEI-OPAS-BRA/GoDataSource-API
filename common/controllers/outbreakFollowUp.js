@@ -385,12 +385,13 @@ module.exports = function (Outbreak) {
         });
     }
 
+    let discardedCasePersonIds;
     buildQuery
       .then(() => {
         // pre-filter using related data (case, contact)
         return app.models.followUp.preFilterForOutbreak(this, filter);
       })
-      .then(function (filter) {
+      .then((filter) => {
         // replace nested geo points filters
         filter.where = app.utils.remote.convertNestedGeoPointsFilterToMongo(
           app.models.followUp,
@@ -400,9 +401,14 @@ module.exports = function (Outbreak) {
           true
         );
 
-        // add geographical restriction to filter if needed
         return app.models.followUp
-          .addGeographicalRestrictions(options.remotingContext, filter.where)
+          .addDiscardedCaseCondition(this.id, filter)
+          .then((personIds) => {
+            discardedCasePersonIds = personIds;
+
+            // add geographical restriction to filter if needed
+            return app.models.followUp.addGeographicalRestrictions(options.remotingContext, filter.where);
+          })
           .then(updatedFilter => {
             // update where if needed
             updatedFilter && (filter.where = updatedFilter);
@@ -414,6 +420,10 @@ module.exports = function (Outbreak) {
           });
       })
       .then(function (followUps) {
+        (followUps || []).forEach((followUp) => {
+          followUp.discardedCase = discardedCasePersonIds.has(followUp.personId);
+        });
+
         callback(null, followUps);
       })
       .catch(callback);
@@ -465,7 +475,7 @@ module.exports = function (Outbreak) {
         // pre-filter using related data (case, contact)
         return app.models.followUp.preFilterForOutbreak(this, filter);
       })
-      .then(function (filter) {
+      .then((filter) => {
         // replace nested geo points filters
         filter.where = app.utils.remote.convertNestedGeoPointsFilterToMongo(
           app.models.followUp,
@@ -475,9 +485,10 @@ module.exports = function (Outbreak) {
           true
         );
 
-        // add geographical restriction to filter if needed
         return app.models.followUp
-          .addGeographicalRestrictions(options.remotingContext, filter.where)
+          .addDiscardedCaseCondition(this.id, filter)
+          // add geographical restriction to filter if needed
+          .then(() => app.models.followUp.addGeographicalRestrictions(options.remotingContext, filter.where))
           .then(updatedFilter => {
             // update where if needed
             updatedFilter && (filter.where = updatedFilter);
@@ -739,12 +750,13 @@ module.exports = function (Outbreak) {
       }
     );
 
-    // attach geo restrictions if necessary
     app.models.followUp
-      .addGeographicalRestrictions(
+      .addDiscardedCaseCondition(this.id, filter)
+      // attach geo restrictions if necessary
+      .then(() => app.models.followUp.addGeographicalRestrictions(
         options.remotingContext,
         filter.where
-      )
+      ))
       .then((updatedFilter) => {
         // update casesQuery if needed
         updatedFilter && (filter.where = updatedFilter);

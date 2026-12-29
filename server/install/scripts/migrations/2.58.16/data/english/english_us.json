@@ -1,0 +1,14 @@
+{
+  "id": "english_us",
+  "tokens": {
+    "LNG_FOLLOW_UP_FIELD_LABEL_DISCARDED_CASE": {
+      "translation": "Discarded case"
+    },
+    "LNG_PAGE_LIST_FOLLOW_UPS_DISCARDED_CASE_INFO_LABEL": {
+      "translation": "* Follow-ups of discarded cases, and of contacts linked only to discarded cases, are hidden. Set the Discarded case filter to All to see them."
+    },
+    "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_DISCARDED_CASE_DESCRIPTION": {
+      "translation": "Choose No to leave out the follow-ups of discarded cases and of contacts linked only to discarded cases, All to include them, or Yes to export only them."
+    }
+  }
+}

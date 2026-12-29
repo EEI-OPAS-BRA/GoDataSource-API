@@ -1054,6 +1054,18 @@ module.exports = function (FollowUp) {
       delete filter.where.contact;
     }
 
+    let discardedCasePersonIds;
+    const discardedCaseFollowUpsMode = FollowUp.getDiscardedCaseFollowUpsMode(filter);
+    buildQuery = buildQuery
+      .then((contactIds) => {
+        return FollowUp
+          .getDiscardedCasePersonIds(outbreakId)
+          .then((personIds) => {
+            discardedCasePersonIds = personIds;
+            return contactIds;
+          });
+      });
+
     // add geographical restriction to filter if needed
     buildQuery = buildQuery
       .then((contactIds) => {
@@ -1087,6 +1099,17 @@ module.exports = function (FollowUp) {
                   $in: Array.from(new Set((contactIds || []).map((contactData) => contactData.id)))
                 }
               }]),
+
+              ...(discardedCaseFollowUpsMode === FollowUp.DISCARDED_CASE_FOLLOW_UPS.ONLY ? [{
+                personId: {
+                  $in: discardedCasePersonIds
+                }
+              }] : []),
+              ...(discardedCaseFollowUpsMode === FollowUp.DISCARDED_CASE_FOLLOW_UPS.HIDE && discardedCasePersonIds.length ? [{
+                personId: {
+                  $nin: discardedCasePersonIds
+                }
+              }] : []),
 
               // conditions coming from request
               filter.where
@@ -1221,7 +1244,10 @@ module.exports = function (FollowUp) {
             // replace _id with id, to be consistent
             // & determine locations
             let locationIds = {};
+            const discardedCasePersonIdsSet = new Set(discardedCasePersonIds);
             records.forEach((record) => {
+              record.discardedCase = !!record.contact && discardedCasePersonIdsSet.has(record.contact._id);
+
               if (record.contact) {
                 // replace _id
                 record.contact.id = record.contact._id;
@@ -1293,6 +1319,153 @@ module.exports = function (FollowUp) {
               });
           })
           .catch(callback);
+      });
+  };
+
+  FollowUp.DISCARDED_CASE_FOLLOW_UPS = {
+    HIDE: 'hide',
+    SHOW: 'show',
+    ONLY: 'only'
+  };
+
+  /**
+   * Read filter.flags.discardedCaseFollowUps; anything other than hide or only means show
+   * @param filter
+   * @returns {string}
+   */
+  FollowUp.getDiscardedCaseFollowUpsMode = (filter) => {
+    const mode = _.get(filter, 'flags.discardedCaseFollowUps');
+    return [FollowUp.DISCARDED_CASE_FOLLOW_UPS.HIDE, FollowUp.DISCARDED_CASE_FOLLOW_UPS.ONLY].includes(mode) ?
+      mode :
+      FollowUp.DISCARDED_CASE_FOLLOW_UPS.SHOW;
+  };
+
+  /**
+   * Ids of the people whose follow-ups belong to discarded cases: the discarded cases themselves and the contacts
+   * whose every relationship is with a discarded case
+   * @param outbreakId
+   * @returns {Promise<string[]>}
+   */
+  FollowUp.getDiscardedCasePersonIds = (outbreakId) => {
+    return app.models.person
+      .rawFind({
+        outbreakId: outbreakId,
+        type: helpers.PERSON_TYPE.CASE,
+        classification: {
+          $in: app.models.case.discardedCaseClassifications
+        }
+      }, {
+        projection: {
+          _id: 1
+        }
+      })
+      .then((cases) => {
+        const discardedCaseIds = cases.map((caseRecord) => caseRecord.id);
+        if (!discardedCaseIds.length) {
+          return [];
+        }
+
+        const relationshipsOf = (personIds) => app.models.relationship
+          .rawFind({
+            outbreakId: outbreakId,
+            'persons.id': {
+              $in: personIds
+            }
+          }, {
+            projection: {
+              persons: 1
+            },
+            hint: {
+              'persons.id': 1
+            }
+          });
+
+        return relationshipsOf(discardedCaseIds)
+          .then((relationships) => {
+            const contactIds = new Set();
+            relationships.forEach((relationship) => {
+              (relationship.persons || []).forEach((person) => {
+                if (person.type === helpers.PERSON_TYPE.CONTACT) {
+                  contactIds.add(person.id);
+                }
+              });
+            });
+
+            if (!contactIds.size) {
+              return discardedCaseIds;
+            }
+
+            return relationshipsOf(Array.from(contactIds))
+              .then((contactRelationships) => {
+                const discardedCaseIdsSet = new Set(discardedCaseIds);
+                contactRelationships.forEach((relationship) => {
+                  const persons = relationship.persons || [];
+                  persons.forEach((person) => {
+                    if (!contactIds.has(person.id)) {
+                      return;
+                    }
+
+                    const otherPerson = persons.find((item) => item.id !== person.id);
+                    if (
+                      otherPerson && (
+                        otherPerson.type === 'LNG_REFERENCE_DATA_CATEGORY_PERSON_TYPE_EVENT' || (
+                          otherPerson.type === helpers.PERSON_TYPE.CASE &&
+                          !discardedCaseIdsSet.has(otherPerson.id)
+                        )
+                      )
+                    ) {
+                      contactIds.delete(person.id);
+                    }
+                  });
+                });
+
+                return discardedCaseIds.concat(Array.from(contactIds));
+              });
+          });
+      });
+  };
+
+  /**
+   * Apply filter.flags.discardedCaseFollowUps to filter.where as a condition on personId
+   * @param outbreakId
+   * @param filter
+   * @returns {Promise<Set<string>>} Ids of the people whose follow-ups belong to discarded cases
+   */
+  FollowUp.addDiscardedCaseCondition = (outbreakId, filter) => {
+    const mode = FollowUp.getDiscardedCaseFollowUpsMode(filter);
+    return FollowUp
+      .getDiscardedCasePersonIds(outbreakId)
+      .then((personIds) => {
+        let condition;
+        if (mode === FollowUp.DISCARDED_CASE_FOLLOW_UPS.ONLY) {
+          condition = {
+            personId: {
+              inq: personIds
+            }
+          };
+        } else if (
+          mode === FollowUp.DISCARDED_CASE_FOLLOW_UPS.HIDE &&
+          personIds.length
+        ) {
+          condition = {
+            personId: {
+              nin: personIds
+            }
+          };
+        }
+
+        if (condition) {
+          filter.where = filter.where && Object.keys(filter.where).length ?
+            {
+              and: [
+                filter.where,
+                condition
+              ]
+            } :
+            condition;
+        }
+
+        return new Set(personIds);
       });
   };
 

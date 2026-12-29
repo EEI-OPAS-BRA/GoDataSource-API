@@ -5272,6 +5272,12 @@
       "LNG_ADDRESS_FIELD_LABEL_TYPE_DESCRIPTION": {
         "translation": "The classification of this address (home, work etc.)  At least one record should be set as Current Address."
       },
+      "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SHOW_MAP": {
+        "translation": "Show map"
+      },
+      "LNG_ADDRESS_HEALTH_UNIT_MAP_NOTICE": {
+        "translation": "The map comes from OpenStreetMap. When you open it, the region shown is sent to that service."
+      },
       "LNG_ADDRESS_LABEL_ADD_NEW_ADDRESS": {
         "translation": "Add another address"
       },

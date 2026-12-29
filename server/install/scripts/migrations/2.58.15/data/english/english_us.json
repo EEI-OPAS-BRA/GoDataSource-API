@@ -574,6 +574,12 @@
     "LNG_ADDRESS_HEALTH_UNIT_MAP_EMPTY": {
       "translation": "Fill in the coordinates or search the units to see the map"
     },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SHOW_MAP": {
+      "translation": "Show map"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_NOTICE": {
+      "translation": "The map comes from OpenStreetMap. When you open it, the region shown is sent to that service."
+    },
     "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT_VIEW": {
       "translation": "Residence and follow-up health unit location."
     },

@@ -893,10 +893,10 @@ const migrationVersions = [{
     fileName: 'languageToken.js',
     actions: [{
       name: 'createUpdateLanguageTokens',
-      buildNo: 15
+      buildNo: 16
     }, {
       name: 'createUpdatePortugueseLanguageTokens',
-      buildNo: 15
+      buildNo: 16
     }]
   }]
 }];

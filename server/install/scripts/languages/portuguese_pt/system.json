@@ -4561,6 +4561,12 @@
     "LNG_ADDRESS_HEALTH_UNIT_MAP_EMPTY": {
       "translation": "Informe as coordenadas ou busque as unidades para ver o mapa"
     },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SHOW_MAP": {
+      "translation": "Mostrar mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_NOTICE": {
+      "translation": "O mapa vem do OpenStreetMap. Ao abri-lo, a região mostrada é enviada a esse serviço."
+    },
     "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT_VIEW": {
       "translation": "Localização da residência e da unidade responsável pelo acompanhamento."
     },

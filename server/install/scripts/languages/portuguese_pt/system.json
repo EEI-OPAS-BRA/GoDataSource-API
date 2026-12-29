@@ -220,6 +220,9 @@
     "LNG_API_ERROR_CODE_CLIENT_APPLICATION_SEND_ONLY": {
       "translation": "A chave \"{{clientName}}\" é de outra instância: ela só envia dados e não pode baixar os dados desta instância."
     },
+    "LNG_API_ERROR_CODE_CURRENT_USER_WITHOUT_TEAM": {
+      "translation": "Você precisa estar em uma equipe para ver ou alterar equipes e usuários. Peça a um administrador para incluir você em uma."
+    },
     "LNG_API_ERROR_CODE_DELETE_ACTIVE_OUTBREAK": {
       "translation": "O surto está ativo para pelo menos outro usuário. Não é possível excluir um surto ativo"
     },
@@ -337,6 +340,15 @@
     "LNG_API_ERROR_CODE_REUSING_PASSWORDS_ERROR": {
       "translation": "Reutilizar senhas é proibido"
     },
+    "LNG_API_ERROR_CODE_TEAM_LAST_OF_CURRENT_USER": {
+      "translation": "Esta é a sua única equipe. Você não pode sair dela nem excluí-la."
+    },
+    "LNG_API_ERROR_CODE_TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+      "translation": "A equipe precisa ter pelo menos um local, e todos os locais dela devem estar dentro da área das suas equipes."
+    },
+    "LNG_API_ERROR_CODE_TEAM_USERS_OUTSIDE_USER_AREA": {
+      "translation": "Você só pode adicionar à equipe usuários que já consegue ver: membros das equipes da sua área e usuários criados por você. Para adicionar outras pessoas, peça a um administrador."
+    },
     "LNG_API_ERROR_CODE_UNKNOWN_ERROR": {
       "translation": "Esta ação gerou um erro. Os detalhes estão nos arquivos de log do Go.Data. Entre em contato com um administrador para obter ajuda."
     },
@@ -348,6 +360,12 @@
     },
     "LNG_API_ERROR_CODE_UPSTREAM_SERVER_SYNC_IN_PROGRESS": {
       "translation": "Apenas uma ação de sincronização pode estar em progresso por vez"
+    },
+    "LNG_API_ERROR_CODE_USER_TEAM_REQUIRED": {
+      "translation": "Selecione pelo menos uma equipe para o usuário. O surto ativo exige equipe ao cadastrar usuário."
+    },
+    "LNG_API_ERROR_CODE_USER_TEAMS_NOT_ALLOWED": {
+      "translation": "Você só pode escolher equipes que existem e que já consegue ver. O usuário não foi criado."
     },
     "LNG_API_ERROR_CODE_VACCINE_DELETION_NOT_ALLOWED": {
       "translation": "Vacinas já salvas não podem ser excluídas nem ficar em branco, porque este surto está configurado para impedir a exclusão de vacinas e documentos."
@@ -3391,6 +3409,9 @@
     "LNG_FOLLOW_UP_FIELD_LABEL_DELETED_AT": {
       "translation": "Excluído em"
     },
+    "LNG_FOLLOW_UP_FIELD_LABEL_DISCARDED_CASE": {
+      "translation": "Caso descartado"
+    },
     "LNG_FOLLOW_UP_FIELD_LABEL_EMAIL": {
       "translation": "E-mail"
     },
@@ -4524,6 +4545,114 @@
     },
     "LNG_IMPORT_TREATMENT_BUTTON_USE_SINAN": {
       "translation": "Usar modelo SINAN"
+    },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_CNES": {
+      "translation": "CNES da unidade de acompanhamento"
+    },
+    "LNG_ADDRESS_FIELD_LABEL_HEALTH_UNIT_NAME": {
+      "translation": "Unidade de acompanhamento"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TITLE": {
+      "translation": "Unidade responsável pelo acompanhamento"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION": {
+      "translation": "Usar localização atual"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_MY_LOCATION_DESCRIPTION": {
+      "translation": "Usa a localização deste dispositivo como localização da residência e mostra as unidades mais próximas"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATING": {
+      "translation": "Obtendo a localização atual..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_DENIED": {
+      "translation": "A permissão de localização foi negada no navegador"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_FAILED": {
+      "translation": "Não foi possível obter a localização atual. Tente novamente."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LOCATION_INSECURE": {
+      "translation": "O navegador só libera a localização quando o sistema é acessado por HTTPS"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SELECT_PLACEHOLDER": {
+      "translation": "Selecione a unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_TYPE_TO_SEARCH": {
+      "translation": "Digite o nome, o CNES ou o CEP para buscar"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_ON_MAP": {
+      "translation": "Selecionar no mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SELECT_UNIT": {
+      "translation": "Selecionar unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_CONFIRM_POSITION": {
+      "translation": "Confirme a posição do imóvel no mapa."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_EMPTY": {
+      "translation": "Informe as coordenadas ou busque as unidades para ver o mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_SHOW_MAP": {
+      "translation": "Mostrar mapa"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_NOTICE": {
+      "translation": "O mapa vem do OpenStreetMap. Ao abri-lo, a região mostrada é enviada a esse serviço."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT_VIEW": {
+      "translation": "Localização da residência e da unidade responsável pelo acompanhamento."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCH_PLACEHOLDER": {
+      "translation": "Buscar por nome, CNES ou CEP"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_SEARCHING": {
+      "translation": "Buscando unidades no CNES..."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_RESULTS": {
+      "translation": "{{shown}} de {{total}} unidade(s) encontrada(s)"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NOT_FOUND": {
+      "translation": "Nenhuma unidade encontrada"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MUNICIPALITY_REQUIRED": {
+      "translation": "Informe o CEP do endereço ou as coordenadas da residência para buscar por nome"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_FAILED": {
+      "translation": "Não foi possível consultar o CNES. Tente novamente."
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_DISTANCE": {
+      "translation": "{{distance}} da residência"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_BUTTON_REMOVE": {
+      "translation": "Remover unidade"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_NONE": {
+      "translation": "Nenhuma unidade selecionada"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_TITLE": {
+      "translation": "Localização e unidades de saúde"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_RESIDENCE": {
+      "translation": "Residência"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_LEGEND_UNITS": {
+      "translation": "Unidades de saúde"
+    },
+    "LNG_ADDRESS_HEALTH_UNIT_MAP_HINT": {
+      "translation": "Arraste o marcador para ajustar a localização da residência."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_LOADING": {
+      "translation": "Consultando unidades no CNES..."
+    },
+    "LNG_IMPORT_TREATMENT_CNES_ROWS": {
+      "translation": "{{rows}} unidade(s) obtida(s) do CNES ( dados abertos )"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_NOT_FOUND": {
+      "translation": "{{codes}} código(s) não encontrado(s) no CNES"
+    },
+    "LNG_IMPORT_TREATMENT_CNES_FAILED": {
+      "translation": "CNES indisponível: {{codes}} código(s) não consultado(s)"
+    },
+    "LNG_IMPORT_TREATMENT_BUTTON_RETRY_CNES": {
+      "translation": "Consultar CNES novamente"
     },
     "LNG_IMPORT_TREATMENT_COLUMN_ACTIVE": {
       "translation": "Ativo"
@@ -6166,6 +6295,12 @@
     "LNG_OUTBREAK_FIELD_LABEL_REPORT": {
       "translation": "Relatórios"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+      "translation": "Exigir equipe ao cadastrar usuário"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+      "translation": "Quem cadastrar ou importar usuários com este surto ativo precisa escolher pelo menos uma equipe para cada usuário novo. Os usuários já cadastrados não mudam."
+    },
     "LNG_OUTBREAK_FIELD_LABEL_START_DATE": {
       "translation": "Data inicial"
     },
@@ -6378,6 +6513,12 @@
     },
     "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REPORT": {
       "translation": "Relatórios"
+    },
+    "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+      "translation": "Exigir equipe ao cadastrar usuário"
+    },
+    "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+      "translation": "Quem cadastrar ou importar usuários com este surto ativo precisa escolher pelo menos uma equipe para cada usuário novo. Os usuários já cadastrados não mudam."
     },
     "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_UPDATED_AT": {
       "translation": "Atualizado em"
@@ -10255,6 +10396,9 @@
     "LNG_PAGE_LIST_FOLLOW_UPS_CONTACT_TITLE": {
       "translation": "Ver acompanhamentos"
     },
+    "LNG_PAGE_LIST_FOLLOW_UPS_DISCARDED_CASE_INFO_LABEL": {
+      "translation": "* Os acompanhamentos de casos descartados, e de contatos vinculados apenas a casos descartados, ficam ocultos. Defina o filtro Caso descartado como Todos para vê-los."
+    },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_BUTTON": {
       "translation": "Exportar dados de acompanhamento"
     },
@@ -10266,6 +10410,9 @@
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_CONTACT_OF_CONTACT_BUTTON": {
       "translation": "Contato de contato"
+    },
+    "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_DISCARDED_CASE_DESCRIPTION": {
+      "translation": "Escolha Não para deixar de fora os acompanhamentos de casos descartados e de contatos vinculados apenas a casos descartados, Todos para incluí-los ou Sim para exportar somente eles."
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_GROUP_BY_BUTTON": {
       "translation": "Agrupar por"
@@ -19986,6 +20133,9 @@
     },
     "LNG_USER_FIELD_LABEL_TEAMS": {
       "translation": "Equipes"
+    },
+    "LNG_USER_FIELD_LABEL_TEAMS_DESCRIPTION": {
+      "translation": "Equipes de que o usuário vai fazer parte. Quando o surto ativo aplica restrições geográficas, quem não tem equipe não vê nenhuma equipe nem usuário."
     },
     "LNG_USER_FIELD_LABEL_TELEPHONE_NUMBERS": {
       "translation": "Número de telefone"

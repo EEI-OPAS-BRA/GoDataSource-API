@@ -575,6 +575,11 @@ module.exports = function (User) {
       modelName: 'outbreak',
       collectionName: 'outbreak',
       labelProperty: 'name'
+    },
+    'teamIds[]': {
+      modelName: 'team',
+      collectionName: 'team',
+      labelProperty: 'name'
     }
   };
 
@@ -599,6 +604,7 @@ module.exports = function (User) {
     'telephoneNumbers.LNG_USER_FIELD_LABEL_PRIMARY_TELEPHONE': 'LNG_USER_FIELD_LABEL_PRIMARY_TELEPHONE',
     roleIds: 'LNG_USER_FIELD_LABEL_ROLES',
     outbreakIds: 'LNG_USER_FIELD_LABEL_AVAILABLE_OUTBREAKS',
+    teamIds: 'LNG_USER_FIELD_LABEL_TEAMS',
     disregardGeographicRestrictions: 'LNG_USER_FIELD_LABEL_DISREGARD_GEOGRAPHIC_RESTRICTIONS',
     securityQuestions: 'LNG_USER_FIELD_LABEL_SECURITY_QUESTIONS',
     'securityQuestions[].id': 'LNG_COMMON_MODEL_FIELD_LABEL_ID',

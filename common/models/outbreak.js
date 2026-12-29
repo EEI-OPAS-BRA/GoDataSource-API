@@ -58,6 +58,7 @@ module.exports = function (Outbreak) {
     'arcGisServers[].type': 'LNG_OUTBREAK_FIELD_LABEL_ARC_GIS_SERVER_TYPE',
     isContactLabResultsActive: 'LNG_OUTBREAK_FIELD_LABEL_IS_CONTACT_LAB_RESULTS_ACTIVE',
     applyGeographicRestrictions: 'LNG_OUTBREAK_FIELD_LABEL_APPLY_GEOGRAPHIC_RESTRICTIONS',
+    requireTeamOnUserCreation: 'LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION',
     checkLastContactDateAgainstDateOnSet: 'LNG_OUTBREAK_FIELD_LABEL_CHECK_LAST_CONTACT_DATE_AGAINST_DATE_OF_ONSET',
     disableModifyingLegacyQuestionnaire: 'LNG_OUTBREAK_FIELD_LABEL_DISABLE_MODIFYING_LEGACY_QUESTIONNAIRE',
     allowCasesFollowUp: 'LNG_OUTBREAK_FIELD_LABEL_ALLOW_CASES_FOLLOW_UP',
@@ -3156,6 +3157,8 @@ module.exports = function (Outbreak) {
       fileName = 'Daily Contact List.pdf';
     }
 
+    const discardedCaseFollowUpsMode = app.models.followUp.getDiscardedCaseFollowUpsMode(filter);
+
     // generate report
     personModel
       .preFilterForOutbreak(outbreak, filter, options)
@@ -3264,6 +3267,19 @@ module.exports = function (Outbreak) {
                 dateOfLastContact: 1,
                 addresses: 1
               }
+            })
+            .then((contacts) => {
+              if (discardedCaseFollowUpsMode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.SHOW) {
+                return contacts;
+              }
+
+              return app.models.followUp
+                .getDiscardedCasePersonIds(outbreak.id)
+                .then((personIds) => {
+                  const discardedCasePersonIds = new Set(personIds);
+                  const keepDiscarded = discardedCaseFollowUpsMode === app.models.followUp.DISCARDED_CASE_FOLLOW_UPS.ONLY;
+                  return contacts.filter((contact) => discardedCasePersonIds.has(contact.id) === keepDiscarded);
+                });
             })
             .then(function (contacts) {
               // map the contacts to easily reference them after

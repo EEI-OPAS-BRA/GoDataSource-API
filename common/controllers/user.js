@@ -15,6 +15,7 @@ const importableFile = require('../../components/importableFile');
 const Config = require('../../server/config.json');
 const exportHelper = require('../../components/exportHelper');
 const localizationHelper = require('../../components/localizationHelper');
+const teamScope = require('../../components/teamScope');
 
 // used in user import
 const userImportBatchSize = _.get(Config, 'jobSettings.importResources.batchSize', 100);
@@ -32,6 +33,29 @@ module.exports = function (User) {
   app.utils.remote.disableStandardRelationRemoteMethods(User, 'activeOutbreak');
   // disable email verification, confirm endpoints
   app.utils.remote.disableRemoteMethods(User, ['prototype.verify', 'confirm']);
+
+  /**
+   * Geographically restricted users reach only the users in their area
+   */
+  ['find', 'count', 'exportFilteredUsers'].forEach((method) => {
+    User.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.restrictQuery(app, context, 'user').then(() => next(), next);
+    });
+  });
+  ['findById', 'deleteById'].forEach((method) => {
+    User.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.checkRecord(app, context, 'user').then(() => next(), next);
+    });
+  });
+  User.beforeRemote('importImportableUsersFileUsingMap', (context, modelInstance, next) => {
+    teamScope.checkImport(app, context).then(() => next(), next);
+  });
+  User.observe('before save', (context, next) => {
+    teamScope.checkUserSave(app, context).then(() => next(), next);
+  });
+  User.observe('after save', (context, next) => {
+    teamScope.addUserToTeams(app, context).then(() => next(), next);
+  });
 
   User.afterRemote('setPassword', (ctx, modelInstance, next) => {
     // update user details so next time it's not required to change its password again
@@ -956,7 +980,8 @@ module.exports = function (User) {
         modelName: app.models.user.modelName,
         scopeQuery: app.models.user.definition.settings.scope,
         arrayProps: app.models.user.arrayProps,
-        fieldLabelsMap: app.models.user.fieldLabelsMap,
+        // the teams are received only when a user is created
+        fieldLabelsMap: _.omit(app.models.user.fieldLabelsMap, 'teamIds'),
         exportFieldsOrder: app.models.user.exportFieldsOrder,
 
         // fields that we need to bring from db, but we might not include in the export (you can still include it since we need it on import)

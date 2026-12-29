@@ -207,6 +207,11 @@
       "type": "boolean",
       "default": false
     },
+    "requireTeamOnUserCreation": {
+      "description": "Flag specifying whether new users must be added to at least one team. Applies when this is the active outbreak of the user that creates them. Default: false",
+      "type": "boolean",
+      "default": false
+    },
     "allowCrossLocationCreation": {
       "description": "Flag specifying whether users may create contacts (bulk contact creation) in locations outside their team's geographic responsibility area. Only effective when applyGeographicRestrictions is true. Default: false",
       "type": "boolean",

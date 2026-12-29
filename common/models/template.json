@@ -126,6 +126,11 @@
       "type": "boolean",
       "default": false
     },
+    "requireTeamOnUserCreation": {
+      "description": "Flag specifying whether new users must be added to at least one team. Applies when this is the active outbreak of the user that creates them. Default: false",
+      "type": "boolean",
+      "default": false
+    },
     "checkLastContactDateAgainstDateOnSet": {
       "description": "Flag specifying whether Date of Last Contact that is BEFORE the Date of Onset of source case. Default: false",
       "type": "boolean",

@@ -987,6 +987,11 @@ module.exports = function (Outbreak) {
                       true,
                       function (error) {
                         if (error) {
+                          // keep the record if it already existed before this import
+                          if (syncResult.flag !== app.utils.dbSync.syncRecordFlags.CREATED) {
+                            return reject(error);
+                          }
+
                           // delete record since it was created without an error while relationship failed
                           return app.models.contactOfContact.destroyById(
                             syncedRecord.id,

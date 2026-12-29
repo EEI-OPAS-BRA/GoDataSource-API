@@ -238,10 +238,10 @@
   },
   "alternateUniqueIdentifierQueryOnImport": {
     "event": false,
-    "case": false,
-    "contact": false,
+    "case": true,
+    "contact": true,
     "contactOfContact": false,
-    "labResult": false
+    "labResult": true
   },
   "allowCustomIDsOnCreate": false
 }

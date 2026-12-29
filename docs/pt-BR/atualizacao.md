@@ -63,7 +63,8 @@ fora do banco, na pasta `server/storage`. Se for usar um servidor novo, copie as
 Siga o [manual de instalação](instalacao.md), com pm2 ou Docker, até o Go.Data novo abrir no navegador.
 
 Ao configurar, traga do `server/config.json` antigo só os valores que são seus, como o endereço. **Mantenha o mesmo
-`timezone`**, porque mudá-lo pode deslocar as datas já registradas.
+`timezone`**, porque mudá-lo pode deslocar as datas já registradas. Mantenha também o bloco
+`alternateUniqueIdentifierQueryOnImport` do manual, que liga a atualização de registros pela importação.
 
 **Se for no mesmo servidor, com Docker**, não há mais nada a preparar.
 
@@ -290,7 +291,9 @@ Volte o número antigo na linha `GODATA_VERSION=` do `.env` e restaure o arquivo
 - Siga a [pós-instalação](pos-instalacao.md), com o início automático e o backup diário.
 - **Se fez a instalação limpa com pm2, troque a pasta dos backups do sistema**, como mostra a
   [pós-instalação](pos-instalacao.md#32-backups-pela-tela-do-sistema). O banco ainda aponta para a pasta antiga, e num
-  servidor novo o backup pela tela falha. No Docker, a troca é automática.
+  servidor novo os backups automáticos e pela tela falham. No Docker, a troca é automática.
+- **Se trocou de servidor**, faça um backup pela tela para testar e refaça o agendamento do `crontab`, que não vem com o
+  banco.
 - Vindo de uma versão 2.x: o endereço de residência passa a ser obrigatório para casos e contatos, e os textos em
   português do sistema são regravados. Revise as novas opções nas configurações de cada surto.
 

@@ -875,16 +875,28 @@ const migrationVersions = [{
     fileName: 'languageToken.js',
     actions: [{
       name: 'createUpdateLanguageTokens',
-      buildNo: 1
+      buildNo: 2
+    }, {
+      name: 'createUpdatePortugueseLanguageTokens',
+      buildNo: 2
     }]
   }]
 }, {
   version: '2.58.15',
   scripts: [{
+    fileName: 'referenceData.js',
+    actions: [{
+      name: 'createUpdateDefaultReferenceData',
+      buildNo: 1
+    }]
+  }, {
     fileName: 'languageToken.js',
     actions: [{
       name: 'createUpdateLanguageTokens',
-      buildNo: 1
+      buildNo: 9
+    }, {
+      name: 'createUpdatePortugueseLanguageTokens',
+      buildNo: 9
     }]
   }]
 }, {
@@ -894,6 +906,15 @@ const migrationVersions = [{
     actions: [{
       name: 'createUpdateLanguageTokens',
       buildNo: 1
+    }]
+  }]
+}, {
+  version: '2.58.20',
+  scripts: [{
+    fileName: 'languageToken.js',
+    actions: [{
+      name: 'createUpdateLanguageTokens',
+      buildNo: 2
     }]
   }]
 }];

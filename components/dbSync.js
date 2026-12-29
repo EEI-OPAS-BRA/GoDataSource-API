@@ -776,6 +776,31 @@ const syncRecord = function (app, logger, model, record, options, done) {
   let findRecord = Promise.resolve();
   let alternateQueryForRecord;
 
+  // find the record that has the same alternate unique identifier (e.g. the case ID)
+  const findByAlternateIdentifier = () => {
+    const stringifiedAlternateQuery = JSON.stringify(alternateQueryForRecord);
+    return model
+      .find({
+        where: alternateQueryForRecord,
+        limit: 2,
+        deleted: true
+      })
+      .then(results => {
+        if (!results || !results.length) {
+          // no db record was found; continue with creating the record
+          return null;
+        } else if (results.length > 1) {
+          // more than one result found; we cannot know which one we should update
+          return Promise.reject(apiError.getError('DUPLICATE_ALTERNATE_UNIQUE_IDENTIFIER', {
+            alternateIdQuery: stringifiedAlternateQuery
+          }));
+        }
+
+        // single record found; continue with it and try to update it
+        return results[0];
+      });
+  };
+
   // record matched a db record that has a different id (e.g. a default language token created by each instance)
   let matchedByNaturalKey = false;
 
@@ -877,6 +902,32 @@ const syncRecord = function (app, logger, model, record, options, done) {
           });
       });
     }
+
+    // an imported file can have ids that don't exist in this instance (e.g. an id column from another system)
+    if (
+      !options._sync &&
+      alternateUniqueIdentifierQueryOptions[model.modelName] &&
+      model.getAlternateUniqueIdentifierQueryForSync &&
+      (alternateQueryForRecord = model.getAlternateUniqueIdentifierQueryForSync(record)) !== null
+    ) {
+      findRecord = findRecord.then((dbRecord) => {
+        // found by id
+        if (dbRecord) {
+          return dbRecord;
+        }
+
+        log('debug', `Record with id ${record.id} not found. Trying to find record with ${JSON.stringify(alternateQueryForRecord)}.`);
+        return findByAlternateIdentifier()
+          .then((alternateRecord) => {
+            // use the record that already exists, keeping its id
+            if (alternateRecord) {
+              record.id = alternateRecord.id;
+            }
+
+            return alternateRecord;
+          });
+      });
+    }
   }
   // some models might query for different unique identifiers when id is not present
   else if (
@@ -929,26 +980,7 @@ const syncRecord = function (app, logger, model, record, options, done) {
           });
         });
     } else {
-      findRecord = model
-        .find({
-          where: alternateQueryForRecord,
-          limit: 2,
-          deleted: true
-        })
-        .then(results => {
-          if (!results || !results.length) {
-            // no db record was found; continue with creating the record
-            return null;
-          } else if (results.length > 1) {
-            // more than one result found; we cannot know which one we should update
-            return Promise.reject(apiError.getError('DUPLICATE_ALTERNATE_UNIQUE_IDENTIFIER', {
-              alternateIdQuery: stringifiedAlternateQuery
-            }));
-          }
-
-          // single record found; continue with it and try to update it
-          return results[0];
-        });
+      findRecord = findByAlternateIdentifier();
     }
   } else {
     log('debug', 'Record id not present');

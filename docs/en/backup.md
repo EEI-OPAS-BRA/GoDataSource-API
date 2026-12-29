@@ -128,3 +128,6 @@ The end must show `Successfully restored backup`. Then start Go.Data.
 
 Log in and check the cases, the contacts and some attachments. The attachments are not part of the script file nor of
 `mongodump`: if needed, copy their folder back.
+
+If the backup came from another server, review the folder of the automatic backups, as in the
+[post-installation](post-installation.md#32-backups-from-the-system-screen).

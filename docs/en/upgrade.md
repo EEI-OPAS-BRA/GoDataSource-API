@@ -65,7 +65,8 @@ on it.
 Follow the [installation manual](installation.md), with pm2 or Docker, until the new Go.Data opens in the browser.
 
 When configuring, bring from the old `server/config.json` only the values that are yours, such as the address. **Keep
-the same `timezone`**, because changing it can shift the dates already recorded.
+the same `timezone`**, because changing it can shift the dates already recorded. Also keep the
+`alternateUniqueIdentifierQueryOnImport` block of the manual, which turns on updating records through the import.
 
 **If it is on the same server, with Docker**, there is nothing else to prepare.
 
@@ -293,7 +294,10 @@ Put the old number back in the `GODATA_VERSION=` line of `.env` and restore the 
 - Follow the [post-installation](post-installation.md), with the automatic start and the daily backup.
 - **If you did the clean installation with pm2, change the folder of the system backups**, as the
   [post-installation](post-installation.md#32-backups-from-the-system-screen) shows. The database still points to the
-  old folder, and on a new server the backup from the screen fails. On Docker, the change is automatic.
+  old folder, and on a new server the automatic backups and the ones from the screen fail. On Docker, the change is
+  automatic.
+- **If you changed servers**, make a backup from the screen to test it and set up the `crontab` schedule again, because it
+  does not come with the database.
 - Coming from a 2.x version: the residence address becomes mandatory for cases and contacts, and the Portuguese texts
   of the system are rewritten. Review the new options in the settings of each outbreak.
 

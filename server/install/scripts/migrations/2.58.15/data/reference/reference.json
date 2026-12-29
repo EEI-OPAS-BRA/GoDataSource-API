@@ -1,0 +1,28 @@
+{
+  "translations": {
+    "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CNS": {
+      "translation": "CNS",
+      "modules": [
+        "referenceData"
+      ]
+    },
+    "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CPF": {
+      "translation": "CPF",
+      "modules": [
+        "referenceData"
+      ]
+    }
+  },
+  "referenceData": [
+    {
+      "id": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CNS",
+      "categoryId": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE",
+      "value": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CNS"
+    },
+    {
+      "id": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CPF",
+      "categoryId": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE",
+      "value": "LNG_REFERENCE_DATA_CATEGORY_DOCUMENT_TYPE_CPF"
+    }
+  ]
+}

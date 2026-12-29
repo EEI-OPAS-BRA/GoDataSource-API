@@ -27,7 +27,7 @@ const lists = [
     errorCode: 'ADDRESS_DELETION_NOT_ALLOWED',
     contentFields: [
       'locationId', 'city', 'addressLine1', 'postalCode', 'logradouro', 'numero', 'complemento', 'bairro',
-      'geoLocation', 'phoneNumber', 'emailAddress'
+      'geoLocation', 'phoneNumber', 'emailAddress', 'healthUnitCnes'
     ],
     // a person can have only one current address and only one notification address
     isSame: (savedContent, sentContent, saved, sent) => getAddressType(saved) === getAddressType(sent) &&

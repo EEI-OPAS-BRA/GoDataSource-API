@@ -114,6 +114,16 @@ test('each option protects only its lists', async () => {
   await assert.rejects(vaccineDocumentOnly.update({ documents: [] }), { code: 'DOCUMENT_DELETION_NOT_ALLOWED' });
 });
 
+test('refuses to delete or to clear an address that has only the health unit', async () => {
+  const unitOnly = { typeId: PREVIOUS, healthUnitCnes: '0012505' };
+  const { update, saved } = await setup();
+  await update({ addresses: [home, oldHome, unitOnly] });
+  for (const addresses of [[home, oldHome], [home, oldHome, { typeId: PREVIOUS, healthUnitCnes: null }]]) {
+    await assert.rejects(update({ addresses }), { code: 'ADDRESS_DELETION_NOT_ALLOWED' });
+  }
+  assert.equal((await saved()).addresses.length, 3);
+});
+
 test('allows to add, to edit and to save without the lists', async () => {
   const { update, saved } = await setup();
   await update({ firstName: 'Ana' });

@@ -217,6 +217,9 @@
     "LNG_API_ERROR_CODE_CLIENT_APPLICATION_SEND_ONLY": {
       "translation": "A chave \"{{clientName}}\" é de outra instância: ela só envia dados e não pode baixar os dados desta instância."
     },
+    "LNG_API_ERROR_CODE_CURRENT_USER_WITHOUT_TEAM": {
+      "translation": "Você precisa estar em uma equipe para ver ou alterar equipes e usuários. Peça a um administrador para incluir você em uma."
+    },
     "LNG_API_ERROR_CODE_DELETE_ACTIVE_OUTBREAK": {
       "translation": "O surto está ativo para pelo menos outro usuário. Não é possível excluir um surto ativo"
     },
@@ -331,6 +334,15 @@
     "LNG_API_ERROR_CODE_REUSING_PASSWORDS_ERROR": {
       "translation": "Reutilizar senhas é proibido"
     },
+    "LNG_API_ERROR_CODE_TEAM_LAST_OF_CURRENT_USER": {
+      "translation": "Esta é a sua única equipe. Você não pode sair dela nem excluí-la."
+    },
+    "LNG_API_ERROR_CODE_TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+      "translation": "A equipe precisa ter pelo menos um local, e todos os locais dela devem estar dentro da área das suas equipes."
+    },
+    "LNG_API_ERROR_CODE_TEAM_USERS_OUTSIDE_USER_AREA": {
+      "translation": "Você só pode adicionar à equipe usuários que já consegue ver: membros das equipes da sua área e usuários criados por você. Para adicionar outras pessoas, peça a um administrador."
+    },
     "LNG_API_ERROR_CODE_UNKNOWN_ERROR": {
       "translation": "Esta ação gerou um erro. Os detalhes estão nos arquivos de log do Go.Data. Entre em contato com um administrador para obter ajuda."
     },
@@ -342,6 +354,12 @@
     },
     "LNG_API_ERROR_CODE_UPSTREAM_SERVER_SYNC_IN_PROGRESS": {
       "translation": "Apenas uma ação de sincronização pode estar em progresso por vez"
+    },
+    "LNG_API_ERROR_CODE_USER_TEAM_REQUIRED": {
+      "translation": "Selecione pelo menos uma equipe para o usuário. O surto ativo exige equipe ao cadastrar usuário."
+    },
+    "LNG_API_ERROR_CODE_USER_TEAMS_NOT_ALLOWED": {
+      "translation": "Você só pode escolher equipes que existem e que já consegue ver. O usuário não foi criado."
     },
     "LNG_APP_PAGE_AVAILABLE_ENTITIES_FOR_ADD_EXPOSURE": {
       "translation": "Entidades disponíveis"
@@ -3382,6 +3400,9 @@
     "LNG_FOLLOW_UP_FIELD_LABEL_DELETED_AT": {
       "translation": "Excluído em"
     },
+    "LNG_FOLLOW_UP_FIELD_LABEL_DISCARDED_CASE": {
+      "translation": "Caso descartado"
+    },
     "LNG_FOLLOW_UP_FIELD_LABEL_EMAIL": {
       "translation": "E-mail"
     },
@@ -6259,6 +6280,12 @@
     "LNG_OUTBREAK_FIELD_LABEL_REPORT": {
       "translation": "Relatórios"
     },
+    "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+      "translation": "Exigir equipe ao cadastrar usuário"
+    },
+    "LNG_OUTBREAK_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+      "translation": "Quem cadastrar ou importar usuários com este surto ativo precisa escolher pelo menos uma equipe para cada usuário novo. Os usuários já cadastrados não mudam."
+    },
     "LNG_OUTBREAK_FIELD_LABEL_START_DATE": {
       "translation": "Data inicial"
     },
@@ -6471,6 +6498,12 @@
     },
     "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REPORT": {
       "translation": "Relatórios"
+    },
+    "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION": {
+      "translation": "Exigir equipe ao cadastrar usuário"
+    },
+    "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_REQUIRE_TEAM_ON_USER_CREATION_DESCRIPTION": {
+      "translation": "Quem cadastrar ou importar usuários com este surto ativo precisa escolher pelo menos uma equipe para cada usuário novo. Os usuários já cadastrados não mudam."
     },
     "LNG_OUTBREAK_TEMPLATE_FIELD_LABEL_UPDATED_AT": {
       "translation": "Atualizado em"
@@ -10348,6 +10381,9 @@
     "LNG_PAGE_LIST_FOLLOW_UPS_CONTACT_TITLE": {
       "translation": "Ver acompanhamentos"
     },
+    "LNG_PAGE_LIST_FOLLOW_UPS_DISCARDED_CASE_INFO_LABEL": {
+      "translation": "* Os acompanhamentos de casos descartados, e de contatos vinculados apenas a casos descartados, ficam ocultos. Defina o filtro Caso descartado como Todos para vê-los."
+    },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_BUTTON": {
       "translation": "Exportar dados de acompanhamento"
     },
@@ -10359,6 +10395,9 @@
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_CONTACT_OF_CONTACT_BUTTON": {
       "translation": "Contato de contato"
+    },
+    "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_DISCARDED_CASE_DESCRIPTION": {
+      "translation": "Escolha Não para deixar de fora os acompanhamentos de casos descartados e de contatos vinculados apenas a casos descartados, Todos para incluí-los ou Sim para exportar somente eles."
     },
     "LNG_PAGE_LIST_FOLLOW_UPS_EXPORT_GROUP_BY_BUTTON": {
       "translation": "Agrupar por"
@@ -20079,6 +20118,9 @@
     },
     "LNG_USER_FIELD_LABEL_TEAMS": {
       "translation": "Equipes"
+    },
+    "LNG_USER_FIELD_LABEL_TEAMS_DESCRIPTION": {
+      "translation": "Equipes de que o usuário vai fazer parte. Quando o surto ativo aplica restrições geográficas, quem não tem equipe não vê nenhuma equipe nem usuário."
     },
     "LNG_USER_FIELD_LABEL_TELEPHONE_NUMBERS": {
       "translation": "Número de telefone"

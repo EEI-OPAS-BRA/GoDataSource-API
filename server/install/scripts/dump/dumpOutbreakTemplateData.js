@@ -94,6 +94,7 @@ function run(callback) {
           isContactLabResultsActive: item.isContactLabResultsActive,
           isContactsOfContactsActive: item.isContactsOfContactsActive,
           applyGeographicRestrictions: item.applyGeographicRestrictions,
+          requireTeamOnUserCreation: item.requireTeamOnUserCreation,
           checkLastContactDateAgainstDateOnSet: item.checkLastContactDateAgainstDateOnSet,
           disableModifyingLegacyQuestionnaire: item.disableModifyingLegacyQuestionnaire,
           allowCasesFollowUp: item.allowCasesFollowUp,

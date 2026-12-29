@@ -462,5 +462,29 @@
   "OUTBREAK_DASHBOARD_INVALID_CHARTS": {
     "defaultStatusCode": 422,
     "messagePattern": "Invalid charts: <%= reason %>."
+  },
+  "TEAM_LOCATIONS_OUTSIDE_USER_AREA": {
+    "defaultStatusCode": 403,
+    "messagePattern": "A team needs at least one location, all inside the area of the current user."
+  },
+  "TEAM_USERS_OUTSIDE_USER_AREA": {
+    "defaultStatusCode": 403,
+    "messagePattern": "Only users that the current user can access can be added to a team."
+  },
+  "TEAM_LAST_OF_CURRENT_USER": {
+    "defaultStatusCode": 403,
+    "messagePattern": "The current user can't leave or delete their only team."
+  },
+  "CURRENT_USER_WITHOUT_TEAM": {
+    "defaultStatusCode": 403,
+    "messagePattern": "The current user must be in a team to access teams and users."
+  },
+  "USER_TEAM_REQUIRED": {
+    "defaultStatusCode": 422,
+    "messagePattern": "The active outbreak requires at least one team for new users."
+  },
+  "USER_TEAMS_NOT_ALLOWED": {
+    "defaultStatusCode": 403,
+    "messagePattern": "At least one of the teams doesn't exist or can't be accessed by the current user."
   }
 }

@@ -9,6 +9,7 @@ const Platform = require('../../components/platform');
 const _ = require('lodash');
 const exportHelper = require('../../components/exportHelper');
 const localizationHelper = require('../../components/localizationHelper');
+const teamScope = require('../../components/teamScope');
 
 // used in team import
 const teamImportBatchSize = _.get(Config, 'jobSettings.importResources.batchSize', 100);
@@ -22,6 +23,36 @@ module.exports = function (Team) {
     'prototype.__updateById__followUps',
     'prototype.__destroyById__followUps'
   ]);
+
+  /**
+   * Geographically restricted users reach only the teams in their area
+   */
+  ['find', 'count', 'exportFilteredTeams'].forEach((method) => {
+    Team.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.restrictQuery(app, context, 'team').then(() => next(), next);
+    });
+  });
+  ['findById', 'deleteById'].forEach((method) => {
+    Team.beforeRemote(method, (context, modelInstance, next) => {
+      teamScope.checkRecord(app, context, 'team').then(() => next(), next);
+    });
+  });
+  Team.beforeRemote('importImportableTeamsFileUsingMap', (context, modelInstance, next) => {
+    teamScope.checkImport(app, context).then(() => next(), next);
+  });
+  Team.beforeRemote('findForFilters', (context, modelInstance, next) => {
+    // the complete list requires 'team_list', who can only create users retrieves the teams that can be assigned
+    const permissions = _.get(context, 'req.authData.user.permissionsList', []);
+    const canList = permissions.includes('team_list') ||
+      permissions.includes(app.models.role.permissionGroupMap['team_list'].groupAllId);
+    if (canList && !context.args.onlyVisible) {
+      return next();
+    }
+    teamScope.restrictQuery(app, context, 'team').then(() => next(), next);
+  });
+  Team.observe('before save', (context, next) => {
+    teamScope.checkTeamSave(app, context).then(() => next(), next);
+  });
 
   /**
    * Do not allow deletion of teams that are currently in use
@@ -68,6 +99,32 @@ module.exports = function (Team) {
       return next();
     }
   });
+
+  /**
+   * Find for filters
+   * @param where
+   * @param onlyVisible Handled before the request, by limiting "where"
+   * @param callback
+   */
+  Team.findForFilters = function (where, onlyVisible, callback) {
+    app.models.team
+      .find({
+        where: where || {},
+        fields: {
+          id: true,
+          name: true,
+          userIds: true
+        },
+        order: ['name ASC']
+      })
+      .then((teams) => {
+        callback(
+          null,
+          teams
+        );
+      })
+      .catch(callback);
+  };
 
   /**
    * Export filtered teams to file

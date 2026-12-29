@@ -917,6 +917,15 @@ const migrationVersions = [{
       buildNo: 2
     }]
   }]
+}, {
+  version: '2.58.21',
+  scripts: [{
+    fileName: 'languageToken.js',
+    actions: [{
+      name: 'createUpdateLanguageTokens',
+      buildNo: 1
+    }]
+  }]
 }];
 
 /**

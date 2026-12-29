@@ -319,6 +319,18 @@
     "defaultStatusCode": 422,
     "messagePattern": "Multiple addresses set as Notification address. Only one address should be set as Notification address"
   },
+  "ADDRESS_DELETION_NOT_ALLOWED": {
+    "defaultStatusCode": 422,
+    "messagePattern": "Saved addresses can't be deleted or left blank, because this outbreak is set to prevent address deletion"
+  },
+  "DOCUMENT_DELETION_NOT_ALLOWED": {
+    "defaultStatusCode": 422,
+    "messagePattern": "Saved documents can't be deleted or left blank, because this outbreak is set to prevent vaccine and document deletion"
+  },
+  "VACCINE_DELETION_NOT_ALLOWED": {
+    "defaultStatusCode": 422,
+    "messagePattern": "Saved vaccines can't be deleted or left blank, because this outbreak is set to prevent vaccine and document deletion"
+  },
   "READ_DEVICE_INFORMATION_FAILURE": {
     "defaultStatusCode": 422,
     "messagePattern": "Unable to read device information."

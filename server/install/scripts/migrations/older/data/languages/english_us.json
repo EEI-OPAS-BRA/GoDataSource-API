@@ -5076,6 +5076,24 @@
           "unauthenticated"
         ]
       },
+      "LNG_API_ERROR_CODE_ADDRESS_DELETION_NOT_ALLOWED": {
+        "translation": "Saved addresses can't be deleted or left blank, because this outbreak is set to prevent address deletion.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_DOCUMENT_DELETION_NOT_ALLOWED": {
+        "translation": "Saved documents can't be deleted or left blank, because this outbreak is set to prevent vaccine and document deletion.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
+      "LNG_API_ERROR_CODE_VACCINE_DELETION_NOT_ALLOWED": {
+        "translation": "Saved vaccines can't be deleted or left blank, because this outbreak is set to prevent vaccine and document deletion.",
+        "modules": [
+          "unauthenticated"
+        ]
+      },
       "LNG_API_ERROR_CODE_ADDRESS_MULTIPLE_USUAL_PLACE_OF_RESIDENCE": {
         "translation": "Multiple addresses have been set as Current Address. Only one address should be set as Current Address.",
         "modules": [
@@ -5679,6 +5697,12 @@
       },
       "LNG_OUTBREAK_FIELD_LABEL_PREVENT_ADDRESS_DELETION_DESCRIPTION": {
         "translation": "When enabled, the delete button is hidden on the address blocks of cases, contacts and contacts of contacts"
+      },
+      "LNG_OUTBREAK_FIELD_LABEL_PREVENT_VACCINE_DOCUMENT_DELETION": {
+        "translation": "Prevent vaccine and document deletion"
+      },
+      "LNG_OUTBREAK_FIELD_LABEL_PREVENT_VACCINE_DOCUMENT_DELETION_DESCRIPTION": {
+        "translation": "When enabled, the vaccines and documents already saved on cases, contacts and contacts of contacts can't be deleted"
       },
       "LNG_OUTBREAK_FIELD_LABEL_ENABLE_POSTAL_CODE": {
         "translation": "Postal code (CEP) on addresses"

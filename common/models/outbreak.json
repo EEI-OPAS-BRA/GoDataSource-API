@@ -263,7 +263,12 @@
       "default": false
     },
     "preventAddressDeletion": {
-      "description": "Flag specifying if the address delete button is hidden when creating/modifying cases, contacts and contacts of contacts. Default: false",
+      "description": "Flag specifying if the saved addresses of cases, contacts and contacts of contacts can't be deleted. Default: false",
+      "type": "boolean",
+      "default": false
+    },
+    "preventVaccineDocumentDeletion": {
+      "description": "Flag specifying if the saved vaccines and documents of cases, contacts and contacts of contacts can't be deleted. Default: false",
       "type": "boolean",
       "default": false
     },
